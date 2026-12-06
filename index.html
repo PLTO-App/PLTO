@@ -12,6 +12,32 @@
   <!-- הגנת clickjacking: GitHub Pages לא תומך ב-headers, ו-frame-ancestors לא נאכף מ-meta -->
   <style id="antiCJ">html{display:none !important}</style>
   <script>if (self === top) { document.getElementById('antiCJ').remove(); } else { top.location = self.location; }</script>
+<!-- UX2:FLAG:BEGIN -->
+<script id="ux2-flag">
+(function(){
+  /* UX2: דגל שכבת העיצוב החדשה. ברירת המחדל היא העיצוב הקודם. העיצוב החדש פעיל רק אחרי בחירה מפורשת: ?ui=new, המתג בהגדרות או ההודעה החד פעמית. ?ui=classic חוזר לעיצוב הקודם. הבחירה נשמרת במכשיר (localStorage plto_ui) */
+  var d = document.documentElement, v = null;
+  try {
+    var m = /[?&]ui=(classic|new)(?:&|$)/.exec(location.search);
+    if (m) { v = m[1]; localStorage.setItem('plto_ui', v); }
+    else { v = localStorage.getItem('plto_ui'); }
+  } catch (e) {}
+  if (v === 'new') d.classList.add('ux2');
+  /* עזר לאייקוני SVG מהסט הפנימי (שמות קבועים בלבד, אף פעם לא נתוני משתמש) */
+  window.uxi = function (n, c) {
+    return '<svg class="ux-i' + (c ? ' ' + c : '') + '" aria-hidden="true" focusable="false"><use href="#i-' + n + '"/></svg>';
+  };
+  /* אימוג'י תפעוליים של הממשק אל אייקוני SVG מהסט הפנימי. בעיצוב הקודם מוחזר null והאימוג'י נשאר */
+  var MAP = {'🆕':'sparkle','💡':'sparkle','📲':'chat','📌':'pin','🏛':'file','📚':'book','🛋':'home','📋':'tasks','🎉':'trophy','💰':'coins','👥':'users','🎯':'target','⏱':'clock','🕐':'clock','🧮':'calculator','💬':'chat','👋':'chat','🔔':'bell','📄':'file','🤝':'share','❄':'snow','⚖':'scale','📞':'phone','📧':'mail','🔄':'refresh','📊':'chart','📈':'chart','📅':'calendar','🏠':'home','📂':'folder','⏭':'forward','⏩':'forward','🚫':'ban','📝':'note','✏':'edit','🗑':'trash','↩':'undo','🔗':'link','📍':'pin','📤':'share','➕':'plus','🪟':'layout','⚙':'settings','🛠':'apps','🧹':'x','📣':'megaphone','📢':'megaphone','✨':'sparkle','🏆':'trophy','🎁':'gift','⚡':'bolt','👤':'user','✅':'check'};
+  window.uxEmojiName = function (e) { return MAP[String(e == null ? '' : e).replace(/\uFE0F/g, '').trim()] || null; };
+  window.uxEmoji = function (e) {
+    if (!document.documentElement.classList.contains('ux2')) return null;
+    var n = window.uxEmojiName(e);
+    return n ? window.uxi(n) : null;
+  };
+})();
+</script>
+<!-- UX2:FLAG:END -->
   <meta name="description" content="PLTO Sales, מערכת המכירות לעסקים: לידים, פולואפים ותהליך מכירה במקום אחד. ניסיון חינמי 45 יום.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://realestate.plto.app/">
@@ -4345,6 +4371,1003 @@
     .doc-share-created { margin-top:12px; padding-top:12px; border-top:1px dashed var(--border); }
     #doc-share-link { direction:ltr; text-align:left; }
 </style>
+<!-- UX2:CSS:BEGIN -->
+<style id="ux2-css">
+/* ═══════════════════════════════════════════════════════════════════════
+   UX2: שכבת העיצוב החדשה של PLTO Sales
+   כל הכללים תחת html.ux2. הסרת הכיתה (?ui=classic) מחזירה את העיצוב הקודם במלואו.
+   אין כאן שינוי בלוגיקה, בנתונים או בהרשאות. עיצוב וניווט בלבד.
+   ═══════════════════════════════════════════════════════════════════════ */
+html:not(.ux2) .ux2-only { display: none !important; }
+html.ux2 .classic-only { display: none !important; }
+/* כרטיס מתג המראה בהגדרות: מוצג בשני העיצובים, ולכן ללא סלקטור html.ux2 */
+.ux2-look { margin: 14px 0 0; padding: 16px; background: var(--surface, #fff); border: 1px solid var(--border, #E2E8F0); border-radius: var(--radius-lg, 16px); }
+.ux2-look-t { font-weight: 800; font-size: 15px; color: var(--gray-800, #1E293B); margin-bottom: 4px; }
+.ux2-look-d { margin: 0 0 12px; font-size: 13px; line-height: 1.6; color: var(--gray-500, #526077); }
+.ux2-look-seg { display: flex; gap: 6px; padding: 4px; border-radius: 14px; background: var(--gray-100, #F1F5F9); }
+.ux2-look-seg button { flex: 1; min-height: 44px; border: 0; border-radius: 10px; background: transparent; font: inherit; font-weight: 700; font-size: 14px; color: var(--gray-600, #475569); cursor: pointer; }
+.ux2-look-seg button[aria-pressed="true"] { background: #fff; color: var(--navy-800, #0F1F3D); box-shadow: 0 1px 3px rgba(15,31,61,.14); }
+.ux-i { width: 22px; height: 22px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; vertical-align: middle; }
+
+/* ── 1. שפת עיצוב: משתנים ───────────────────────────────────────────── */
+html.ux2 {
+  --ux-ink: #0B1A33;  --ux-ink-2: #12284A;  --ux-ink-3: #1B3560;
+  --ux-act: #0C7C59; --ux-act-600: #0A6B4C; --ux-act-700: #08573E;
+  --ux-act-100: #CDEDE0; --ux-act-50: #E3F5EE; --ux-mint: #7DE0B5;
+  /* כתום מרוסן: רק למונה המשימות בניווט ולמונה המסנן הפעיל. אין להרחיב בלי אישור */
+  --ux-or: #D66329; --ux-or-deep: #A94E1F; --ux-on-or: #0B1A33;
+  --ux-gold: #C49A2A; --ux-gold-50: #FBF5E3; --ux-gold-600: #9A7615;
+  --ux-bg: #F3F5F7; --ux-card: #FFFFFF; --ux-line: #E3E8EE; --ux-line-2: #EDF0F4; --ux-line-strong: #CBD3DD;
+  --ux-t1: #0F1B2D; --ux-t2: #2E3B50; --ux-t3: #556377;
+  --ux-ok: #0A6B4C; --ux-ok-bg: #E3F5EE;
+  --ux-warn: #9A5B00; --ux-warn-bg: #FFF1D6;
+  --ux-bad: #B42318; --ux-bad-bg: #FEE9E7;
+  --ux-info: #2F4FC9; --ux-info-bg: #E8EEFF;
+  --ux-ok-t: #0A6B4C; --ux-warn-t: #9A5B00; --ux-bad-t: #B42318; --ux-cool-t: #9A3412; --ux-cool-bg: #FFEDD5; --ux-bad-tint: #FFF6F6;
+  --ux-sh-1: 0 1px 2px rgba(15,31,61,.05);
+  --ux-sh-2: 0 1px 2px rgba(15,31,61,.04), 0 6px 20px rgba(15,31,61,.07);
+  --ux-sh-3: 0 20px 60px rgba(15,31,61,.28);
+  --ux-ring: 0 0 0 4px rgba(12,124,89,.18);
+  --ux-nav-bg: #0B1A33;
+  --ux-nav-item: rgba(255,255,255,.74);
+  --ux-nav-hover: rgba(255,255,255,.07);
+  --ux-nav-active: rgba(255,255,255,.12);
+  --ux-glass: rgba(255,255,255,.9);
+
+  /* סקאלות קיימות: הרכיבים הישנים יורשים את המראה החדש */
+  --navy-900: #08142B; --navy-800: #0B1A33; --navy-700: #12284A; --navy-600: #1B3560;
+  --navy-500: #0C7C59; --navy-400: #0A6B4C; --navy-300: #7DE0B5; --navy-200: #9DB4DA; --navy-100: #CDEDE0; --navy-50: #E3F5EE;
+  --navy: #0C7C59;
+  --blue-600: #0A6B4C; --blue-500: #0C7C59; --blue: #0C7C59;
+  --gray-900: #0F172A; --gray-800: #1E293B; --gray-700: #334155; --gray-600: #475569; --gray-500: #526077;
+  --gray-400: #5B6B82; --gray-300: #CBD5E1; --gray-200: #E2E8F0; --gray-100: #F1F5F9; --gray-50: #F8FAFC;
+  /* ירוק וכתום כהים מעט, כדי שטקסט וכפתורים יעברו ניגודיות AA */
+  --green-500: #15803D; --green-600: #166534; --orange-500: #C2410C;
+  --bg-app: #F3F5F7; --bg: #F3F5F7; --surface: #FFFFFF; --border: #E3E8EE;
+  --radius-sm: 8px; --radius-md: 12px; --radius-lg: 16px; --radius-xl: 24px;
+  --shadow-sm: 0 1px 2px rgba(15,31,61,.05);
+  --shadow-md: 0 2px 4px rgba(15,31,61,.04), 0 8px 20px rgba(15,31,61,.07);
+  --shadow-lg: 0 4px 8px rgba(15,31,61,.05), 0 16px 36px rgba(15,31,61,.11);
+  --shadow-xl: 0 24px 64px rgba(15,31,61,.22);
+  --sidebar-w: 256px;
+  --bottom-nav-h: 68px;
+}
+/* מצב נגישות (ניגודיות גבוהה): הצבעים החדשים עוברים לערכים הקיימים של הערכה */
+html.ux2 body.theme-accessible {
+  --ux-ink: #000000; --ux-ink-2: #111111; --ux-ink-3: #1C1C1C;
+  --ux-act: #00CFFF; --ux-act-600: #33D6FF; --ux-act-700: #66DDFF; --ux-act-100: #002233; --ux-act-50: #001A26;
+  --ux-gold: #FFD700; --ux-gold-50: #332A00; --ux-gold-600: #FFD700;
+  --ux-bg: #0A0A0A; --ux-card: #1C1C1C; --ux-line: #FFFF00; --ux-line-2: #555555; --ux-line-strong: #FFFF00;
+  --ux-t1: #FFFFFF; --ux-t2: #E0E0E0; --ux-t3: #CCCCCC;
+  --ux-ok: #00FF88; --ux-ok-bg: #003322; --ux-warn: #FFB347; --ux-warn-bg: #331E00;
+  --ux-bad: #FF6666; --ux-bad-bg: #330000; --ux-info: #00CFFF; --ux-info-bg: #002233;
+  --ux-ok-t: #00FF88; --ux-warn-t: #FFB347; --ux-bad-t: #FF6666; --ux-cool-t: #FF9900; --ux-cool-bg: #331E00; --ux-bad-tint: #1A0000;
+  --ux-nav-bg: #000000; --ux-nav-item: #FFFFFF; --ux-nav-hover: #222222; --ux-nav-active: #333333;
+  --ux-glass: #0A0A0A;
+  --ux-sh-1: none; --ux-sh-2: none; --ux-sh-3: none; --ux-ring: 0 0 0 3px #FFFF00;
+}
+
+/* ── 2. בסיס ───────────────────────────────────────────────────────── */
+html.ux2 body { background: var(--ux-bg); color: var(--ux-t1); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+html.ux2 ::selection { background: var(--ux-act-100); color: var(--ux-ink); }
+html.ux2 a { text-decoration-thickness: 1px; text-underline-offset: 3px; }
+html.ux2 .hidden { display: none !important; }
+
+/* ── 3. סרגל צד (דסקטופ) ─────────────────────────────────────────────── */
+html.ux2 #sidebar {
+  background: var(--ux-nav-bg); width: var(--sidebar-w); overflow: hidden; display: flex; flex-direction: column;
+  box-shadow: -1px 0 0 rgba(255,255,255,.04) inset;
+}
+html.ux2 .sidebar-brand { padding: 22px 20px 6px; border: 0; }
+html.ux2 .sidebar-logo { font-size: 26px; font-weight: 900; letter-spacing: -.5px; color: #fff; direction: ltr; unicode-bidi: isolate; text-align: right; }
+html.ux2 .sidebar-logo span { color: var(--ux-gold); }
+html.ux2 .sidebar-subtitle { font-size: 12px; color: rgba(255,255,255,.55); margin-top: 3px; font-weight: 500; }
+html.ux2 .sidebar-nav { display: none; }
+html.ux2 .ux2-nav { flex: 1; min-height: 0; overflow-y: auto; padding: 14px 12px 8px; display: flex; flex-direction: column; gap: 3px; scrollbar-width: none; }
+html.ux2 .ux2-nav::-webkit-scrollbar { display: none; }
+html.ux2 .ux2-sb-add {
+  display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 46px;
+  background: var(--ux-act); color: #fff; border-radius: 12px; font-weight: 800; font-size: 14.5px;
+  box-shadow: 0 1px 0 rgba(255,255,255,.2) inset, 0 8px 20px rgba(12,124,89,.35); margin-bottom: 12px; cursor: pointer;
+  transition: background .15s, transform .12s;
+}
+html.ux2 .ux2-sb-add:hover { background: var(--ux-act-600); }
+html.ux2 .ux2-sb-add:active { transform: scale(.98); }
+html.ux2 .ux2-sb-add .ux-i { width: 20px; height: 20px; stroke-width: 2.4; }
+html.ux2 .ux2-ni {
+  position: relative; display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 12px;
+  color: var(--ux-nav-item); font-size: 14.5px; font-weight: 600; cursor: pointer; text-decoration: none;
+  transition: background .15s, color .15s; border: 0; background: transparent; width: 100%; text-align: start;
+}
+html.ux2 .ux2-ni .ux-i { width: 21px; height: 21px; opacity: .9; }
+html.ux2 .ux2-ni:hover { background: var(--ux-nav-hover); color: #fff; }
+html.ux2 .ux2-ni.active { background: var(--ux-nav-active); color: #fff; }
+html.ux2 .ux2-ni.active .ux-i { opacity: 1; color: var(--ux-mint); }
+html.ux2 .ux2-ni.active::before {
+  content: ''; position: absolute; inset-block: 11px; inset-inline-start: -12px; width: 4px; border-radius: 0 4px 4px 0;
+  background: var(--ux-mint);
+}
+html.ux2 .ux2-ni .ux2-badge {
+  margin-inline-start: auto; min-width: 22px; height: 22px; padding: 0 7px; border-radius: 11px; font-size: 11.5px; font-weight: 800;
+  line-height: 22px; text-align: center; background: rgba(255,255,255,.14); color: #fff;
+}
+html.ux2 .ux2-ni .ux2-badge.bd-urgent { background: #DC2626; }
+html.ux2 .ux2-nav-sep { height: 1px; background: rgba(255,255,255,.08); margin: 10px 6px; flex: none; }
+html.ux2 .ux2-nav-cap { font-size: 11px; font-weight: 700; color: rgba(255,255,255,.42); padding: 6px 12px 2px; letter-spacing: .3px; }
+html.ux2 .sidebar-footer { border-top: 1px solid rgba(255,255,255,.08); padding: 10px 12px 14px; display: flex; flex-direction: column; gap: 2px; }
+html.ux2 .agent-info { padding: 6px 8px; gap: 12px; }
+html.ux2 .agent-avatar { width: 38px; height: 38px; background: var(--ux-act); font-size: 14px; font-weight: 800; }
+html.ux2 .agent-name { font-size: 14px; font-weight: 700; color: #fff; }
+html.ux2 .agent-role { font-size: 12px; color: rgba(255,255,255,.55); }
+html.ux2 .sidebar-footer .nav-item {
+  min-height: 40px; padding: 0 12px; border-radius: 10px; font-size: 13.5px; font-weight: 600; color: var(--ux-nav-item); gap: 12px; margin: 0;
+}
+html.ux2 .sidebar-footer .nav-item:hover { background: var(--ux-nav-hover); color: #fff; }
+html.ux2 .sidebar-footer .nav-item.active { background: var(--ux-nav-active); color: #fff; }
+html.ux2 .sidebar-footer .nav-item .nav-icon { display: inline-flex; width: 20px; justify-content: center; font-size: 0; }
+html.ux2 .sidebar-footer .nav-item .ux-i { width: 19px; height: 19px; }
+html.ux2 .sidebar-footer .nav-item.a11y-btn { border: 0; margin-top: 0; width: 100%; background: transparent; }
+html.ux2 .level-badge { margin: 4px 6px 8px; padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.08); }
+html.ux2 .level-xp { font-size: 11px; color: rgba(255,255,255,.72); }
+@media (max-width: 767px) { html.ux2 #sidebar { display: none; } }
+
+/* ── 4. ניווט תחתון (מובייל) ─────────────────────────────────────────── */
+html.ux2 #bottom-nav {
+  height: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px)); padding: 6px 8px env(safe-area-inset-bottom, 0px);
+  background: var(--ux-glass); backdrop-filter: saturate(180%) blur(16px); -webkit-backdrop-filter: saturate(180%) blur(16px);
+  border-top: 1px solid var(--ux-line); box-shadow: 0 -8px 28px rgba(15,31,61,.07); align-items: stretch; gap: 2px;
+}
+html.ux2 .bottom-nav-item {
+  flex: 1; min-width: 0; min-height: 52px; padding: 4px 0 2px; gap: 3px; justify-content: flex-start; align-items: center;
+  color: var(--ux-t3); font-size: 11.5px; font-weight: 600; letter-spacing: 0; border-radius: 14px; -webkit-tap-highlight-color: transparent;
+}
+html.ux2 .bottom-nav-item .bn-ic {
+  width: 56px; height: 32px; border-radius: 16px; display: grid; place-items: center; transition: background .2s, color .2s, transform .15s;
+}
+html.ux2 .bottom-nav-item .ux-i { width: 24px; height: 24px; }
+html.ux2 .bottom-nav-item.active { color: var(--ux-t1); font-weight: 800; }
+html.ux2 .bottom-nav-item.active .bn-ic { background: var(--ux-act-50); color: var(--ux-act); }
+html.ux2 .bottom-nav-item:active .bn-ic { transform: scale(.94); }
+html.ux2 .bottom-nav-item .bn-lbl { line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+html.ux2 .bottom-nav-item.bn-add { flex: 0 0 84px; overflow: visible; }
+html.ux2 .bn-add .bn-plus {
+  width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; color: #fff; margin-top: -26px;
+  background: var(--ux-act);
+  box-shadow: 0 0 0 6px var(--ux-card), 0 12px 24px rgba(12,124,89,.42); transition: transform .15s;
+}
+html.ux2 .bn-add .bn-plus .ux-i { width: 28px; height: 28px; stroke-width: 2.4; }
+html.ux2 .bn-add:active .bn-plus { transform: scale(.94); }
+html.ux2 .bn-add .bn-lbl { margin-top: 2px; color: var(--ux-t2); }
+html.ux2 .bottom-nav-item .bn-badge {
+  position: absolute; top: 2px; inset-inline-start: calc(50% + 8px); min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px;
+  background: #DC2626; color: #fff; font-size: 10.5px; font-weight: 800; line-height: 18px; text-align: center; box-shadow: 0 0 0 2px var(--ux-card);
+}
+@media (min-width: 768px) { html.ux2 #bottom-nav { display: none; } }
+@media (max-width: 767px) {
+  html.ux2 #main-content { padding-bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px) + 40px); }
+}
+
+/* ── 5. כפתורים צפים: כפתור ההוספה עבר לניווט, כפתורי השירות קטנים ושקטים ── */
+html.ux2 #fab-btn { display: none !important; }
+html.ux2 .support-fab, html.ux2 #a11y-fab {
+  width: 44px; height: 44px; border-radius: 50%; background: var(--ux-card); color: var(--ux-t1);
+  border: 1px solid var(--ux-line); box-shadow: var(--ux-sh-2); font-size: 0; padding: 0; opacity: .96;
+}
+html.ux2 .support-fab:hover, html.ux2 #a11y-fab:hover { transform: none; background: var(--ux-bg); }
+html.ux2 .support-fab .ux-i, html.ux2 #a11y-fab .ux-i { width: 22px; height: 22px; }
+html.ux2 #a11y-fab[aria-pressed="true"] { background: #FFFF00; color: #000; border-color: #FFFF00; }
+/* כפתורי השירות לא צפים מעל התוכן. במובייל הם יושבים בפס העליון, לצד האווטאר (אותם כפתורים, אותן פעולות).
+   בדסקטופ התמיכה עוברת לשורה בתחתית הסרגל (ux2-sb-support), והנגישות כבר שם. במסך הכניסה הכלל הישן נשאר. */
+@media (max-width: 767px) {
+  html.ux2 body:has(#app-shell:not(.hidden)) :is(.support-fab, #a11y-fab) {
+    position: fixed; top: 6px; bottom: auto; right: auto; z-index: 70; opacity: 1;
+    border: 4px solid transparent; background: rgba(255,255,255,.1); background-clip: padding-box;
+    color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.22);
+  }
+  html.ux2 body:has(#app-shell:not(.hidden)) .support-fab { left: 52px; }
+  html.ux2 body:has(#app-shell:not(.hidden)) #a11y-fab { left: 96px; }
+  html.ux2 body:has(#app-shell:not(.hidden)) #a11y-fab[aria-pressed="true"] { background: #FFFF00; color: #000; }
+}
+@media (min-width: 768px) { html.ux2 .support-fab { display: none !important; } }
+
+/* ── 6. מעטפת התוכן ──────────────────────────────────────────────────── */
+html.ux2 #main-content { background: var(--ux-bg); }
+@media (min-width: 768px) {
+  html.ux2 #main-content { margin-right: var(--sidebar-w); }
+  html.ux2 #main-content > .screen:not(#screen-pipeline) { max-width: 1240px; margin-inline: auto; }
+}
+html.ux2 .screen-header {
+  background: var(--ux-glass); backdrop-filter: saturate(180%) blur(14px); -webkit-backdrop-filter: saturate(180%) blur(14px);
+  padding: 14px 20px; border-bottom: 1px solid var(--ux-line);
+}
+html.ux2 .screen-title { font-size: 22px; font-weight: 800; letter-spacing: -.3px; color: var(--ux-t1); }
+html.ux2 .screen-body { padding: 20px; }
+@media (max-width: 767px) { html.ux2 .screen-header { padding: 12px 16px; } html.ux2 .screen-title { font-size: 20px; } html.ux2 .screen-body { padding: 16px; } }
+html.ux2 .section-header { padding: 0 20px; margin: 22px 0 10px; }
+html.ux2 .section-title { font-size: 16px; font-weight: 800; color: var(--ux-t1); letter-spacing: -.1px; }
+html.ux2 .section-link { font-size: 13px; font-weight: 700; color: var(--ux-act); cursor: pointer; min-height: 32px; display: inline-flex; align-items: center; }
+
+/* ── 7. רצועת לשוניות של האזור (מחליפה מסכים נפרדים בתפריט) ──────────────── */
+html.ux2 .ux2-tabs {
+  display: flex; gap: 6px; padding: 12px 16px 4px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+html.ux2 .ux2-tabs::-webkit-scrollbar { display: none; }
+html.ux2 .ux2-tabs[hidden] { display: none; }
+html.ux2 .ux2-tab {
+  flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: 20px;
+  background: var(--ux-card); color: var(--ux-t2); border: 1px solid var(--ux-line); font-size: 14px; font-weight: 700; cursor: pointer;
+  transition: background .15s, color .15s, border-color .15s;
+}
+html.ux2 .ux2-tab .ux-i { width: 18px; height: 18px; }
+html.ux2 .ux2-tab:hover { border-color: var(--ux-line-strong); color: var(--ux-t1); }
+html.ux2 .ux2-tab.active { background: var(--ux-ink); color: #fff; border-color: var(--ux-ink); }
+html.ux2 body.theme-accessible .ux2-tab.active { background: #FFFF00; color: #000; border-color: #FFFF00; }
+html.ux2 .ux2-tab .ux2-tab-n { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: #DC2626; color: #fff; font-size: 11px; font-weight: 800; line-height: 20px; text-align: center; }
+@media (min-width: 768px) { html.ux2 .ux2-tabs { padding: 18px 24px 2px; } }
+
+/* ── 8. כפתורים ─────────────────────────────────────────────────────── */
+html.ux2 .btn {
+  min-height: 44px; padding: 0 18px; border-radius: 12px; font-weight: 700; font-size: 14.5px; gap: 8px; letter-spacing: 0;
+  transition: background .15s, box-shadow .15s, transform .1s, border-color .15s, color .15s;
+}
+html.ux2 .btn:active { transform: scale(.985); }
+html.ux2 .btn-sm { min-height: 38px; padding: 0 14px; font-size: 13.5px; border-radius: 10px; }
+@media (max-width: 767px) { html.ux2 .btn-sm { min-height: 44px; } }
+html.ux2 .btn-primary { background: var(--ux-act); color: #fff; box-shadow: 0 1px 0 rgba(255,255,255,.16) inset, 0 4px 12px rgba(12,124,89,.26); }
+html.ux2 .btn-primary:hover { background: var(--ux-act-600); transform: none; box-shadow: 0 1px 0 rgba(255,255,255,.16) inset, 0 6px 16px rgba(12,124,89,.32); }
+html.ux2 .btn-primary:active { background: var(--ux-act-700); transform: scale(.985); }
+html.ux2 .btn-gold { background: linear-gradient(145deg, #D9AE48, #B8891F); color: #fff; box-shadow: 0 4px 12px rgba(196,154,42,.3); }
+html.ux2 .btn-gold:hover { transform: none; box-shadow: 0 6px 16px rgba(196,154,42,.38); }
+html.ux2 .btn-ghost { background: transparent; border: 1px solid var(--ux-line-strong); color: var(--ux-t1); }
+html.ux2 .btn-ghost:hover { background: var(--ux-bg); border-color: #94A3B8; }
+html.ux2 .btn-outline { background: transparent; color: var(--ux-act); border: 1.5px solid var(--ux-act); }
+html.ux2 .btn-outline:hover { background: var(--ux-act-50); }
+html.ux2 .btn-secondary { background: var(--ux-bg); color: var(--ux-t1); border: 1px solid var(--ux-line); }
+html.ux2 .btn-secondary:hover { background: var(--ux-line); }
+html.ux2 .btn-danger { background: var(--ux-bad-bg); color: var(--ux-bad); }
+html.ux2 .btn-danger:hover { background: #DC2626; color: #fff; }
+html.ux2 .btn-icon { width: 44px; height: 44px; border-radius: 12px; background: var(--ux-bg); border: 1px solid transparent; color: var(--ux-t2); }
+html.ux2 .btn-icon:hover { background: var(--ux-line); }
+html.ux2 .btn[disabled], html.ux2 .btn:disabled { opacity: .5; cursor: not-allowed; box-shadow: none; }
+
+/* ── 9. טפסים ───────────────────────────────────────────────────────── */
+html.ux2 .form-label { font-size: 13px; font-weight: 700; color: var(--ux-t2); }
+html.ux2 .form-input {
+  min-height: 46px; padding: 11px 14px; border: 1.5px solid #D5DEEA; border-radius: 12px; background: var(--ux-card);
+  font-size: 15px; color: var(--ux-t1); transition: border-color .15s, box-shadow .15s, background .15s;
+}
+html.ux2 .form-input:hover { border-color: #AEBBCD; }
+html.ux2 .form-input:focus { border-color: var(--ux-act); box-shadow: var(--ux-ring); outline: 0; background: var(--ux-card); }
+html.ux2 .form-input::placeholder { color: #94A3B8; }
+html.ux2 textarea.form-input, html.ux2 .form-textarea { min-height: 96px; line-height: 1.55; }
+html.ux2 .search-input { min-height: 46px; border-radius: 14px; border: 1.5px solid #D5DEEA; padding: 0 16px; font-size: 15px; background: var(--ux-card); }
+html.ux2 .search-input:focus { border-color: var(--ux-act); box-shadow: var(--ux-ring); }
+html.ux2 .search-wrap { padding: 14px 16px 6px; }
+@media (max-width: 767px) { html.ux2 .form-input, html.ux2 .search-input { font-size: 16px; } }
+
+/* ── 10. חלונות (בטאב-שיט במובייל, דיאלוג בדסקטופ) ─────────────────────── */
+html.ux2 .modal-overlay { background: rgba(10,21,48,.5); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+html.ux2 .modal, html.ux2 .modal-sheet { border-radius: 26px 26px 0 0; padding: 20px 20px 26px; box-shadow: var(--ux-sh-3); max-width: 540px; }
+html.ux2 .modal-handle { width: 42px; height: 5px; background: #D5DCE6; border-radius: 3px; margin: 0 auto 14px; }
+@media (min-width: 640px) { html.ux2 .modal, html.ux2 .modal-sheet { border-radius: 24px; padding: 26px 26px 24px; } html.ux2 .modal-handle { display: none; } }
+html.ux2 .modal-header { margin-bottom: 18px; }
+html.ux2 .modal-title { font-size: 19px; font-weight: 800; color: var(--ux-t1); letter-spacing: -.2px; }
+html.ux2 .modal-close { width: 40px; height: 40px; border-radius: 50%; background: var(--ux-bg); color: var(--ux-t2); font-size: 20px; position: relative; transition: background .15s; }
+html.ux2 .modal-close:hover { background: var(--ux-line); }
+html.ux2 .modal-footer { border-top: 1px solid var(--ux-line-2); margin-top: 22px; padding-top: 16px; gap: 10px; }
+html.ux2 .modal-footer .btn { flex-shrink: 0; }
+
+/* ── 11. תפריט פעולות (חלון תחתון ופופאובר) ────────────────────────────── */
+html.ux2 .as-overlay { background: rgba(10,21,48,.46); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
+html.ux2 .as-panel { border-radius: 26px 26px 0 0; padding: 10px 12px calc(14px + env(safe-area-inset-bottom, 0px)); box-shadow: var(--ux-sh-3); max-width: 560px; }
+html.ux2 .as-overlay.as-popover .as-panel { border-radius: 18px; border: 1px solid var(--ux-line); box-shadow: 0 12px 40px rgba(15,31,61,.18); width: 280px; padding: 8px; }
+html.ux2 .as-handle { width: 42px; height: 5px; background: #D5DCE6; margin: 2px auto 10px; }
+html.ux2 .as-title { font-size: 13px; font-weight: 800; color: var(--ux-t3); padding: 4px 12px 8px; }
+html.ux2 .as-group { font-size: 12px; font-weight: 800; color: var(--ux-t3); padding: 14px 12px 4px; letter-spacing: .2px; }
+html.ux2 .as-item { min-height: 50px; border-radius: 14px; font-size: 15.5px; font-weight: 700; color: var(--ux-t1); gap: 14px; padding: 8px 12px; }
+html.ux2 .as-item:hover, html.ux2 .as-item:focus-visible { background: var(--ux-bg); }
+html.ux2 .as-item:focus-visible { box-shadow: inset 0 0 0 2px var(--ux-act); }
+html.ux2 .as-item-icon { width: 36px; height: 36px; border-radius: 11px; background: var(--ux-bg); display: grid; place-items: center; font-size: 17px; color: var(--ux-t2); flex: none; }
+html.ux2 .as-item-icon .ux-i { width: 20px; height: 20px; }
+html.ux2 .as-item:hover .as-item-icon, html.ux2 .as-item:focus-visible .as-item-icon { background: var(--ux-card); }
+html.ux2 .as-item-danger { color: var(--ux-bad); }
+html.ux2 .as-item-danger .as-item-icon { background: var(--ux-bad-bg); color: var(--ux-bad); }
+html.ux2 .as-sep { background: var(--ux-line-2); margin: 6px 10px; }
+
+/* ── 12. הודעות (Toast) ──────────────────────────────────────────────── */
+html.ux2 #toast-container { right: 16px; left: 16px; align-items: stretch; pointer-events: none; bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px) + 18px); }
+@media (min-width: 768px) { html.ux2 #toast-container { left: auto; right: auto; inset-inline-start: 24px; bottom: 24px; width: 380px; } }
+html.ux2 .toast {
+  pointer-events: auto; background: var(--ux-ink); color: #fff; padding: 13px 16px; border-radius: 14px; font-size: 14px; font-weight: 600;
+  box-shadow: 0 12px 32px rgba(10,21,48,.32); gap: 12px; border: 1px solid rgba(255,255,255,.08); position: relative; overflow: hidden;
+  padding-inline-start: 22px; line-height: 1.45;
+}
+html.ux2 .toast::before { content: ''; position: absolute; inset-block: 0; inset-inline-start: 0; width: 6px; background: #60A5FA; }
+html.ux2 .toast-success { background: var(--ux-ink); } html.ux2 .toast-success::before { background: #22C55E; }
+html.ux2 .toast-error { background: var(--ux-ink); } html.ux2 .toast-error::before { background: #F87171; }
+html.ux2 .toast-info { background: var(--ux-ink); } html.ux2 .toast-info::before { background: #60A5FA; }
+html.ux2 .toast-warning { background: var(--ux-ink); } html.ux2 .toast-warning::before { background: #FBBF24; }
+html.ux2 .toast-undo-btn { background: rgba(255,255,255,.14); border-radius: 10px; }
+html.ux2 .toast-undo-btn:hover { background: rgba(255,255,255,.22); }
+
+/* ── 13. כרטיסים, לוחות ורצועות נתונים ──────────────────────────────────── */
+html.ux2 .kpi-card, html.ux2 .chart-card, html.ux2 .pipeline-flow-card, html.ux2 .settings-section, html.ux2 .tool-card, html.ux2 .stat-card, html.ux2 .property-card, html.ux2 .info-card, html.ux2 .card {
+  background: var(--ux-card); border: 1px solid var(--ux-line); border-radius: 18px; box-shadow: var(--ux-sh-1);
+}
+html.ux2 .kpi-card:hover { transform: none; box-shadow: var(--ux-sh-2); }
+html.ux2 .kpi-card::after { display: none; }
+html.ux2 .kpi-card { padding: 16px; }
+html.ux2 .kpi-label { font-size: 12.5px; font-weight: 700; color: var(--ux-t3); }
+html.ux2 .kpi-value { font-size: 28px; font-weight: 800; color: var(--ux-t1); letter-spacing: -.5px; }
+html.ux2 .kpi-sub { font-size: 12.5px; color: var(--ux-t3); }
+html.ux2 .empty-state { padding: 48px 24px; }
+html.ux2 .empty-icon { width: 72px; height: 72px; border-radius: 22px; background: var(--ux-act-50); display: grid; place-items: center; font-size: 34px; margin-bottom: 16px; }
+html.ux2 .empty-title { font-size: 17px; font-weight: 800; color: var(--ux-t1); }
+html.ux2 .empty-sub { font-size: 14px; color: var(--ux-t3); margin-top: 6px; line-height: 1.55; max-width: 320px; }
+
+/* ── 14. לשוניות פנימיות וצ'יפים ──────────────────────────────────────── */
+html.ux2 .tab-btn { font-weight: 700; color: var(--ux-t3); }
+html.ux2 .tab-btn.active { color: var(--ux-act); border-bottom-color: var(--ux-act); }
+html.ux2 .lf-btn { border: 1px solid var(--ux-line-strong); background: var(--ux-card); border-radius: 22px; color: var(--ux-t1); }
+html.ux2 .lf-btn.active { border-color: var(--ux-act); color: var(--ux-act); background: var(--ux-act-50); }
+html.ux2 .lf-chip { background: var(--ux-act-50); color: var(--ux-act); }
+html.ux2 .qe-chip { border-width: 1.5px; font-weight: 700; }
+html.ux2 .ux-chip { display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 10px; border-radius: 13px; font-size: 12px; font-weight: 800; white-space: nowrap; flex: none; }
+html.ux2 .ux-chip .ux-i { width: 14px; height: 14px; stroke-width: 2.2; }
+html.ux2 .ux-chip.c-bad { background: var(--ux-bad-bg); color: var(--ux-bad); }
+html.ux2 .ux-chip.c-warn { background: var(--ux-warn-bg); color: var(--ux-warn); }
+html.ux2 .ux-chip.c-ok { background: var(--ux-ok-bg); color: var(--ux-ok); }
+html.ux2 .ux-chip.c-info { background: var(--ux-info-bg); color: var(--ux-info); }
+html.ux2 .ux-chip.c-mute { background: var(--ux-bg); color: var(--ux-t2); }
+
+/* ── 15. שורות ליד, משימה וסוויפ ──────────────────────────────────────── */
+html.ux2 .sw-row { border-radius: 16px; box-shadow: var(--ux-sh-1); border: 1px solid var(--ux-line); margin-bottom: 8px; background: var(--ux-card); }
+html.ux2 .sw-content { background: var(--ux-card); }
+html.ux2 .lr-card { min-height: 68px; padding: 8px 6px 8px 12px; gap: 12px; border-radius: 16px; }
+html.ux2 .lr-avatar { width: 42px; height: 42px; font-size: 14px; background: var(--ux-act-50); color: var(--ux-act-600); }
+html.ux2 .lr-name { font-size: 15px; font-weight: 800; color: var(--ux-t1); }
+html.ux2 .lr-meta { font-size: 12.5px; color: var(--ux-t3); }
+html.ux2 .lr-stage { font-weight: 800; color: color-mix(in srgb, var(--c) 55%, #0B1220); background: color-mix(in srgb, var(--c) 13%, #fff); }
+html.ux2 .lr-btn { color: var(--ux-t2); }
+html.ux2 .lr-btn:hover, html.ux2 .lr-btn:focus-visible { background: var(--ux-bg); }
+
+/* ── 16. באנרים, פס ניסיון וטעינה ─────────────────────────────────────── */
+html.ux2 #demo-banner { background: var(--ux-ink) !important; border-bottom: 0 !important; padding: 10px 16px !important; font-size: 13px !important; }
+/* כפתור הבאנר: טקסט כהה על זהב (ניגודיות AA), בלי לשנות את ה-markup */
+html.ux2 #demo-banner button { background: #E5B74A !important; color: var(--ux-ink) !important; min-height: 36px; padding: 6px 16px !important; border-radius: 10px !important; font-weight: 800 !important; }
+html.ux2 #demo-banner button:hover { background: #F0C45C !important; }
+html.ux2 #trial-banner { background: transparent; }
+html.ux2 #loading-overlay { background: radial-gradient(120% 90% at 50% 0%, #1B2F57 0%, #0F1F3D 55%, #0A1530 100%); }
+html.ux2 .loader-logo { font-size: 44px; letter-spacing: -1.5px; }
+html.ux2 .loader-logo span { color: var(--ux-gold); }
+html.ux2 .loader-dots span { background: #60A5FA; }
+html.ux2 .loader-skyline { display: none; }
+@keyframes ux-shimmer { 0% { background-position: 100% 0; } 100% { background-position: -100% 0; } }
+html.ux2 .ux-skel { background: linear-gradient(90deg, #E8EEF5 25%, #F4F7FB 37%, #E8EEF5 63%); background-size: 200% 100%; animation: ux-shimmer 1.4s ease infinite; border-radius: 10px; min-height: 14px; }
+html.ux2 .act-ticker-strip { display: none !important; }
+@media (prefers-reduced-motion: reduce) { html.ux2 .ux-skel { animation: none; } html.ux2 .screen { animation: none; } }
+
+/* ── 17. מסך "היום" ─────────────────────────────────────────────────── */
+html.ux2 .dashboard-greeting { padding: 22px 20px 6px; font-size: 27px; font-weight: 800; letter-spacing: -.6px; color: var(--ux-t1); line-height: 1.2; }
+html.ux2 .dashboard-greeting span { color: inherit; }
+html.ux2 .dashboard-date { font-size: 14px; color: var(--ux-t3); font-weight: 500; margin-top: 4px; letter-spacing: 0; }
+@media (min-width: 768px) { html.ux2 .dashboard-greeting { padding: 28px 24px 8px; font-size: 30px; } }
+
+html.ux2 .today-wrap { margin: 12px 16px 18px; }
+@media (min-width: 768px) { html.ux2 .today-wrap { margin: 14px 24px 22px; } }
+
+/* כרטיס המצב: מספר אחד גדול, פירוק לפי דחיפות, ושני נתוני רקע */
+html.ux2 .today-status {
+  position: relative; overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; row-gap: 14px;
+  font-size: 0; color: #fff; border: 0; border-radius: 24px; padding: 22px 20px 18px; margin-bottom: 22px;
+  background: radial-gradient(120% 140% at 100% 0%, #2A4272 0%, #1B2F57 38%, #0F1F3D 100%);
+  box-shadow: 0 16px 36px rgba(15,31,61,.26), 0 1px 0 rgba(255,255,255,.08) inset;
+}
+html.ux2 .today-status::before {
+  content: ''; position: absolute; inset-inline-start: -50px; top: -70px; width: 220px; height: 220px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(96,165,250,.28), transparent); pointer-events: none;
+}
+html.ux2 .today-status .ts-part { font-size: 14px; line-height: 1.4; position: relative; }
+html.ux2 .today-status .ts-need { grid-column: 1 / -1; order: 1; display: flex; align-items: baseline; gap: 12px; font-size: 17px; font-weight: 700; color: #fff; }
+html.ux2 .today-status .ts-need strong { font-size: 52px; line-height: .95; font-weight: 800; letter-spacing: -2px; color: #fff; }
+html.ux2 .today-status .ts-bar { grid-column: 1 / -1; order: 2; display: flex; gap: 4px; height: 10px; border-radius: 6px; overflow: hidden; position: relative; background: rgba(255,255,255,.1); }
+html.ux2 .today-status .ts-bar i { display: block; height: 100%; border-radius: 3px; min-width: 6px; }
+html.ux2 .today-status .ts-legend { grid-column: 1 / -1; order: 3; display: flex; flex-wrap: wrap; gap: 8px 16px; position: relative; font-size: 13px; font-weight: 600; color: rgba(255,255,255,.86); }
+html.ux2 .today-status .ts-legend span { display: inline-flex; align-items: center; gap: 7px; unicode-bidi: isolate; }
+html.ux2 .today-status .ts-legend i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+html.ux2 .today-status .ts-open, html.ux2 .today-status .ts-val {
+  order: 4; color: rgba(255,255,255,.72); font-size: 13px; font-weight: 500; border-top: 1px solid rgba(255,255,255,.14); padding-top: 12px;
+}
+html.ux2 .today-status .ts-open strong { color: #fff; font-weight: 800; font-size: 15px; }
+html.ux2 .today-status .ts-val { color: rgba(255,255,255,.72); }
+html.ux2 .ts-c-bad { background: #E5645A; } html.ux2 .ts-c-today { background: #60A5FA; } html.ux2 .ts-c-fresh { background: #4ADE80; } html.ux2 .ts-c-attn { background: #FBBF24; } html.ux2 .ts-c-cli { background: #94A3B8; }
+
+html.ux2 .today-group { margin-bottom: 20px; }
+html.ux2 .today-group-title { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 800; color: var(--ux-t1); margin: 4px 2px 10px; letter-spacing: -.1px; }
+html.ux2 .today-count { background: var(--ux-bg); color: var(--ux-t2); border: 1px solid var(--ux-line); font-size: 12px; font-weight: 800; min-width: 24px; height: 24px; line-height: 22px; border-radius: 12px; margin-inline-start: 0; }
+@media (min-width: 900px) { html.ux2 .today-group-rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
+
+html.ux2 .today-row {
+  display: flex; flex-direction: column; align-items: stretch; gap: 0; background: var(--ux-card); border: 1px solid var(--ux-line); border-radius: 20px;
+  padding: 14px 14px 12px; margin-bottom: 10px; box-shadow: var(--ux-sh-1); position: relative; transition: box-shadow .15s, border-color .15s;
+}
+@media (min-width: 900px) { html.ux2 .today-row { margin-bottom: 0; } }
+html.ux2 .today-row:hover { box-shadow: var(--ux-sh-2); border-color: var(--ux-line-strong); }
+html.ux2 .today-row::before { content: ''; position: absolute; inset-block: 14px; inset-inline-start: 0; width: 4px; border-radius: 0 4px 4px 0; background: var(--ux-line-strong); }
+html.ux2 .today-row.tg-overdue::before { background: #EF4444; }
+html.ux2 .today-row.tg-today::before { background: var(--ux-act); }
+html.ux2 .today-row.tg-fresh::before { background: #22C55E; }
+html.ux2 .today-row.tg-attention::before { background: #F59E0B; }
+html.ux2 .today-row.tg-clients::before { background: #94A3B8; }
+html.ux2 .today-main { display: flex; align-items: center; gap: 12px; padding: 0 2px 12px; border-radius: 12px; }
+html.ux2 .today-main:focus-visible { outline: 2px solid var(--ux-act); outline-offset: 2px; }
+html.ux2 .today-av {
+  width: 46px; height: 46px; border-radius: 50%; flex: none; display: grid; place-items: center; font-size: 15px; font-weight: 800;
+  background: var(--ux-act-50); color: var(--ux-act-600); letter-spacing: 0;
+}
+html.ux2 .tg-overdue .today-av { background: var(--ux-bad-bg); color: var(--ux-bad); }
+html.ux2 .tg-today .today-av { background: var(--ux-info-bg); color: var(--ux-info); }
+html.ux2 .tg-fresh .today-av { background: var(--ux-ok-bg); color: var(--ux-ok); }
+html.ux2 .tg-attention .today-av { background: var(--ux-warn-bg); color: var(--ux-warn); }
+html.ux2 .tg-clients .today-av { background: var(--ux-bg); color: var(--ux-t2); }
+html.ux2 .today-txt { flex: 1; min-width: 0; }
+html.ux2 .today-name { font-size: 16px; font-weight: 800; color: var(--ux-t1); letter-spacing: -.1px; }
+html.ux2 .today-why { font-size: 13.5px; color: var(--ux-t2); line-height: 1.45; margin-top: 2px; }
+html.ux2 .today-main .ux-chip { align-self: flex-start; margin-top: 2px; }
+html.ux2 .today-acts { display: flex; gap: 8px; border-top: 1px solid var(--ux-line-2); padding-top: 12px; align-items: center; }
+html.ux2 .today-btn {
+  width: 46px; height: 46px; border-radius: 14px; background: var(--ux-bg); color: var(--ux-t1); font-size: 0; display: grid; place-items: center;
+  transition: background .15s, transform .1s; border: 1px solid transparent;
+}
+html.ux2 .today-btn:hover { background: var(--ux-line); }
+html.ux2 .today-btn:active { transform: scale(.95); }
+html.ux2 .today-btn .ux-i { width: 21px; height: 21px; }
+html.ux2 .today-btn.today-call { background: var(--ux-act); color: #fff; box-shadow: 0 4px 12px rgba(12,124,89,.28); }
+html.ux2 .today-btn.today-call:hover { background: var(--ux-act-600); }
+html.ux2 .today-btn.today-done { flex: 1; width: auto; background: var(--ux-ok-bg); color: var(--ux-ok); font-size: 14.5px; font-weight: 800; display: inline-flex; gap: 8px; align-items: center; justify-content: center; padding: 0 14px; order: -1; }
+html.ux2 .today-btn.today-done:hover { background: #BBF7D0; }
+html.ux2 .today-btn.today-done .ux-i { width: 20px; height: 20px; stroke-width: 2.4; }
+html.ux2 .today-more, html.ux2 .today-old { border: 1.5px dashed var(--ux-line-strong); border-radius: 16px; color: var(--ux-t2); background: transparent; font-weight: 700; min-height: 48px; margin-top: 2px; }
+html.ux2 .today-more:hover, html.ux2 .today-old:hover { background: var(--ux-card); border-color: var(--ux-act); color: var(--ux-act); }
+html.ux2 .today-note { background: var(--ux-card); border: 1px solid var(--ux-line); border-radius: 16px; padding: 14px 16px; color: var(--ux-t2); font-size: 13.5px; margin-bottom: 12px; }
+html.ux2 .today-note a { color: var(--ux-act); font-weight: 700; }
+html.ux2 .today-empty { background: var(--ux-card); border: 1px dashed var(--ux-line-strong); border-radius: 20px; padding: 28px 20px; color: var(--ux-t2); font-size: 14.5px; line-height: 1.6; }
+
+/* ── 18. כרטיס המצב בדסקטופ: שתי עמודות, בלי שטח ריק ─────────────────────── */
+@media (min-width: 900px) {
+  html.ux2 .today-status { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); column-gap: 44px; row-gap: 12px; padding: 26px 32px; align-items: center; }
+  html.ux2 .today-status .ts-need { grid-column: 1; grid-row: 1; }
+  html.ux2 .today-status .ts-bar { grid-column: 1; grid-row: 2; }
+  html.ux2 .today-status .ts-legend { grid-column: 1; grid-row: 3; }
+  html.ux2 .today-status .ts-open, html.ux2 .today-status .ts-val { grid-column: 2; border-top: 0; padding-top: 0; border-inline-start: 1px solid rgba(255,255,255,.16); padding-inline-start: 28px; }
+  html.ux2 .today-status .ts-open { grid-row: 1 / 3; align-self: end; padding-bottom: 12px; }
+  html.ux2 .today-status .ts-val { grid-row: 3; align-self: start; }
+  html.ux2 .today-status .ts-open strong { font-size: 30px; font-weight: 800; letter-spacing: -.8px; display: inline-block; margin-inline-end: 6px; }
+}
+html.ux2 .today-status .ts-val strong { color: #fff; font-weight: 800; font-size: 15px; }
+
+/* ── 19. כותרות גיבור אחידות: נייבי עמוק במקום כחול בוהק או חום ───────────────── */
+html.ux2 .tools-header-strip, html.ux2 .pro-hub-hero, html.ux2 .mktg-fullservice-card, html.ux2 .marketing-header-strip, html.ux2 .pro-locked-hero {
+  background: radial-gradient(120% 140% at 100% 0%, #1B3560 0%, #12284A 45%, #0B1A33 100%);
+}
+html.ux2 .tools-header-strip, html.ux2 .marketing-header-strip { border-radius: 0 0 24px 24px; }
+html.ux2 .pro-hub-hero { border-radius: 0 0 28px 28px; }
+
+/* ── 21. כותרות מסך וכפתורי פעולה בראש המסך ────────────────────────────────── */
+html.ux2 .screen-header > div:last-child:not(:first-child) { display: flex; align-items: center; gap: 8px; }
+html.ux2 .screen-header .btn-add-lead-label, html.ux2 .screen-header .btn-primary.btn-sm { min-height: 42px; border-radius: 12px; }
+@media (min-width: 768px) {
+  html.ux2 .screen-header { padding: 18px 24px; }
+  html.ux2 .screen-body { padding: 24px; }
+  html.ux2 #main-content { padding-bottom: 80px; }
+}
+
+/* ── 22. מסך כניסה והרשמה: אותה שפה, כפתור פעולה כחול ──────────────────────── */
+html.ux2 #screen-login .btn.btn-primary {
+  background: var(--ux-act); border: 0; color: #fff;
+  box-shadow: 0 10px 26px rgba(12,124,89,.42), 0 1px 0 rgba(255,255,255,.2) inset;
+}
+html.ux2 #screen-login .btn.btn-primary:hover { background: var(--ux-act-600); box-shadow: 0 12px 30px rgba(12,124,89,.5); transform: none; }
+
+/* ── ניגודיות AA: תגיות, ציונים, לשוניות שלב, כפתור שיתוף ───────────────── */
+html.ux2 .score-hot  { background: var(--ux-ok-bg);   color: var(--ux-ok-t); }
+html.ux2 .score-warm { background: var(--ux-warn-bg); color: var(--ux-warn-t); }
+html.ux2 .score-cool { background: var(--ux-cool-bg); color: var(--ux-cool-t); }
+html.ux2 .score-cold { background: var(--ux-bad-bg);  color: var(--ux-bad-t); }
+html.ux2 .prop-share-btn { background: #0B7A6B; color: #fff; }
+html.ux2 .pro-chip-ai { background: linear-gradient(135deg, #C2410C, #B45309); }
+html.ux2 .pipeline-stage-tab { border: 1.5px solid var(--ux-line-strong); background: var(--ux-card); color: var(--ux-t2); }
+html.ux2 .pipeline-stage-tab::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--tab-clr, var(--ux-act)); flex: none; }
+html.ux2 .pipeline-stage-tab.active { background: var(--ux-ink); border-color: var(--ux-ink); color: #fff; }
+html.ux2 body.theme-accessible .pipeline-stage-tab.active { background: #FFFF00; border-color: #FFFF00; color: #000; }
+html.ux2 .pipeline-stage-tab-count { background: rgba(255,255,255,.22); }
+html.ux2 .pipeline-stage-tab:not(.active) .pipeline-stage-tab-count { background: var(--ux-bg); color: var(--ux-t2); }
+html.ux2 .kanban-count { background: color-mix(in srgb, var(--col-clr) 16%, #fff); color: color-mix(in srgb, var(--col-clr) 55%, #0B1220); }
+/* כפתורי וואטסאפ עם טקסט לבן: ירוק כהה יותר כדי לעבור ניגודיות AA (5.2:1) */
+html.ux2 .ref-btn-wa,
+html.ux2 [style*="background:#25D366"],
+html.ux2 [style*="background:linear-gradient(135deg,#25D366"] { background: #0B7A6B !important; color: #fff !important; }
+
+/* מסכי רשימה בדסקטופ: עמודה קריאה במקום שורות שנמתחות על כל הרוחב */
+@media (min-width: 1100px) {
+  html.ux2 #main-content > #screen-tasks, html.ux2 #main-content > #screen-recent-activity, html.ux2 #main-content > #screen-settings { max-width: 920px; }
+  html.ux2 #main-content > #screen-leads { max-width: 1060px; }
+}
+/* מצבים מעומעמים: עדיין קריאים (ניגודיות), ההבדל נוצר מהרקע והאייקון */
+html.ux2 .xps-card.xps-locked { opacity: 1; background: var(--ux-bg); border-style: dashed; }
+html.ux2 .xps-card.xps-locked .xps-card-icon { filter: grayscale(.85); opacity: .65; }
+html.ux2 .xps-card.xps-claimed { opacity: 1; }
+html.ux2 .task-item.done { opacity: .66; }
+html.ux2 .cal-cell.other-month { opacity: .62; }
+html.ux2 .ux2-look { box-shadow: var(--ux-sh-1); border-color: var(--ux-line); }
+html.ux2 .ux2-look-seg { background: var(--ux-bg); }
+html.ux2 .ux2-look-seg button[aria-pressed="true"] { background: var(--ux-card); color: var(--ux-t1); box-shadow: var(--ux-sh-2); }
+/* שורת משימה באיחור: גוון עדין שמתחלף בהתאם למצב הנגישות, ולא רקע בהיר קבוע */
+html.ux2 .task-item.overdue { background: var(--ux-bad-tint); }
+html.ux2 .settings-arrow { color: var(--ux-t3); }
+/* מצב נגישות: טקסט שנצבע בגווני navy הישנים (שבמצב נגישות הם משטחים כהים) נשאר קריא */
+html.ux2 .cal-nav-btn { color: var(--ux-t1); }
+html.ux2 body.theme-accessible .property-price { color: var(--ux-t1); }
+html.ux2 body.theme-accessible .task-lead-link { color: var(--ux-act) !important; }
+
+/* אייקוני KPI, כלים ופעילות: אריח עם אייקון SVG במקום אימוג'י */
+html.ux2 .kpi-icon[data-ux2i] { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 10px;
+  background: color-mix(in srgb, var(--kpi-accent, var(--ux-act)) 12%, #fff); color: color-mix(in srgb, var(--kpi-accent, var(--ux-act)) 72%, #0B1220); }
+html.ux2 .kpi-icon[data-ux2i] .ux-i { width: 22px; height: 22px; }
+html.ux2 .tool-card-icon[data-ux2i] { width: 40px; height: 40px; border-radius: 12px; }
+html.ux2 .tool-card-icon[data-ux2i] .ux-i { width: 22px; height: 22px; }
+html.ux2 .tool-icon-gold[data-ux2i] { color: var(--ux-gold-600); }
+html.ux2 .tool-icon-blue[data-ux2i] { color: var(--ux-act-600); }
+html.ux2 .tool-icon-purple[data-ux2i] { color: #6D28D9; }
+html.ux2 .tool-icon-green[data-ux2i] { color: var(--ux-ok-t); }
+html.ux2 .ra-icon[data-ux2i] { color: var(--ux-t2); }
+html.ux2 .ra-icon[data-ux2i] .ux-i { width: 18px; height: 18px; }
+html.ux2 .wa-template-btn .wa-icon[data-ux2i] { margin: 0 auto 6px; width: 36px; height: 36px; border-radius: 11px; background: var(--ux-bg); display: grid; place-items: center; color: var(--ux-t2); }
+html.ux2 .wa-template-btn .wa-icon[data-ux2i] .ux-i { width: 20px; height: 20px; }
+html.ux2 .spam-law-notice .sln-icon[data-ux2i] .ux-i { width: 18px; height: 18px; color: var(--ux-warn-t); }
+
+/* כרטיסי הקאנבן צרים: שם ופרטים יורדים לשורה שנייה במקום להיחתך בנקודות */
+html.ux2 .kanban-col .lr-name, html.ux2 .kanban-col .lr-meta { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; word-break: break-word; }
+
+
+/* משפך בדסקטופ: שני הכפתורים בעמודה אנכית, כדי שבכרטיס הצר יישאר לטקסט רוחב קריא (תקציב לא נשבר באמצע) */
+@media (min-width: 768px) {
+  html.ux2 .kanban-col .lr-card { display: grid; grid-template-columns: auto minmax(0, 1fr) 44px; column-gap: 8px; align-items: start; }
+  html.ux2 .kanban-col .lr-card > .lr-score, html.ux2 .kanban-col .lr-card > .lr-avatar { grid-column: 1; grid-row: 1 / span 2; margin-top: 2px; }
+  html.ux2 .kanban-col .lr-card > .lr-main { grid-column: 2; grid-row: 1 / span 2; align-self: stretch; }
+  html.ux2 .kanban-col .lr-card > .lr-btn { grid-column: 3; grid-row: 1; }
+  html.ux2 .kanban-col .lr-card > .lr-btn + .lr-more { grid-row: 2; }
+}
+</style>
+<!-- UX2:CSS:END -->
+<!-- UX2:AP:BEGIN -->
+<style id="ux2-ap-css">
+/* ═══════════════════════════════════════════════════════════════════════
+   UX2 · A+ : שפת העיצוב שנבחרה (קנבס בהיר, נייבי רק בשלד ובכרטיס הצעד הבא, ירוק לפעולה).
+   כתום #D66329 מותר רק למונה המשימות בניווט ולמונה המסנן הפעיל. הכול תחת html.ux2.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* הודעה חד פעמית להצעת העיצוב החדש: מוצגת בעיצוב הקודם, ולכן הכללים ללא html.ux2 */
+.ux2-offer { margin: 14px 16px 0; padding: 16px; background: var(--surface, #fff); border: 1px solid var(--border, #E2E8F0); border-inline-start: 4px solid #0C7C59; border-radius: 14px; }
+.ux2-offer-t { font-weight: 800; font-size: 15px; color: var(--gray-800, #1E293B); margin-bottom: 4px; }
+.ux2-offer-d { margin: 0 0 12px; font-size: 13px; line-height: 1.6; color: var(--gray-500, #526077); }
+.ux2-offer-a { display: flex; flex-wrap: wrap; gap: 8px; }
+.ux2-offer-a button { min-height: 44px; padding: 0 16px; border-radius: 10px; border: 0; font: inherit; font-weight: 700; font-size: 14px; cursor: pointer; }
+.ux2-offer-go { background: #0C7C59; color: #fff; }
+.ux2-offer-no { background: transparent; color: var(--gray-600, #475569); }
+@media (min-width: 768px) { .ux2-offer { margin: 16px 24px 0; max-width: 560px; } }
+/* ── פס עליון (מובייל) ── */
+html.ux2 .ux2-topbar { display: none; }
+@media (max-width: 767px) {
+  html.ux2 .ux2-topbar { display: flex; position: sticky; top: 0; z-index: 60; height: 56px; padding: 0 16px 0 4px; align-items: center; justify-content: space-between; background: var(--ux-ink); }
+}
+html.ux2 .ux2-lockup { direction: ltr; display: inline-flex; align-items: center; }
+html.ux2 .ux2-lockup img { display: block; height: 24px; width: auto; }
+html.ux2 .ux2-lockup .lk-sales { margin-inline-start: 10px; padding-inline-start: 10px; border-inline-start: 1px solid rgba(255,255,255,.22); font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--ux-mint); line-height: 1; }
+html.ux2 .ux2-avatar { width: 48px; height: 48px; display: grid; place-items: center; background: transparent; border: 0; padding: 0; cursor: pointer; }
+html.ux2 .ux2-avatar span { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 700; color: #fff; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); }
+html.ux2 .ux2-avatar:focus-visible { outline: 2px solid var(--ux-mint); outline-offset: -4px; border-radius: 12px; }
+/* סרגל הצד בדסקטופ: הלוגו הרשמי במקום הטקסט */
+html.ux2 .sidebar-logo .ux2-lockup img { height: 28px; }
+
+/* ── לשוניות האזור: קו תחתון פעיל במקום כפתורים עגולים ── */
+html.ux2 .ux2-tabs { gap: 4px; padding: 0 12px; background: var(--ux-card); border-bottom: 1px solid var(--ux-line); }
+html.ux2 .ux2-tab { position: relative; height: 46px; min-height: 46px; padding: 0 12px; border: 0; border-radius: 0; background: transparent; box-shadow: none; color: var(--ux-t3); font-size: 14.5px; font-weight: 600; }
+html.ux2 .ux2-tab .ux-i { display: none; }
+html.ux2 .ux2-tab:hover { background: transparent; color: var(--ux-t1); }
+html.ux2 .ux2-tab.active { background: transparent; border: 0; box-shadow: none; color: var(--ux-t1); }
+html.ux2 .ux2-tab.active::after { content: ""; position: absolute; inset-inline: 10px; bottom: -1px; height: 3px; border-radius: 3px 3px 0 0; background: var(--ux-act); }
+html.ux2 .ux2-tab .ux2-tab-n { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: var(--ux-t1); color: #fff; font-size: 11.5px; font-weight: 700; line-height: 20px; box-shadow: none; }
+
+/* ── ניווט תחתון ── */
+html.ux2 #bottom-nav { background: var(--ux-card); backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none; padding: 0 4px env(safe-area-inset-bottom, 0px); gap: 0; }
+html.ux2 .bottom-nav-item { position: relative; justify-content: center; border-radius: 0; min-height: 64px; padding: 0; gap: 3px; color: var(--ux-t3); }
+html.ux2 .bottom-nav-item .bn-ic, html.ux2 .bottom-nav-item.active .bn-ic { width: auto; height: auto; background: transparent; border-radius: 0; }
+html.ux2 .bottom-nav-item.active { color: var(--ux-t1); }
+html.ux2 .bottom-nav-item.active .bn-ic { color: var(--ux-act); }
+html.ux2 .bottom-nav-item.active::before { content: ""; position: absolute; top: 0; inset-inline: 0; margin-inline: auto; width: 28px; height: 3px; border-radius: 0 0 3px 3px; background: var(--ux-act); }
+html.ux2 .bottom-nav-item.bn-add::before { display: none; }
+html.ux2 .bn-add .bn-plus { width: 52px; height: 52px; border-radius: 16px; margin-top: -22px; background: var(--ux-act); box-shadow: 0 8px 18px rgba(12,124,89,.32); }
+html.ux2 .bn-add .bn-plus .ux-i { stroke-width: 2.2; }
+html.ux2 .bn-add .bn-lbl { color: var(--ux-t3); }
+html.ux2 .bottom-nav-item .bn-badge { top: 8px; background: var(--ux-or); color: var(--ux-on-or); box-shadow: 0 0 0 2px var(--ux-card); }
+html.ux2 .ux2-ni .ux2-badge.bd-urgent { background: var(--ux-or); color: var(--ux-on-or); }
+
+/* ── מסך היום: כותרת ── */
+html.ux2 .dashboard-greeting { position: relative; padding: 42px 16px 0; font-size: 28px; font-weight: 800; letter-spacing: -.01em; line-height: 1.15; }
+html.ux2 .dashboard-date { position: absolute; top: 18px; inset-inline-start: 16px; font-size: 13.5px; font-weight: 600; color: var(--ux-t3); margin: 0; letter-spacing: 0; }
+html.ux2 .dashboard-greeting .tutorial-btn { display: block; margin: 0 0 -6px; min-height: 44px; padding: 0; background: transparent; border: 0; color: var(--ux-act); font-size: 13px; font-weight: 700; box-shadow: none; }
+@media (min-width: 768px) { html.ux2 .dashboard-greeting { padding: 46px 24px 0; } html.ux2 .dashboard-date { top: 22px; inset-inline-start: 24px; } }
+
+/* ── מסך היום: ספר ספירות, הצעד הבא, מרכז פעולות ── */
+html.ux2 .ap-today { margin: 6px 16px 20px; }
+@media (min-width: 768px) { html.ux2 .ap-today { margin: 8px 24px 24px; max-width: 980px; } }
+html.ux2 .ap-t-overdue { --gc: var(--ux-bad); --gb: var(--ux-bad-bg); }
+html.ux2 .ap-t-today { --gc: var(--ux-info); --gb: var(--ux-info-bg); }
+html.ux2 .ap-t-fresh { --gc: var(--ux-ok); --gb: var(--ux-ok-bg); }
+html.ux2 .ap-t-attention { --gc: var(--ux-warn); --gb: var(--ux-warn-bg); }
+html.ux2 .ap-t-clients { --gc: #4F5D75; --gb: #ECEFF3; }
+html.ux2 .ap-ledger { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.5fr); background: var(--ux-card); border: 1px solid var(--ux-line); border-radius: 16px; }
+html.ux2 .ap-stat { padding: 14px 16px; border-inline-start: 1px solid var(--ux-line); min-width: 0; }
+html.ux2 .ap-stat:first-child { border-inline-start: 0; }
+html.ux2 .ap-stat b { display: block; font-size: 26px; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; letter-spacing: -.4px; white-space: nowrap; }
+html.ux2 .ap-stat span { display: block; margin-top: 3px; font-size: 12.5px; color: var(--ux-t3); font-weight: 600; }
+html.ux2 .ap-stat small { display: block; margin-top: 2px; font-size: 12.5px; color: var(--ux-t3); font-weight: 500; line-height: 1.3; }
+html.ux2 .ap-stat.need b { color: var(--ux-bad); }
+html.ux2 .ap-focus { position: relative; overflow: hidden; margin-top: 16px; padding: 18px 18px 8px; border-radius: 20px; color: #fff; background: linear-gradient(155deg, #12284A 0%, #0B1A33 62%); }
+html.ux2 .ap-focus::after { content: ""; position: absolute; inset-inline-start: -50px; top: -60px; width: 190px; height: 190px; border-radius: 50%; background: radial-gradient(circle, rgba(125,224,181,.20), transparent 68%); pointer-events: none; }
+html.ux2 .ap-fx-top { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+html.ux2 .ap-eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 700; color: var(--ux-mint); }
+html.ux2 .ap-eyebrow .ux-i { width: 18px; height: 18px; }
+html.ux2 .ap-late { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 99px; color: #BFE9D4; background: rgba(125,224,181,.14); }
+html.ux2 .ap-focus.ap-t-overdue .ap-late { color: #FFB9B2; background: rgba(255,120,105,.14); }
+html.ux2 .ap-fname { position: relative; margin-top: 12px; cursor: pointer; border-radius: 10px; }
+html.ux2 .ap-fname:focus-visible { outline: 2px solid var(--ux-mint); outline-offset: 3px; }
+html.ux2 .ap-focus h2 { font-size: 25px; font-weight: 800; line-height: 1.2; color: #fff; }
+html.ux2 .ap-why { font-size: 15px; color: rgba(255,255,255,.82); margin-top: 3px; }
+html.ux2 .ap-fmeta { position: relative; display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 10px; font-size: 13px; color: rgba(255,255,255,.7); }
+html.ux2 .ap-note { position: relative; display: flex; gap: 8px; margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,.07); color: rgba(255,255,255,.82); }
+html.ux2 .ap-note .ux-i { width: 16px; height: 16px; flex: none; margin-top: 2px; }
+html.ux2 .ap-note p { margin: 0; font-size: 13px; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+html.ux2 .ap-facts { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+html.ux2 .ap-btn { height: 48px; border-radius: 12px; padding: 0 18px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-weight: 700; font-size: 15px; white-space: nowrap; border: 0; cursor: pointer; }
+html.ux2 .ap-btn.mint { background: var(--ux-mint); color: #0B1A33; }
+html.ux2 .ap-btn.ghost { background: transparent; border: 1px solid rgba(255,255,255,.28); color: #fff; }
+html.ux2 .ap-btn .ux-i { width: 20px; height: 20px; }
+html.ux2 .ap-fsec { position: relative; display: flex; gap: 2px; margin-top: 10px; padding: 4px 0; border-top: 1px solid rgba(255,255,255,.12); }
+html.ux2 .ap-lk { min-height: 44px; padding: 0 10px; display: inline-flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 600; color: rgba(255,255,255,.88); background: transparent; border: 0; border-radius: 10px; cursor: pointer; }
+html.ux2 .ap-lk:hover { background: rgba(255,255,255,.08); }
+html.ux2 .ap-lk .ux-i { width: 18px; height: 18px; }
+html.ux2 .ap-lk-more { margin-inline-start: auto; min-width: 44px; justify-content: center; }
+html.ux2 .ap-btn:focus-visible, html.ux2 .ap-lk:focus-visible { outline: 2px solid var(--ux-mint); outline-offset: 2px; }
+/* מרכז פעולות */
+html.ux2 .ap-center { margin-top: 24px; }
+html.ux2 .ap-ch { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+html.ux2 .ap-ch h2 { font-size: 17px; font-weight: 800; line-height: 1.2; }
+html.ux2 .ap-ch p { margin: 3px 0 0; font-size: 13px; color: var(--ux-t3); font-weight: 600; }
+html.ux2 .ap-sort { font-size: 12.5px; font-weight: 700; color: var(--ux-t3); white-space: nowrap; }
+html.ux2 .ap-seg { display: flex; gap: 8px; margin: 12px -16px 0; padding: 2px 16px 4px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; }
+html.ux2 .ap-seg::-webkit-scrollbar { display: none; }
+@media (min-width: 768px) { html.ux2 .ap-seg { margin-inline: 0; padding-inline: 0; flex-wrap: wrap; overflow: visible; } }
+html.ux2 .ap-sg { flex: none; scroll-snap-align: center; height: 44px; padding: 0 8px 0 14px; border-radius: 99px; border: 1px solid var(--ux-line-strong); background: var(--ux-card); display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: var(--ux-t2); white-space: nowrap; cursor: pointer; }
+html.ux2 .ap-sg b { min-width: 24px; height: 24px; padding: 0 7px; border-radius: 12px; background: #ECEFF3; color: var(--ux-t2); font-size: 12.5px; font-weight: 800; display: grid; place-items: center; font-variant-numeric: tabular-nums; }
+html.ux2 .ap-sg:hover { border-color: var(--ux-t2); }
+html.ux2 .ap-sg.on { background: var(--ux-t1); border-color: var(--ux-t1); color: #fff; }
+html.ux2 .ap-sg.on b { background: var(--ux-or); color: var(--ux-on-or); }
+html.ux2 .ap-sg:focus-visible, html.ux2 .ap-more:focus-visible { outline: 2px solid var(--ux-act); outline-offset: 2px; }
+html.ux2 .ap-list { list-style: none; margin: 12px 0 0; padding: 0; background: var(--ux-card); border: 1px solid var(--ux-line); border-radius: 16px; overflow: hidden; }
+html.ux2 .ap-row { display: flex; align-items: center; gap: 4px; padding: 10px 6px 10px 8px; padding-inline-start: 14px; min-height: 84px; border-top: 1px solid var(--ux-line); }
+html.ux2 .ap-row:first-child { border-top: 0; }
+html.ux2 .ap-txt { flex: 1; min-width: 0; cursor: pointer; border-radius: 8px; }
+html.ux2 .ap-txt:focus-visible { outline: 2px solid var(--ux-act); outline-offset: 2px; }
+html.ux2 .ap-txt b { display: block; font-size: 15.5px; font-weight: 700; line-height: 1.3; }
+html.ux2 .ap-txt .why { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 13px; color: var(--ux-t3); line-height: 1.35; margin-top: 1px; }
+html.ux2 .ap-meta { display: flex; align-items: center; gap: 10px; margin-top: 7px; flex-wrap: wrap; }
+html.ux2 .ap-chip { display: inline-flex; align-items: center; height: 24px; padding: 0 9px; border-radius: 99px; font-size: 12px; font-weight: 700; background: var(--gb, #ECEFF3); color: var(--gc, #4F5D75); white-space: nowrap; }
+html.ux2 .ap-val { font-size: 13px; font-weight: 800; color: var(--ux-t2); font-variant-numeric: tabular-nums; }
+html.ux2 .ap-acts { display: flex; align-items: center; flex: none; }
+html.ux2 .ap-ib { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; border: 0; background: transparent; color: var(--ux-t2); cursor: pointer; padding: 0; }
+html.ux2 .ap-ib:hover { background: #ECEFF3; }
+html.ux2 .ap-ib .ux-i { width: 21px; height: 21px; }
+html.ux2 .ap-ib.call { background: var(--ux-act); color: #fff; margin-inline-end: 2px; }
+html.ux2 .ap-ib.call:hover { background: var(--ux-act-600); }
+html.ux2 .ap-ib:focus-visible { outline: 2px solid var(--ux-act); outline-offset: -2px; }
+html.ux2 .ap-more { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 48px; margin-top: 10px; border: 1px solid var(--ux-line-strong); border-radius: 12px; background: var(--ux-card); color: var(--ux-t2); font-weight: 700; font-size: 14.5px; cursor: pointer; }
+html.ux2 .ap-more:hover { border-color: var(--ux-t2); }
+html.ux2 .ap-more .ux-i { width: 18px; height: 18px; }
+html.ux2 .ap-flip { transform: rotate(180deg); }
+html.ux2 .ap-empty { padding: 28px 16px; text-align: center; color: var(--ux-t3); font-size: 14px; margin: 0; }
+html.ux2 .ap-old { margin-top: 14px; }
+html.ux2 .ap-note-card { margin-top: 14px; padding: 14px 16px; background: var(--ux-card); border: 1px solid var(--ux-line); border-radius: 16px; color: var(--ux-t2); font-size: 13.5px; line-height: 1.6; }
+html.ux2 .ap-note-card a { color: var(--ux-act); font-weight: 700; }
+@media (min-width: 768px) { html.ux2 .ap-facts { grid-template-columns: repeat(2, minmax(0, 190px)); justify-content: start; } html.ux2 .ap-focus { padding-inline: 22px; } }
+/* דסקטופ: פרטי הליד בצד אחד והפעולות הראשיות בצד השני, בלי שטח ריק בכרטיס */
+@media (min-width: 900px) {
+  html.ux2 .ap-focus { display: grid; grid-template-columns: minmax(0, 1fr) 250px; column-gap: 40px; align-items: start; padding: 22px 26px 10px; grid-template-areas: "top facts" "name facts" "meta facts" "note facts" "sec sec"; }
+  html.ux2 .ap-fx-top { grid-area: top; justify-content: flex-start; gap: 14px; }
+  html.ux2 .ap-fname { grid-area: name; }
+  html.ux2 .ap-fmeta { grid-area: meta; }
+  html.ux2 .ap-note { grid-area: note; }
+  html.ux2 .ap-facts { grid-area: facts; grid-template-columns: 1fr; align-self: center; margin-top: 0; }
+  html.ux2 .ap-fsec { grid-area: sec; }
+  html.ux2 .ap-focus h2 { font-size: 28px; }
+}
+/* מסכים צרים מאוד (מתחת ל-360px): הפעולות יורדות לשורה משלהן מתחת לטקסט, כדי שהשם והסיבה לא ייחתכו והפעולות יישארו בלחיצה אחת */
+@media (max-width: 359px) {
+  html.ux2 .ap-row { flex-wrap: wrap; padding-block: 12px 4px; padding-inline-end: 8px; }
+  html.ux2 .ap-txt { flex: 1 1 100%; }
+  html.ux2 .ap-acts { flex: 1 1 100%; justify-content: flex-start; margin-top: 4px; }
+}
+@media (min-width: 900px) {
+  html.ux2 .ap-row { min-height: 72px; padding-inline-start: 20px; }
+  html.ux2 .ap-txt { flex: 0 1 680px; display: grid; grid-template-columns: minmax(0, 1fr) 104px 92px; grid-template-areas: "n c v" "w c v"; column-gap: 20px; align-items: center; }
+  html.ux2 .ap-txt b { grid-area: n; align-self: end; }
+  html.ux2 .ap-txt .why { grid-area: w; align-self: start; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  html.ux2 .ap-meta { display: contents; }
+  html.ux2 .ap-meta .ap-chip { grid-area: c; justify-self: start; }
+  html.ux2 .ap-meta .ap-val { grid-area: v; justify-self: end; }
+  html.ux2 .ap-acts { margin-inline-start: auto; }
+}
+html.ux2 .ap-card { margin-top: 20px; padding: 16px; background: var(--ux-card); border: 1px solid var(--ux-line); border-radius: 16px; }
+html.ux2 .ap-card h3 { display: flex; align-items: center; justify-content: space-between; font-size: 15px; font-weight: 800; }
+html.ux2 .ap-link { min-height: 44px; padding: 0 4px; margin: -10px 0; background: transparent; border: 0; font-size: 13px; font-weight: 700; color: var(--ux-act); cursor: pointer; }
+html.ux2 .ap-stack { display: flex; gap: 3px; height: 10px; margin-top: 14px; }
+html.ux2 .ap-stack i { display: block; border-radius: 3px; min-width: 6px; }
+html.ux2 .ap-leg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; margin-top: 14px; }
+html.ux2 .ap-leg div { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ux-t2); min-width: 0; }
+html.ux2 .ap-leg i { width: 8px; height: 8px; border-radius: 2px; flex: none; }
+html.ux2 .ap-leg b { margin-inline-start: auto; font-variant-numeric: tabular-nums; }
+@media (min-width: 768px) { html.ux2 .ap-leg { grid-template-columns: repeat(3, 1fr); } }
+
+/* ═══ מסך היום: הבלוקים שמתחת למרכז הפעולות, באותה שפה ═══════════════════════════════
+   שוליים אחידים לכל הבלוקים (16 במובייל, 24 בדסקטופ), כרטיסים שטוחים, בלי הילות ושיפועים ישנים.
+   כל הכללים מכסים רק עיצוב. הסימון והפעולות הקיימים לא משתנים. */
+html.ux2 #screen-dashboard { --ap-g: 16px; }
+@media (min-width: 768px) { html.ux2 #screen-dashboard { --ap-g: 24px; } }
+html.ux2 #screen-dashboard > :is(.section-header, #dash-tasks, #dash-renewals, #kpi-row, #dash-hot-leads, .re-shortcuts, .dash-section, .pipeline-flow-card, .dash-more, .activity-list, #dash-getting-started, #dash-trial-card) {
+  margin-inline: var(--ap-g) !important;
+}
+html.ux2 #screen-dashboard > :is(.section-header, #dash-tasks, #dash-renewals, #kpi-row, #dash-hot-leads, .re-shortcuts, .dash-section, .dash-more, .activity-list, #dash-trial-card) { padding-inline: 0 !important; }
+@media (min-width: 768px) {
+  html.ux2 #screen-dashboard > :is(.section-header, #dash-tasks, #dash-renewals, #kpi-row, #dash-hot-leads, .re-shortcuts, .dash-section, .pipeline-flow-card, .dash-more, .activity-list, #dash-getting-started, #dash-trial-card) { max-width: 980px; }
+}
+html.ux2 #screen-dashboard > .section-header { display: flex; align-items: center; justify-content: space-between; margin-block: 28px 10px; }
+html.ux2 #screen-dashboard .section-title { font-size: 17px; font-weight: 800; line-height: 1.2; }
+html.ux2 #screen-dashboard .section-link { min-height: 44px; margin-block: -8px; padding-inline: 4px; }
+
+/* משימות דחופות */
+html.ux2 #dash-tasks { display: flex; flex-direction: column; gap: 8px; }
+html.ux2 #dash-tasks > div:only-child:not(.task-item) { display: flex; align-items: center; gap: 10px; padding: 14px 16px !important; background: var(--ux-card); border: 1px solid var(--ux-line); border-radius: 16px; color: var(--ux-t2) !important; font-size: 14px !important; font-weight: 600; }
+html.ux2 #dash-tasks > div:only-child:not(.task-item) .ux-i { width: 20px; height: 20px; flex: none; color: var(--ux-act); }
+
+/* שורת מדדים: כרטיס אחד עם תאים, כמו ספר הספירות שבראש המסך */
+html.ux2 #screen-dashboard > #kpi-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-block: 20px 0; padding-block: 0 !important; background: var(--ux-card); border: 1px solid var(--ux-line); border-radius: 16px; overflow: hidden; }
+html.ux2 #kpi-row .kpi-card { min-width: 0; padding: 14px 16px; background: transparent; border: 0; border-radius: 0; box-shadow: none; }
+html.ux2 #kpi-row .kpi-card:nth-child(even) { border-inline-start: 1px solid var(--ux-line); }
+html.ux2 #kpi-row .kpi-card:nth-child(n+3) { border-top: 1px solid var(--ux-line); }
+html.ux2 #kpi-row .kpi-icon[data-ux2i] { width: 32px; height: 32px; margin-bottom: 10px; border-radius: 10px; background: var(--ux-bg); color: var(--ux-t2); }
+html.ux2 #kpi-row .kpi-icon[data-ux2i] .ux-i { width: 18px; height: 18px; }
+html.ux2 #kpi-row .kpi-value { margin-top: 2px; font-size: 26px; line-height: 1.15; letter-spacing: -.4px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+html.ux2 #kpi-row .kpi-sub { margin-top: 2px; }
+@media (min-width: 768px) {
+  html.ux2 #screen-dashboard > #kpi-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  html.ux2 #kpi-row .kpi-card:nth-child(n+2) { border-inline-start: 1px solid var(--ux-line); }
+  html.ux2 #kpi-row .kpi-card:nth-child(n+3) { border-top: 0; }
+}
+/* מדדים: "עסקאות פעילות" זהה ל"לידים פתוחים" ו"שווי צינור" זהה ל"שווי פתוח" בספר הספירות (אותו חישוב על אותם לידים), ולכן מוסתרים בעיצוב החדש. נשארים המדדים שאינם חוזרים */
+html.ux2 #kpi-row .kpi-card[data-kpi="active"], html.ux2 #kpi-row .kpi-card[data-kpi="value"] { display: none; }
+html.ux2 #screen-dashboard > #kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+html.ux2 #kpi-row .kpi-card[data-kpi="new"] { border: 0; }
+html.ux2 #kpi-row .kpi-card[data-kpi="closed"] { border-top: 0; border-inline-start: 1px solid var(--ux-line); }
+
+/* קיצורי דרך לפי תחום (נדל"ן, עו"ד, עיצוב): אריחים נייטרליים כמו שאר המסך, בלי צבע מותג לכל כפתור */
+html.ux2 #screen-dashboard > .re-shortcuts { margin-top: 24px !important; margin-bottom: 0 !important; }
+html.ux2 .re-shortcuts-title { font-size: 15px; font-weight: 800; letter-spacing: 0; color: var(--ux-t1); margin-bottom: 10px; }
+html.ux2 .re-shortcuts-row { display: flex; flex-wrap: wrap; gap: 8px; }
+html.ux2 .re-shortcut-btn { flex: 1 1 calc(33.333% - 8px); min-width: 104px; min-height: 48px; padding: 8px 10px; gap: 8px; border-radius: 12px; font-size: 14px; font-weight: 700; background: var(--ux-card) !important; color: var(--ux-t1) !important; border: 1px solid var(--ux-line) !important; box-shadow: none !important; }
+@media (min-width: 768px) { html.ux2 .re-shortcut-btn { flex: 1 1 120px; } }
+html.ux2 .re-shortcut-btn:active { transform: none; background: var(--ux-bg) !important; }
+html.ux2 .re-shortcut-icon { display: inline-flex; }
+html.ux2 .re-shortcut-icon .ux-i { width: 18px; height: 18px; color: var(--ux-t2); }
+html.ux2 .re-logo-mono { width: 22px; height: 22px; background: var(--ux-bg); color: var(--ux-t2); font-size: 10px; }
+
+/* כרטיס ההישגים: אייקונים אחידים במקום אימוג'י (ההחלפה ב-iconizeGame, הטקסט לא משתנה) */
+html.ux2 .ux-gi { display: inline-flex; align-items: center; vertical-align: middle; margin-inline-end: 6px; }
+html.ux2 .ux-gi .ux-i { width: 16px; height: 16px; }
+html.ux2 .gamify-avatar .ux-gi { margin: 0; color: var(--ux-mint); }
+html.ux2 .gamify-avatar .ux-gi .ux-i { width: 26px; height: 26px; }
+html.ux2 .gamify-streak .ux-gi { color: var(--ux-mint); margin-inline-end: 4px; }
+html.ux2 .gamify-streak .ux-gi .ux-i { width: 14px; height: 14px; }
+html.ux2 .gamify-milestone-label .ux-gi, html.ux2 .gamify-prizes-title .ux-gi { color: var(--ux-mint); margin-inline-end: 6px; }
+html.ux2 .gamify-milestone-label .ux-gi .ux-i { width: 14px; height: 14px; }
+html.ux2 .gamify-milestone-name .ux-gi { color: var(--ux-mint); }
+html.ux2 .gamify-prize-icon .ux-gi { margin: 0; color: rgba(255,255,255,.88); }
+html.ux2 .gamify-prize-icon .ux-gi .ux-i { width: 22px; height: 22px; }
+html.ux2 .gamify-prize-xp-tag .ux-gi { margin-inline-end: 4px; }
+html.ux2 .gamify-prize-xp-tag .ux-gi .ux-i { width: 12px; height: 12px; }
+html.ux2 .gamify-badge .ux-gi { margin-inline-end: 4px; }
+html.ux2 .gamify-badge .ux-gi .ux-i { width: 14px; height: 14px; }
+html.ux2 .gamify-daily-icon .ux-gi, html.ux2 .gamify-daily-done .ux-gi { margin: 0; color: var(--ux-mint); }
+html.ux2 .gamify-daily-icon .ux-gi .ux-i { width: 24px; height: 24px; }
+html.ux2 .gamify-daily-done .ux-gi .ux-i { width: 20px; height: 20px; }
+html.ux2 #gamify-activation-gate .ux-gi { margin: 0 0 8px; color: var(--ux-mint); }
+html.ux2 #gamify-activation-gate .ux-gi .ux-i { width: 32px; height: 32px; }
+/* לידים חמים: מבוססים על ציון AI, ולכן מוסתרים כל עוד ה-AI כבוי (בעיצוב החדש בלבד, ללא שינוי בעיצוב הקודם) */
+html.ux2.ai-off #dash-hot-header, html.ux2.ai-off #dash-hot-leads { display: none !important; }
+
+/* אייקונים קטנים בתוך טקסט (סוג משימה, לידים קרים): אותו סט, בלי אימוג'י */
+html.ux2 .task-ty .ux-i { width: 16px; height: 16px; margin-inline-end: 4px; vertical-align: -3px; color: var(--ux-t2); }
+html.ux2 .cold-ic .ux-i { width: 14px; height: 14px; vertical-align: -2px; color: var(--ux-info); }
+html.ux2 .cold-ic { display: inline-flex; align-items: center; }
+html.ux2 .cold-btn { display: inline-flex; align-items: center; gap: 6px; }
+html.ux2 .cold-btn .cold-ic .ux-i { width: 16px; height: 16px; vertical-align: 0; color: currentColor; }
+html.ux2 .tip-ic .ux-i { width: 16px; height: 16px; margin-inline-end: 4px; vertical-align: -3px; color: var(--ux-warn); }
+html.ux2 .activity-toggle-btn { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; }
+html.ux2 .activity-toggle-btn .ux-i { width: 16px; height: 16px; }
+html.ux2 .activity-toggle-btn .ux-flip { transform: rotate(180deg); }
+/* כותרת הלידים הקרים נמצאת בתוך הבלוק ולא ישירות במסך, ולכן מקבלת את אותם שוליים */
+html.ux2 .dash-section > .section-header { display: flex; align-items: center; justify-content: space-between; margin: 28px 0 10px !important; padding-inline: 0 !important; }
+
+/* כרטיס "נתחיל לבנות" של לקוח בלי לידים: אותו כרטיס שטוח, אייקונים ומספרי שלבים */
+html.ux2 #dash-getting-started.card { margin-block: 0 !important; padding: 20px 16px !important; background: var(--ux-card); border: 1px solid var(--ux-line); border-radius: 16px; box-shadow: none; }
+html.ux2 #dash-getting-started .gs-inner { padding: 0 !important; }
+html.ux2 #dash-getting-started .gs-hero { width: 56px; height: 56px; margin: 0 auto 14px !important; border-radius: 16px; background: var(--ux-act-50); color: var(--ux-act); display: grid; place-items: center; font-size: 0 !important; }
+html.ux2 #dash-getting-started .gs-hero .ux-i { width: 28px; height: 28px; }
+html.ux2 #dash-getting-started .gs-title { font-size: 20px !important; font-weight: 800; line-height: 1.25; letter-spacing: -.2px; color: var(--ux-t1); margin-bottom: 6px !important; }
+html.ux2 #dash-getting-started .gs-sub { font-size: 15px !important; line-height: 1.6; color: var(--ux-t2) !important; margin: 0 auto 18px !important; max-width: 520px; }
+html.ux2 #dash-getting-started .gs-actions .btn { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+html.ux2 #dash-getting-started .gs-actions .ux-i { width: 18px; height: 18px; flex: none; }
+@media (max-width: 480px) { html.ux2 #dash-getting-started .gs-actions .btn { flex: 1 1 100%; } }
+html.ux2 #dash-getting-started .gs-steps { margin-top: 20px !important; gap: 8px !important; }
+html.ux2 #dash-getting-started .gs-step { gap: 12px !important; padding: 12px 14px !important; background: var(--ux-bg) !important; border: 1px solid var(--ux-line); border-radius: 12px !important; font-size: 14px !important; line-height: 1.45; color: var(--ux-t1); }
+html.ux2 #dash-getting-started .gs-num { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--ux-ink); color: #fff; display: grid; place-items: center; font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+/* שווי צינור לפי שלב (הרצועה הנעה): צ'יפים נייטרליים, בלי צבע לכל שלב */
+html.ux2 #screen-dashboard > .pipeline-flow-card { margin-block: 20px 0; padding: 16px; border-radius: 16px; box-shadow: none; }
+html.ux2 .pipeline-flow-card .chart-card-title { font-size: 15px; font-weight: 800; color: var(--ux-t1); margin-bottom: 12px; }
+html.ux2 .pipeline-flow-lane-head { font-size: 13px; color: var(--ux-t2); }
+html.ux2 .pipeline-flow-lane-total { color: var(--ux-t1); font-variant-numeric: tabular-nums; }
+html.ux2 .pipeline-flow-track { background: var(--ux-bg); border-color: var(--ux-line); }
+html.ux2 .pipeline-flow-chip { border: 1px solid var(--ux-line-strong); box-shadow: none; color: var(--ux-t1); }
+html.ux2 .pipeline-flow-chip:hover { transform: none; border-color: var(--ux-t2); }
+html.ux2 .pipeline-flow-chip-avatar { background: #ECEFF3; color: var(--ux-t2); }
+html.ux2 .pipeline-flow-chip-val { color: var(--ux-t2); }
+
+/* כלים, הישגים והשראה */
+html.ux2 #screen-dashboard > .dash-more { margin-block: 20px 0; }
+html.ux2 .dash-more > summary { min-height: 52px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; background: var(--ux-card); border: 1px solid var(--ux-line); border-radius: 16px; font-size: 15px; font-weight: 800; color: var(--ux-t1); }
+html.ux2 .dash-more > summary::after { color: var(--ux-t3); }
+html.ux2 .dash-more > summary:focus-visible { outline: 2px solid var(--ux-act); outline-offset: 2px; }
+html.ux2 .dash-more[open] > summary { margin-bottom: 12px; }
+html.ux2 .dash-more > * { margin-inline: 0 !important; }
+html.ux2 .dash-more > :not(summary) + :not(summary) { margin-top: 12px !important; }
+html.ux2 .dash-features-row { padding-inline: 0; }
+html.ux2 .dash-feat-tile { min-width: 92px; padding: 12px 8px; gap: 8px; background: var(--ux-card) !important; border: 1px solid var(--ux-line) !important; border-radius: 14px; color: var(--ux-t1) !important; }
+html.ux2 .dash-feat-tile:active { background: var(--ux-bg) !important; transform: none; }
+html.ux2 .dash-feat-tile-label { color: var(--ux-t1) !important; font-size: 12.5px; font-weight: 700; line-height: 1.3; text-align: center; }
+html.ux2 .dash-feat-tile-icon[data-ux2i] { width: 36px; height: 36px; border-radius: 11px; background: var(--ux-bg); color: var(--ux-t2); display: grid; place-items: center; }
+html.ux2 .dash-feat-tile-icon[data-ux2i] .ux-i { width: 20px; height: 20px; }
+@media (min-width: 768px) {
+  html.ux2 .dash-features-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(88px, 1fr)); gap: 8px; overflow: visible; max-width: none; margin: 0; justify-content: stretch; }
+  html.ux2 .dash-features-row > * { flex: initial; }
+  html.ux2 .gamify-prizes-grid { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  html.ux2 .dash-feat-tile { min-width: 0; }
+}
+
+/* הישגים ופרסים: כרטיס נייבי שטוח, בלי הילות ואנימציות, ירוק מנטה כדגש יחיד */
+html.ux2 #gamify-widget.gamify-widget { margin: 0; max-width: none; padding: 16px; background: var(--ux-ink); border-radius: 16px; box-shadow: none; }
+html.ux2 .gamify-widget::before, html.ux2 .gamify-widget::after { display: none; }
+html.ux2 .gamify-avatar { width: 48px; height: 48px; border-radius: 14px; background: rgba(255,255,255,.1); box-shadow: none; animation: none; }
+html.ux2 .gamify-fill { background: linear-gradient(90deg, var(--ux-act), var(--ux-mint)); }
+html.ux2 .gamify-fill::after { display: none; }
+html.ux2 .gamify-stat { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.08); }
+html.ux2 .gamify-stat-val { color: #fff; font-variant-numeric: tabular-nums; text-shadow: none; }
+html.ux2 .gamify-stat-label, html.ux2 .gamify-xp-label, html.ux2 .gamify-streak { color: rgba(255,255,255,.72); }
+html.ux2 .gamify-milestone-name, html.ux2 .gamify-prizes-title, html.ux2 .gamify-prize-reached-tag, html.ux2 .gamify-prize-claimed-tag, html.ux2 .gamify-daily-done { color: var(--ux-mint); }
+html.ux2 .gamify-milestone-fill { background: var(--ux-mint); }
+html.ux2 .gamify-prize-card.prize-reached { border-color: var(--ux-mint); background: rgba(125,224,181,.12); animation: none; }
+html.ux2 .gamify-prize-card.prize-claimed { border-color: rgba(125,224,181,.4); background: rgba(125,224,181,.07); }
+html.ux2 .gamify-badge.unlocked { background: rgba(125,224,181,.14); border-color: rgba(125,224,181,.4); color: var(--ux-mint); animation: none; }
+html.ux2 .gamify-daily-challenge { border-radius: 12px; }
+html.ux2 .gamify-prizes-title { font-size: 13px; }
+html.ux2 .gamify-prizes-title span { font-size: 12px !important; color: rgba(255,255,255,.72) !important; }
+/* טקסטים קטנים בכרטיס ההישגים: לפחות 12px כדי שיהיו קריאים במובייל */
+html.ux2 .gamify-xp-label, html.ux2 .gamify-milestone-xp { font-size: 12px; }
+html.ux2 .gamify-milestone-label { font-size: 12px; letter-spacing: 0; text-transform: none; color: rgba(255,255,255,.72); }
+html.ux2 .gamify-milestone-xp { color: rgba(255,255,255,.68); }
+html.ux2 .gamify-prize-name { font-size: 13px; }
+html.ux2 .gamify-prize-xp-tag, html.ux2 .gamify-prize-reached-tag, html.ux2 .gamify-prize-claimed-tag { font-size: 12px; }
+html.ux2 .gamify-prize-xp-tag { color: rgba(255,255,255,.7); }
+html.ux2 .gamify-stat-label { font-size: 12.5px; }
+html.ux2 .gamify-badge { font-size: 12px; }
+html.ux2 .gamify-daily-text { font-size: 13.5px; }
+html.ux2 .dash-growth-stat-lbl { font-size: 12.5px; }
+
+/* כרטיס הזמנת חבר: כרטיס בהיר בתוך השוליים, בלי באנר רחב */
+html.ux2 #dash-growth-card-wrap { margin-top: 12px; }
+html.ux2 #dash-growth-card-wrap .dash-growth-card { margin: 0; padding: 16px; background: var(--ux-card); border: 1px solid var(--ux-line); border-radius: 16px; color: var(--ux-t1); }
+html.ux2 .dash-growth-card::before { display: none; }
+html.ux2 #dash-growth-card-wrap .dash-growth-title { font-size: 15px; font-weight: 800; }
+html.ux2 #dash-growth-card-wrap .dash-growth-sub { font-size: 13px; line-height: 1.55; color: var(--ux-t3); opacity: 1; }
+html.ux2 #dash-growth-card-wrap .dash-growth-btns { margin-top: 12px; gap: 8px; flex-wrap: wrap; }
+html.ux2 #dash-growth-card-wrap .dash-growth-btn-main, html.ux2 #dash-growth-card-wrap .dash-growth-btn-sec { min-height: 44px; padding: 0 16px; border-radius: 12px; font-size: 14px; }
+html.ux2 #dash-growth-card-wrap .dash-growth-btn-main { background: var(--ux-act); color: #fff; }
+html.ux2 #dash-growth-card-wrap .dash-growth-btn-sec { background: transparent; color: var(--ux-t1); border: 1px solid var(--ux-line-strong); }
+html.ux2 #dash-growth-card-wrap .dash-growth-stat { padding: 8px 14px; background: var(--ux-bg); border: 0; border-radius: 12px; color: var(--ux-t1); }
+html.ux2 #dash-growth-card-wrap .dash-growth-stat-val { font-size: 20px; color: var(--ux-act); }
+html.ux2 #dash-growth-card-wrap .dash-growth-stat-lbl { font-size: 12px; color: var(--ux-t3); }
+html.ux2 #dash-growth-card-wrap .dash-growth-dismiss { width: 44px; height: 44px; top: 0; left: 0; background: transparent; color: var(--ux-t3); font-size: 15px; }
+html.ux2 .motivation-card { margin: 0; border-radius: 16px; }
+
+/* משימות דחופות: רשימה בכרטיס אחד */
+html.ux2 #dash-tasks:has(.sw-row) { gap: 0; background: var(--ux-card); border: 1px solid var(--ux-line); border-radius: 16px; overflow: hidden; }
+html.ux2 #dash-tasks .sw-row { margin: 0; border: 0; border-radius: 0; box-shadow: none; background: transparent; }
+html.ux2 #dash-tasks .sw-content { background: transparent; }
+html.ux2 #dash-tasks .sw-row + .sw-row { border-top: 1px solid var(--ux-line); }
+html.ux2 #dash-tasks .task-item { margin: 0; border: 0; border-radius: 0; box-shadow: none; padding: 12px 16px; background: transparent; }
+html.ux2 #dash-tasks .task-sw .task-item.overdue { background: var(--ux-bad-tint); box-shadow: inset -3px 0 0 var(--ux-bad); }
+html.ux2 #dash-tasks .task-title { font-size: 14.5px; font-weight: 700; color: var(--ux-t1); }
+html.ux2 #dash-tasks .task-meta { font-size: 12.5px; color: var(--ux-t3); }
+html.ux2 #dash-tasks .task-due-overdue { color: var(--ux-bad); }
+html.ux2 #dash-tasks .task-due-today { color: var(--ux-info); }
+
+/* לידים שדורשים חיזור מחדש: כרטיס לבן ורשימה, בלי הכחול הישן */
+html.ux2 #dash-cold-leads .cold-lead-tip { margin: 0 0 10px; padding: 10px 14px; border-radius: 12px; background: var(--ux-bg); color: var(--ux-t2); font-size: 13px; line-height: 1.5; border: 0; }
+html.ux2 #dash-cold-leads .cold-card { background: var(--ux-card) !important; border: 1px solid var(--ux-line); border-radius: 16px !important; padding: 0 !important; }
+html.ux2 #dash-cold-leads .cold-row { padding: 12px 16px !important; border-bottom: 1px solid var(--ux-line) !important; }
+html.ux2 #dash-cold-leads .cold-row:last-child { border-bottom: 0 !important; }
+html.ux2 #dash-cold-leads .cold-name { color: var(--ux-t1) !important; font-size: 15px !important; }
+html.ux2 #dash-cold-leads .cold-sub { color: var(--ux-t3) !important; font-size: 12.5px !important; margin-top: 2px; }
+html.ux2 #dash-cold-leads .cold-btn { min-height: 44px; padding: 0 14px !important; border-radius: 12px !important; background: transparent !important; color: var(--ux-act) !important; border: 1px solid var(--ux-act) !important; font-size: 13.5px !important; font-weight: 700; }
+html.ux2 #dash-cold-leads .cold-btn:hover { background: var(--ux-act-50) !important; }
+
+/* הרצועה הנעה: נקודות שלב בסולם חד-גוני, כמו המשפך */
+html.ux2 .pipeline-flow-lane .pipeline-flow-dot { background: #9AA9BC !important; }
+html.ux2 .pipeline-flow-lane:nth-child(2) .pipeline-flow-dot { background: #5E9FB5 !important; }
+html.ux2 .pipeline-flow-lane:nth-child(3) .pipeline-flow-dot { background: #2E9C93 !important; }
+html.ux2 .pipeline-flow-lane:nth-child(4) .pipeline-flow-dot { background: #0F8A63 !important; }
+html.ux2 .pipeline-flow-lane:nth-child(n+5) .pipeline-flow-dot { background: #0A5B44 !important; }
+
+/* הישגים: בלי צבע לכל כרטיס, בלי זוהר ואנימציות */
+html.ux2 .gamify-stats .gamify-stat:nth-child(n) { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.08); }
+html.ux2 .gamify-stats .gamify-stat:nth-child(n) .gamify-stat-val { color: #fff; }
+html.ux2 .gamify-stat-val { text-shadow: none; }
+html.ux2 .gamify-daily-challenge { background: rgba(255,255,255,.07) !important; border: 1px solid rgba(255,255,255,.1) !important; }
+html.ux2 .gamify-daily-challenge::before { display: none; }
+html.ux2 .gamify-daily-challenge:not(.done-today) { animation: none; box-shadow: none; }
+html.ux2 .gamify-daily-icon { animation: none; }
+html.ux2 .gamify-badge.unlocked { animation: none; box-shadow: none; }
+html.ux2 .gamify-milestone { background: rgba(255,255,255,.06) !important; border: 1px solid rgba(255,255,255,.1) !important; }
+html.ux2 .gamify-milestone-fill { animation: none; }
+html.ux2 #gamify-activation-gate .btn-primary { background: var(--ux-act) !important; box-shadow: none !important; animation: none; }
+html.ux2 #dash-growth-card-wrap .dash-growth-row { flex-direction: column; align-items: stretch; gap: 0; }
+html.ux2 #dash-growth-card-wrap .dash-growth-stat { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; padding: 6px 12px; }
+html.ux2 #dash-growth-card-wrap .dash-growth-stat-val { font-size: 16px; }
+
+/* פעילות אחרונה: כרטיס עם קווים מפרידים, כמו רשימת הפעולות */
+html.ux2 #screen-dashboard > .activity-list { gap: 0; background: var(--ux-card); border: 1px solid var(--ux-line); border-radius: 16px; overflow: hidden; }
+html.ux2 .activity-item { align-items: flex-start; gap: 12px; padding: 14px 16px; border-bottom: 1px solid var(--ux-line); }
+html.ux2 .activity-item:last-of-type { border-bottom: 0; }
+html.ux2 .activity-icon { flex: none; width: 36px; height: 36px; border-radius: 11px; background: var(--ux-bg); display: grid; place-items: center; font-size: 15px; }
+html.ux2 .activity-icon[data-ux2i] { color: var(--ux-t2); }
+html.ux2 .activity-icon[data-ux2i] .ux-i { width: 18px; height: 18px; }
+html.ux2 .activity-text { font-size: 14px; font-weight: 600; line-height: 1.5; color: var(--ux-t1); }
+html.ux2 .activity-sub { margin-top: 2px; font-size: 12.5px; color: var(--ux-t3); }
+html.ux2 .activity-toggle-btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; border: 0; border-top: 1px solid var(--ux-line); background: transparent; color: var(--ux-act); font-size: 14px; font-weight: 700; cursor: pointer; }
+html.ux2 .activity-toggle-btn:hover { background: var(--ux-bg); }
+
+/* הפס העליון דביק בפועל: ל-#main-content יש overflow-y:auto שלא גולל (העמוד הוא שגולל), וזה מבטל position:sticky.
+   clip שומר על חיתוך גלישה אופקית בלי ליצור מיכל גלילה. כפתורי השירות בפס, ולכן הוא חייב להישאר בראש המסך */
+@media (max-width: 767px) { html.ux2 #main-content { overflow: clip; min-width: 0; } }
+
+/* תמיכה ונגישות: שורה אחת בתחתית הסרגל (דסקטופ) */
+html.ux2 .ux2-sb-row { display: flex; gap: 2px; }
+html.ux2 .sidebar-footer .ux2-sb-row .nav-item { flex: 1 1 0; min-width: 0; width: auto; min-height: 44px; gap: 8px; white-space: nowrap; }
+html.ux2 .sidebar-footer .ux2-sb-row .nav-item span:last-child { overflow: hidden; text-overflow: ellipsis; }
+html.ux2 .ux2-sb-support { border: 0; background: transparent; font-family: inherit; cursor: pointer; text-align: start; }
+html.ux2 .ux2-sb-support[hidden] { display: none; }
+</style>
+<!-- UX2:AP:END -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.108.2/dist/umd/supabase.js"
           integrity="sha384-nD3dwv4+ZqdYnmZKe/249ImlV04om7xTCcsoSeQYI+RO+XlKPoqAWaJR1M5SJH9p"
           crossorigin="anonymous"></script>
@@ -4356,6 +5379,64 @@
   </script>
 </head>
 <body>
+<!-- UX2:SPRITE:BEGIN -->
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false" id="ux2-sprite">
+  <symbol id="i-today" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16" rx="3.2"/><path d="M3 9.5h18M8 3v3M16 3v3"/><path d="m9 15 2 2 4-4"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c0-3.2 2.7-5.3 6-5.3s6 2.1 6 5.3"/><path d="M16.2 5.2a3 3 0 0 1 0 5.6M18 14.2c2 .6 3.4 2.3 3.4 5.3"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-funnel" viewBox="0 0 24 24"><path d="M3.5 5h17l-6.5 7.6V19l-4 1.5v-7.9z"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="18.5" cy="12" r="1.5" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5.2 3.8h3l1.6 4-2 1.3a11 11 0 0 0 5.9 5.9l1.3-2 4 1.6v3a2 2 0 0 1-2.1 2A15.3 15.3 0 0 1 3.2 5.9a2 2 0 0 1 2-2.1z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 6a2.5 2.5 0 0 1 2.5-2.5h11A2.5 2.5 0 0 1 20 6v8a2.5 2.5 0 0 1-2.5 2.5H11L6.5 20.5v-4A2.5 2.5 0 0 1 4 14z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5 2.8 19.5h18.4z"/><path d="M12 10v4.5M12 17.2v.1"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9.5 6 6 6-6"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.2 10.8 7.6-3.6M8.2 13.2l7.6 3.6"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-1.8 3.5L16 11H5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3.5 20.5h17"/><rect x="5" y="11" width="3.2" height="7" rx=".9"/><rect x="10.4" y="5.5" width="3.2" height="12.5" rx=".9"/><rect x="15.8" y="13" width="3.2" height="5" rx=".9"/></symbol>
+  <symbol id="i-tasks" viewBox="0 0 24 24"><path d="M10 6h10M10 12h10M10 18h10"/><path d="m3.5 6 1.2 1.2L7 4.8M3.5 12l1.2 1.2L7 10.8M3.5 18l1.2 1.2L7 16.8"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16" rx="3.2"/><path d="M3 9.5h18M8 3v3M16 3v3"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.3"/><circle cx="9" cy="17" r="2.3"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.6"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M14 4h3.5A2.5 2.5 0 0 1 20 6.5v11a2.5 2.5 0 0 1-2.5 2.5H14"/><path d="m10 8-4 4 4 4M6 12h9"/></symbol>
+  <symbol id="i-access" viewBox="0 0 24 24"><circle cx="12" cy="4.8" r="1.8"/><path d="M5 8.5c4.5 1.3 9.5 1.3 14 0M12 9v5M12 14l-3.5 6M12 14l3.5 6"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3.5" y="9" width="17" height="11" rx="2.2"/><path d="M12 9v11M3.5 13.5h17"/><path d="M12 9c-1.4-4-5.8-4-4.9-.6.3 1 2.800.6 4.900.6zM12 9c1.400-4 5.800-4 4.900-.6-.3 1-2.800.6-4.900.6z"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H4.5c0 3 1.500 4.500 3.500 4.800M16 6h3.500c0 3-1.500 4.500-3.500 4.800M12 13v4M8.500 20.500h7M10 17h4"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="m12 3.500 1.900 5.300 5.300 1.900-5.300 1.900L12 18l-1.900-5.400-5.300-1.900 5.300-1.900z"/><path d="M19 3v3M17.500 4.500h3"/></symbol>
+  <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M4 10v4h3l7 4V6l-7 4z"/><path d="M17.500 9a4 4 0 0 1 0 6"/></symbol>
+  <symbol id="i-apps" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7.500 8.500 12 4l4.500 4.500M4.500 15v3.500A1.500 1.500 0 0 0 6 20h12a1.500 1.500 0 0 0 1.500-1.500V15"/></symbol>
+  <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l2.500-6 4 12L16 12h5"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.100 2.100 0 0 0-3-3L5 17z"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.500 7h15M9.500 7V4.500h5V7M6.500 7l.8 12a1.500 1.500 0 0 0 1.500 1.400h6.400a1.500 1.500 0 0 0 1.500-1.400L17.500 7"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M7 3h7l5 5v11.500a1.500 1.500 0 0 1-1.500 1.500h-10A1.500 1.500 0 0 1 6 19.500V4.500A1.500 1.500 0 0 1 7.500 3z"/><path d="M14 3v5h5"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.7.400-1 .9-1 1.700M12 17v.1"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 5 13.500h6L10.500 21 19 10.500h-6z"/></symbol>
+  <symbol id="i-calculator" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.500"/><path d="M8.500 7h7M8.500 12h.1M12 12h.1M15.500 12h.1M8.500 16h.1M12 16h.1M15.500 16h.1"/></symbol>
+  <symbol id="i-coins" viewBox="0 0 24 24"><ellipse cx="12" cy="6.5" rx="7" ry="3"/><path d="M5 6.5v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/><path d="M5 11.5v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 8 8 5.5L20 8"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-14.2 5M4 12a8 8 0 0 1 14.2-5"/><path d="M18.5 3.5v4h-4M5.5 20.5v-4h4"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M6 3.5h8.5L19 8v12.5H6z"/><path d="M14 3.5V8.5h5M9 13h7M9 16.5h5"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H10l2 2.5h6.5A2.5 2.5 0 0 1 21 10v7.5a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/></symbol>
+  <symbol id="i-forward" viewBox="0 0 24 24"><path d="m6 6 6 6-6 6M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
+  <symbol id="i-layout" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M9 9v11"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v16M6 20h12M5 7h14"/><path d="M5 7 2.5 13a3 3 0 0 0 5 0zM19 7l-2.5 6a3 3 0 0 0 5 0z"/></symbol>
+  <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9"/><path d="m9.5 4.5 2.5 2 2.5-2M9.5 19.5l2.5-2 2.5 2"/></symbol>
+</svg>
+<!-- UX2:SPRITE:END -->
 
 <a href="#main-content" class="skip-link">מעבר לתוכן הראשי</a>
 
@@ -4686,25 +5767,25 @@
 
       <!-- GETTING STARTED - shown only while the tenant has zero leads -->
       <div class="card" id="dash-getting-started" style="margin:0 20px 16px; display:none;">
-        <div style="text-align:center; padding:6px 4px;">
-          <div style="font-size:40px; margin-bottom:8px;">🚀</div>
-          <div style="font-weight:800; font-size:1.05rem; margin-bottom:4px;">נתחיל לבנות את הפייפליין שלך</div>
-          <div style="color:var(--gray-500); font-size:0.85rem; line-height:1.6; margin-bottom:16px;">
+        <div class="gs-inner" style="text-align:center; padding:6px 4px;">
+          <div class="gs-hero" style="font-size:40px; margin-bottom:8px;">🚀</div>
+          <div class="gs-title" style="font-weight:800; font-size:1.05rem; margin-bottom:4px;">נתחיל לבנות את הפייפליין שלך</div>
+          <div class="gs-sub" style="color:var(--gray-500); font-size:0.85rem; line-height:1.6; margin-bottom:16px;">
             עדיין אין לך לידים במערכת, זה הזמן להוסיף את הראשון, או לייבא רשימה קיימת בלחיצה אחת.
           </div>
-          <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
+          <div class="gs-actions" style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
             <button class="btn btn-primary" onclick="openModal('modal-add-lead')">➕ הוספת ליד ראשון</button>
             <button class="btn btn-ghost" onclick="LeadImport.open()">📋 ייבוא רשימת לידים מקובץ</button>
           </div>
-          <div style="margin-top:18px; display:flex; flex-direction:column; gap:8px; text-align:right;">
-            <div style="display:flex; align-items:center; gap:10px; background:var(--bg-app); padding:10px 14px; border-radius:8px; font-size:13px;">
-              <span>1️⃣</span><span>הוספת לידים, ידנית אחד-אחד, או בבת אחת מקובץ קיים</span>
+          <div class="gs-steps" style="margin-top:18px; display:flex; flex-direction:column; gap:8px; text-align:right;">
+            <div class="gs-step" style="display:flex; align-items:center; gap:10px; background:var(--bg-app); padding:10px 14px; border-radius:8px; font-size:13px;">
+              <span class="gs-num">1️⃣</span><span>הוספת לידים, ידנית אחד-אחד, או בבת אחת מקובץ קיים</span>
             </div>
-            <div style="display:flex; align-items:center; gap:10px; background:var(--bg-app); padding:10px 14px; border-radius:8px; font-size:13px;">
-              <span>2️⃣</span><span>גרירה בין שלבי הפייפליין, למעקב אחרי כל עסקה</span>
+            <div class="gs-step" style="display:flex; align-items:center; gap:10px; background:var(--bg-app); padding:10px 14px; border-radius:8px; font-size:13px;">
+              <span class="gs-num">2️⃣</span><span>גרירה בין שלבי הפייפליין, למעקב אחרי כל עסקה</span>
             </div>
-            <div style="display:flex; align-items:center; gap:10px; background:var(--bg-app); padding:10px 14px; border-radius:8px; font-size:13px;">
-              <span>3️⃣</span><span>מסך "היום" מראה למי לחזור, ומחכה לך הודעה מוכנה לשליחה</span>
+            <div class="gs-step" style="display:flex; align-items:center; gap:10px; background:var(--bg-app); padding:10px 14px; border-radius:8px; font-size:13px;">
+              <span class="gs-num">3️⃣</span><span>מסך "היום" מראה למי לחזור, ומחכה לך הודעה מוכנה לשליחה</span>
             </div>
           </div>
         </div>
@@ -15824,19 +16905,26 @@ const Today = {
     g.overdue.sort((a, b) => String(a.due).localeCompare(String(b.due)));
     return { g, imported };
   },
-  _row(r) {
+  // תווית וצבע לכל קבוצה (תצוגה בלבד, מבוסס על הקבוצות שכבר חושבו ב-compute)
+  CHIPS: { overdue: ['באיחור', 'c-bad'], today: ['להיום', 'c-info'], fresh: ['חדש', 'c-ok'], attention: ['תשומת לב', 'c-warn'], clients: ['לקוח', 'c-mute'] },
+  _row(r, key) {
     const l = r.lead, id = escapeHtml(l.id);
     const val = l.budget_max ? ` · ${escapeHtml(formatMoney(l.budget_max))}` : '';
-    return `<div class="today-row">
+    const chip = this.CHIPS[key];
+    return `<div class="today-row tg-${key || 'x'}">
       <div class="today-main" role="button" tabindex="0" onclick="App.go('lead-detail',{currentLeadId:'${id}'})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
-        <div class="today-name">${escapeHtml(l.name)}</div>
-        <div class="today-why">${escapeHtml(r.why)}${val}</div>
+        <span class="today-av ux2-only" aria-hidden="true">${escapeHtml(calcInitials(l.name))}</span>
+        <div class="today-txt">
+          <div class="today-name">${escapeHtml(l.name)}</div>
+          <div class="today-why">${escapeHtml(r.why)}${val}</div>
+        </div>
+        ${chip ? `<span class="ux-chip ${chip[1]} ux2-only">${chip[0]}</span>` : ''}
       </div>
       <div class="today-acts">
-        ${l.phone ? `<button type="button" class="today-btn" aria-label="שיחה עם ${escapeHtml(l.name)}" onclick="LeadRow.call('${id}')">📞</button>
-        <button type="button" class="today-btn" aria-label="WhatsApp ל${escapeHtml(l.name)}" onclick="LeadDetail.openDirectWA('${id}')">💬</button>` : ''}
-        <button type="button" class="today-btn today-done" aria-label="סימון ${escapeHtml(l.name)} כטופל" onclick="Today.done('${id}')">✓</button>
-        <button type="button" class="today-btn" aria-haspopup="menu" aria-label="עוד פעולות על ${escapeHtml(l.name)}" onclick="Today.menu('${id}',this)">⋯</button>
+        ${l.phone ? `<button type="button" class="today-btn today-call" aria-label="שיחה עם ${escapeHtml(l.name)}" onclick="LeadRow.call('${id}')"><span class="classic-only">📞</span>${uxi('phone', 'ux2-only')}</button>
+        <button type="button" class="today-btn today-wa" aria-label="WhatsApp ל${escapeHtml(l.name)}" onclick="LeadDetail.openDirectWA('${id}')"><span class="classic-only">💬</span>${uxi('chat', 'ux2-only')}</button>` : ''}
+        <button type="button" class="today-btn today-done" aria-label="סימון ${escapeHtml(l.name)} כטופל" onclick="Today.done('${id}')"><span class="classic-only">✓</span>${uxi('check', 'ux2-only')}<span class="ux2-only">סימון כטופל</span></button>
+        <button type="button" class="today-btn today-more-btn" aria-haspopup="menu" aria-label="עוד פעולות על ${escapeHtml(l.name)}" onclick="Today.menu('${id}',this)"><span class="classic-only">⋯</span>${uxi('more', 'ux2-only')}</button>
       </div>
     </div>`;
   },
@@ -15851,13 +16939,17 @@ const Today = {
     const need = g.overdue.length + g.today.length + g.fresh.length + g.attention.length + g.clients.length + g.oldOverdue.length;
     // כל חלק בבידוד כיווניות: אחרת "₪3.3M · 4" נקרא כרצף משמאל לימין והמספרים מתחלפים
     const valPart = sum ? ` · <span class="ts-part">שווי פתוח ${escapeHtml(formatMoney(sum))}${withVal.length < open.length ? ` (ל-${withVal.length} מתוך ${open.length} לידים)` : ''}</span>` : '';
+    let statusInner = `<span class="ts-part"><strong>${open.length}</strong> לידים פתוחים</span>${valPart} · <span class="ts-part"><strong>${need}</strong> דורשים טיפול</span>${this._mix(g)}`;
+    // בעיצוב החדש (A+) התצוגה נבנית בנפרד: ספר ספירות, הצעד הבא ומרכז פעולות. אותם נתונים שחושבו ב-compute, ואותן פעולות קיימות.
+    // בעיצוב הקודם הסימון נשאר בדיוק כפי שהיה.
+    if (document.documentElement.classList.contains('ux2')) { el.innerHTML = this._apHtml(g, imported, open, withVal, sum, need); return; }
     let html = `<div class="today-wrap">
-      <div class="today-status" aria-live="polite"><span class="ts-part"><strong>${open.length}</strong> לידים פתוחים</span>${valPart} · <span class="ts-part"><strong>${need}</strong> דורשים טיפול</span></div>`;
+      <div class="today-status" aria-live="polite">${statusInner}</div>`;
     for (const [key, title] of this.GROUPS) {
       const rows = g[key];
       if (!rows.length) continue;
       const lim = this._more[key] ? rows.length : 5;
-      html += `<div class="today-group"><div class="today-group-title">${title} <span class="today-count">${rows.length}</span></div>${rows.slice(0, lim).map(r => this._row(r)).join('')}`;
+      html += `<div class="today-group"><div class="today-group-title">${title} <span class="today-count">${rows.length}</span></div><div class="today-group-rows">${rows.slice(0, lim).map(r => this._row(r, key)).join('')}</div>`;
       if (rows.length > lim) html += `<button type="button" class="today-more" onclick="Today.more('${key}')">הצגת עוד (${rows.length - lim})</button>`;
       html += '</div>';
       if (key === 'overdue' && g.oldOverdue.length) {
@@ -15871,6 +16963,16 @@ const Today = {
     if (!need) html += `<div class="today-empty">אין משהו דחוף. זה זמן טוב להוסיף לידים או לחזור ללקוחות ותיקים.</div>`;
     html += '</div>';
     el.innerHTML = html;
+  },
+  // פס פירוק לפי דחיפות (עיצוב חדש בלבד): אותן ספירות שכבר חושבו, בלי חישוב חדש
+  _mix(g) {
+    const parts = [
+      ['ts-c-bad', g.overdue.length + g.oldOverdue.length, 'באיחור'], ['ts-c-today', g.today.length, 'להיום'],
+      ['ts-c-fresh', g.fresh.length, 'חדשים'], ['ts-c-attn', g.attention.length, 'לתשומת לב'], ['ts-c-cli', g.clients.length, 'לקוחות לחזור אליהם'],
+    ].filter(p => p[1] > 0);
+    if (!parts.length) return '';
+    return `<div class="ts-bar ux2-only" aria-hidden="true">${parts.map(p => `<i class="${p[0]}" style="flex:${p[1]}"></i>`).join('')}</div>` +
+      `<div class="ts-legend ux2-only">${parts.map(p => `<span><i class="${p[0]}"></i>${p[1]} ${p[2]}</span>`).join('')}</div>`;
   },
   more(key) { this._more[key] = true; this.render(); },
   toggleOld() { this._old = !this._old; this.render(); },
@@ -15886,12 +16988,113 @@ const Today = {
     this.render();
     NextStep.ask(id);
   },
+  async postpone(id) {
+    if (demoGuard()) return;
+    NextStep._id = id;
+    await NextStep._save(addDays(1));
+  },
+  // ── עיצוב חדש (A+): תצוגה בלבד. אין כאן חישוב חדש ואין פעולה חדשה ────────────────
+  // "הצגת עוד" מגלה 20 שורות בכל לחיצה: הצגת הכול בבת אחת בונה אלפי צמתים ב-DOM כשיש אלפי לידים
+  _f: 'all', _extra: 0, _lim: 6, STEP: 20,
+  SEG: [['all', 'הכול'], ['overdue', 'באיחור'], ['today', 'להיום'], ['fresh', 'חדשים'], ['attention', 'תשומת לב'], ['clients', 'לקוחות']],
+  _apOpen(id) { return `role="button" tabindex="0" onclick="App.go('lead-detail',{currentLeadId:'${id}'})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}"`; },
+  _apRow(r, key) {
+    const l = r.lead, id = escapeHtml(l.id), n = escapeHtml(l.name);
+    const chip = this.CHIPS[key];
+    const val = l.budget_max ? `<span class="ap-val"><bdi>${escapeHtml(formatMoney(l.budget_max))}</bdi></span>` : '';
+    return `<li class="ap-row ap-t-${key}">
+      <div class="ap-txt" ${this._apOpen(id)}>
+        <b>${n}</b><span class="why">${escapeHtml(r.why)}</span>
+        <span class="ap-meta">${chip ? `<span class="ap-chip">${chip[0]}</span>` : ''}${val}</span>
+      </div>
+      <div class="ap-acts">
+        ${l.phone ? `<button type="button" class="ap-ib call" aria-label="שיחה עם ${n}" onclick="LeadRow.call('${id}')">${uxi('phone')}</button>
+        <button type="button" class="ap-ib" aria-label="WhatsApp ל${n}" onclick="LeadDetail.openDirectWA('${id}')">${uxi('chat')}</button>` : ''}
+        <button type="button" class="ap-ib done" aria-label="סימון ${n} כטופל" onclick="Today.done('${id}')">${uxi('check')}</button>
+        <button type="button" class="ap-ib" aria-haspopup="menu" aria-label="עוד פעולות על ${n}" onclick="Today.menu('${id}',this)">${uxi('more')}</button>
+      </div></li>`;
+  },
+  _apFocus(r, key) {
+    const l = r.lead, id = escapeHtml(l.id), n = escapeHtml(l.name);
+    const chip = this.CHIPS[key];
+    const stg = (State.stages || []).find(x => x.id === l.stage);
+    const meta = [];
+    if (l.budget_max) meta.push(`<span><bdi>${escapeHtml(formatMoney(l.budget_max))}</bdi></span>`);
+    if (stg && stg.name) meta.push(`<span>${escapeHtml(stg.name)}</span>`);
+    const note = String(l.notes || '').trim();
+    return `<article class="ap-focus ap-t-${key}" aria-label="הצעד הבא">
+      <div class="ap-fx-top"><span class="ap-eyebrow">${uxi('target')}הצעד הבא</span>${chip ? `<span class="ap-late">${chip[0]}</span>` : ''}</div>
+      <div class="ap-fname" ${this._apOpen(id)}><h2>${n}</h2><p class="ap-why">${escapeHtml(r.why)}</p></div>
+      ${meta.length ? `<div class="ap-fmeta">${meta.join('')}</div>` : ''}
+      ${note ? `<div class="ap-note">${uxi('note')}<p>${escapeHtml(note)}</p></div>` : ''}
+      ${l.phone ? `<div class="ap-facts"><button type="button" class="ap-btn mint" onclick="LeadRow.call('${id}')">${uxi('phone')}שיחה</button><button type="button" class="ap-btn ghost" onclick="LeadDetail.openDirectWA('${id}')">${uxi('chat')}וואטסאפ</button></div>` : ''}
+      <div class="ap-fsec">
+        <button type="button" class="ap-lk" onclick="Today.done('${id}')">${uxi('check')}סימון כטופל</button>
+        <button type="button" class="ap-lk" onclick="Today.postpone('${id}')">${uxi('clock')}דחייה למחר</button>
+        <button type="button" class="ap-lk ap-lk-more" aria-haspopup="menu" aria-label="עוד פעולות על ${n}" onclick="Today.menu('${id}',this)">${uxi('more')}</button>
+      </div></article>`;
+  },
+  _apHtml(g, imported, open, withVal, sum, need) {
+    // סדר הדחיפות הוא סדר הקבוצות הקיים ב-GROUPS (באיחור, להיום, חדשים, תשומת לב, לקוחות)
+    const queue = [];
+    for (const [key] of this.GROUPS) for (const r of g[key]) queue.push({ ...r, key });
+    const focus = queue[0] || null, rest = queue.slice(1);
+    const partial = sum && withVal.length < open.length ? `<small>ל-${withVal.length} מתוך ${open.length} לידים</small>` : '';
+    let html = `<div class="ap-today">
+      <div class="ap-ledger" aria-live="polite">
+        <div class="ap-stat need"><b>${need}</b><span>דורשים טיפול</span></div>
+        <div class="ap-stat"><b>${open.length}</b><span>לידים פתוחים</span></div>
+        <div class="ap-stat"><b><bdi>${sum ? escapeHtml(formatMoney(sum)) : '0'}</bdi></b><span>שווי פתוח</span>${partial}</div>
+      </div>`;
+    if (focus) html += this._apFocus(focus, focus.key);
+    if (rest.length) {
+      const f = this._f, cnt = k => k === 'all' ? rest.length : rest.filter(r => r.key === k).length;
+      const list = f === 'all' ? rest : rest.filter(r => r.key === f);
+      this._lim = window.matchMedia('(min-width: 900px)').matches ? 8 : 6;
+      const shown = list.slice(0, this._lim + this._extra), left = list.length - shown.length;
+      html += `<section class="ap-center" aria-label="מרכז פעולות">
+        <header class="ap-ch"><div><h2>מרכז פעולות</h2><p>${rest.length === 1 ? 'עוד אחד אחרי הצעד הבא' : rest.length + ' נוספים אחרי הצעד הבא'}</p></div><span class="ap-sort">לפי דחיפות</span></header>
+        <div class="ap-seg" role="group" aria-label="סינון לפי סוג">${this.SEG.map(([k, t]) => `<button type="button" class="ap-sg${f === k ? ' on' : ''}" aria-pressed="${f === k}" onclick="Today.setFilter('${k}')">${t}<b>${cnt(k)}</b></button>`).join('')}</div>
+        ${shown.length ? `<ul class="ap-list">${shown.map(r => this._apRow(r, r.key)).join('')}</ul>` : '<div class="ap-list"><p class="ap-empty">אין כאן עוד מה לטפל</p></div>'}
+        ${left > 0 ? `<button type="button" class="ap-more" onclick="Today.showAll()">הצגת עוד (${left})${uxi('chevron-down')}</button>` : ''}
+      </section>`;
+    }
+    if (g.oldOverdue.length) {
+      html += `<div class="ap-old"><button type="button" class="ap-more" aria-expanded="${this._old}" onclick="Today.toggleOld()">${g.oldOverdue.length === 1 ? 'מעקב ישן אחד' : g.oldOverdue.length + ' מעקבים ישנים'} (יותר משבוע)${uxi('chevron-down', this._old ? 'ap-flip' : '')}</button>${this._old ? `<ul class="ap-list">${g.oldOverdue.map(r => this._apRow(r, 'overdue')).join('')}</ul>` : ''}</div>`;
+    }
+    html += this._apFunnel();
+    if (imported) html += `<div class="ap-note-card">${imported} לידים מיובאים שעוד לא טופלו. <a href="#" onclick="App.go('leads');return false;">לרשימת הלידים</a></div>`;
+    if (!need) html += `<div class="ap-note-card">אין משהו דחוף. זה זמן טוב להוסיף לידים או לחזור ללקוחות ותיקים.</div>`;
+    return html + '</div>';
+  },
+  // משפך מצומצם: ספירת לידים לפי שלב (אותם נתונים שכבר קיימים ב-State), סולם צבע חד-גוני
+  _apFunnel() {
+    const stages = (State.stages || []).slice().sort((x, y) => (x.order || 0) - (y.order || 0)).filter(x => !isWonStage(x.id));
+    const rows = stages.map(x => ({ x, n: (State.leads || []).filter(l => l.stage === x.id).length }));
+    if (!rows.some(r => r.n)) return '';
+    const RAMP = ['#9AA9BC', '#5E9FB5', '#2E9C93', '#0F8A63', '#0A5B44'];
+    const col = i => RAMP[Math.round(i * (RAMP.length - 1) / Math.max(1, rows.length - 1))];
+    return `<section class="ap-card" aria-label="המשפך">
+      <h3>המשפך<button type="button" class="ap-link" onclick="App.go('pipeline')">לכל השלבים</button></h3>
+      <div class="ap-stack" aria-hidden="true">${rows.map((r, i) => r.n ? `<i style="flex:${r.n};background:${col(i)}"></i>` : '').join('')}</div>
+      <div class="ap-leg">${rows.map((r, i) => `<div><i style="background:${col(i)}"></i>${escapeHtml(r.x.name)}<b>${r.n}</b></div>`).join('')}</div>
+    </section>`;
+  },
+  setFilter(k) {
+    this._f = k; this._extra = 0; this.render();
+    const b = document.querySelector('#dash-today .ap-sg.on'); if (b) { b.focus({ preventScroll: true }); b.scrollIntoView({ block: 'nearest', inline: 'center' }); }
+  },
+  showAll() {
+    const at = this._lim + this._extra;
+    this._extra += this.STEP; this.render();
+    const r = document.querySelectorAll('#dash-today .ap-center .ap-row .ap-txt')[at]; if (r) r.focus({ preventScroll: true });
+  },
   menu(id, anchor) {
     const lead = State.leads.find(l => l.id === id);
     if (!lead) return;
     ActionSheet.open(lead.name || 'ליד', [
       { icon: '🔔', label: 'קביעת צעד הבא', run: () => NextStep.ask(id) },
-      { icon: '⏭️', label: 'דחייה למחר', run: async () => { if (demoGuard()) return; NextStep._id = id; await NextStep._save(addDays(1)); } },
+      { icon: '⏭️', label: 'דחייה למחר', run: () => this.postpone(id) },
       { icon: '📂', label: 'פתיחת הכרטיס', run: () => App.go('lead-detail', { currentLeadId: id }) },
       { sep: true },
       { icon: '🚫', label: 'לא נסגר', danger: true, run: () => LostDeal.ask(id) },
@@ -15971,7 +17174,7 @@ const Dashboard = {
             </div>
             <div class="dash-growth-stat">
               <div class="dash-growth-stat-val">${refCount > 0 ? refCount : '+'}</div>
-              <div class="dash-growth-stat-lbl">${refCount > 0 ? 'הצטרפו' : 'הפנה עכשיו'}</div>
+              <div class="dash-growth-stat-lbl">${refCount > 0 ? 'הצטרפו' : 'הזמנת חבר'}</div>
             </div>
           </div>
           <div class="dash-growth-btns">
@@ -16041,13 +17244,13 @@ const Dashboard = {
     const closedTotal= State.leads.filter(l => isWonStage(l.stage)).length;
     const pipelineVal= State.leads.filter(l=>!isWonStage(l.stage)).reduce((s,l)=>s+(l.budget_max||0),0);
     const kpis = [
-      { label:'לידים חדשים היום', value: newToday,               rawVal: newToday,    sub:'נרשמו היום',     accent:'#2563EB', icon:'🆕', nav:'leads' },
-      { label:'עסקאות פעילות',   value: activeDeals,             rawVal: activeDeals, sub:'בצינור כעת',    accent:'#7C3AED', icon:'📋', nav:'pipeline' },
-      { label:'עסקאות שנסגרו',   value: closedTotal,             rawVal: closedTotal, sub:'כולל הכל',      accent:'#16A34A', icon:'🎉', nav:'pipeline' },
-      { label:'שווי צינור',      value: pipelineVal ? formatMoney(pipelineVal) : '₪0',rawVal: null,        sub:'ערך פוטנציאלי', accent:'#C49A2A', icon:'💰', nav:'pipeline' },
+      { key:'new', label:'לידים חדשים היום', value: newToday,               rawVal: newToday,    sub:'נרשמו היום',     accent:'#2563EB', icon:'🆕', nav:'leads' },
+      { key:'active', label:'עסקאות פעילות',   value: activeDeals,             rawVal: activeDeals, sub:'בצינור כעת',    accent:'#7C3AED', icon:'📋', nav:'pipeline' },
+      { key:'closed', label:'עסקאות שנסגרו',   value: closedTotal,             rawVal: closedTotal, sub:'כולל הכל',      accent:'#16A34A', icon:'🎉', nav:'pipeline' },
+      { key:'value', label:'שווי צינור',      value: pipelineVal ? formatMoney(pipelineVal) : '₪0',rawVal: null,        sub:'ערך פוטנציאלי', accent:'#C49A2A', icon:'💰', nav:'pipeline' },
     ];
     document.getElementById('kpi-row').innerHTML = kpis.map(k => `
-      <div class="kpi-card kpi-pop" style="--kpi-accent:${k.accent};cursor:pointer;" onclick="App.go('${k.nav}')">
+      <div class="kpi-card kpi-pop" data-kpi="${k.key}" style="--kpi-accent:${k.accent};cursor:pointer;" onclick="App.go('${k.nav}')">
         <div class="kpi-icon">${k.icon}</div>
         <div class="kpi-label">${k.label}</div>
         <div class="kpi-value">${k.value}</div>
@@ -16152,19 +17355,19 @@ const Dashboard = {
     if (!cold.length) { el.closest('.dash-section')?.classList.add('hidden'); return; }
     el.closest('.dash-section')?.classList.remove('hidden');
     el.innerHTML = `
-      <div class="cold-lead-tip">💡 ליד קר שמרגיש מכובד הופך לממליץ. שמרו על קשר חם, ההודעה מוכנה בלחיצה</div>
-      <div style="background:linear-gradient(135deg,#EFF6FF,#DBEAFE);border-radius:14px;padding:4px 2px;overflow:hidden;">
+      <div class="cold-lead-tip"><span class="tip-ic">💡</span> ליד קר שמרגיש מכובד הופך לממליץ. שמרו על קשר חם, ההודעה מוכנה בלחיצה</div>
+      <div class="cold-card" style="background:linear-gradient(135deg,#EFF6FF,#DBEAFE);border-radius:14px;padding:4px 2px;overflow:hidden;">
         ${cold.map(l => {
           const daysNum = l.last_contact ? Math.abs(diffDays(l.last_contact)) : 15;
           const daysCls = daysNum >= 60 ? 'red' : daysNum >= 30 ? 'orange' : 'amber';
-          return `<div style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid rgba(147,197,253,0.35);">
-            <div style="flex:1;min-width:0;cursor:pointer;" onclick="App.go('lead-detail',{currentLeadId:'${l.id}'})">
-              <div style="font-weight:700;font-size:13.5px;color:#1E3A5F;">${escapeHtml(l.name)}</div>
-              <div style="font-size:11px;color:#3B82F6;">❄️ <span class="cold-days ${daysCls}">${daysNum} ימים ללא מגע</span>${l.budget_max ? ' · ' + formatMoney(l.budget_max) : ''}</div>
+          return `<div class="cold-row" style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid rgba(147,197,253,0.35);">
+            <div class="cold-main" style="flex:1;min-width:0;cursor:pointer;" onclick="App.go('lead-detail',{currentLeadId:'${l.id}'})">
+              <div class="cold-name" style="font-weight:700;font-size:13.5px;color:#1E3A5F;">${escapeHtml(l.name)}</div>
+              <div class="cold-sub" style="font-size:11px;color:#3B82F6;"><span class="cold-ic">❄️</span> <span class="cold-days ${daysCls}">${daysNum} ימים ללא מגע</span>${l.budget_max ? ' · ' + formatMoney(l.budget_max) : ''}</div>
             </div>
-            <button class="btn btn-sm" style="background:linear-gradient(135deg,#2563EB,#3B82F6);color:white;border:none;font-size:11.5px;padding:5px 10px;border-radius:8px;flex-shrink:0;white-space:nowrap;"
+            <button class="btn btn-sm cold-btn" style="background:linear-gradient(135deg,#2563EB,#3B82F6);color:white;border:none;font-size:11.5px;padding:5px 10px;border-radius:8px;flex-shrink:0;white-space:nowrap;"
               onclick="App.go('lead-detail',{currentLeadId:'${l.id}'});setTimeout(()=>SmartWA.open('${l.id}'),250)">
-              💬 שליחת חיזור חכם
+              <span class="cold-ic">💬</span> שליחת חיזור חכם
             </button>
           </div>`;
         }).join('')}
@@ -16451,7 +17654,7 @@ const ActionSheet = {
       this._title ? `<div class="as-title">${escapeHtml(this._title)}</div>` : ''}${
       items.map((it, i) => it.sep ? '<div class="as-sep" role="separator"></div>'
         : it.header ? `<div class="as-group">${escapeHtml(it.header)}</div>`
-        : `<button type="button" role="menuitem" class="as-item${it.danger ? ' as-item-danger' : ''}" data-i="${i}"${it.disabled ? ' disabled' : ''}><span class="as-item-icon" aria-hidden="true">${escapeHtml(it.icon || '')}</span><span>${escapeHtml(it.label)}</span></button>`
+        : `<button type="button" role="menuitem" class="as-item${it.danger ? ' as-item-danger' : ''}" data-i="${i}"${it.disabled ? ' disabled' : ''}><span class="as-item-icon" aria-hidden="true">${it.svg ? uxi(it.svg) : (uxEmoji(it.icon) || escapeHtml(it.icon || ''))}</span><span>${escapeHtml(it.label)}</span></button>`
       ).join('')}</div>`;
     if (keepFocus && idx >= 0) { const b = ov.querySelectorAll('.as-item')[idx]; if (b) b.focus(); }
     if (ov.classList.contains('as-popover')) this._place();
@@ -17999,7 +19202,7 @@ const TaskRow = {
             <span class="task-checkbox ${task.done?'checked':''}">${task.done ? '✓' : ''}</span>
           </button>
           <div class="task-body">
-            <div class="task-title">${typeEmoji(task.type)} ${escapeHtml(task.title)}</div>
+            <div class="task-title"><span class="task-ty">${typeEmoji(task.type)}</span> ${escapeHtml(task.title)}</div>
             <div class="task-meta">
               ${lead ? `<span class="task-lead-link" onclick="App.go('lead-detail',{currentLeadId:'${escapeHtml(lead.id)}'})" style="cursor:pointer;color:var(--navy-400);">${escapeHtml(lead.name)}</span>` : ''}
               <span class="${isOverdue?'task-due-overdue':isToday?'task-due-today':''}">${escapeHtml(formatRelDate(task.due))}</span>
@@ -23723,5 +24926,433 @@ window.PrivacyShield = PrivacyShield;
   </div>
 </div>
 
+<!-- UX2:JS:BEGIN -->
+<script id="ux2-js">
+/* ═══════════════════════════════════════════════════════════════════════
+   UX2: ניווט חדש ועזרי תצוגה. פועל רק כש-html.ux2 פעיל.
+   לא נוגע בנתונים, בהרשאות או בלוגיקה עסקית: כל הפעולות קוראות לפונקציות הקיימות.
+   ═══════════════════════════════════════════════════════════════════════ */
+const Ux2 = (function () {
+  if (!document.documentElement.classList.contains('ux2')) return { on: false };
+
+  // אזורי העבודה: כל מסך קיים שייך לאזור אחד, והלשוניות בראש המסך מחברות ביניהם
+  const AREAS = [
+    { id: 'today',   label: 'היום',            icon: 'today',  go: 'dashboard', screens: ['dashboard', 'tasks', 'calendar'] },
+    { id: 'clients', label: 'לקוחות',          icon: 'users',  go: 'leads',     screens: ['leads', 'lead-detail', 'properties'] },
+    { id: 'funnel',  label: 'משפך',            icon: 'funnel', go: 'pipeline',  screens: ['pipeline'] },
+    { id: 'perf',    label: 'ביצועים',         icon: 'chart',  go: 'analytics', screens: ['analytics', 'recent-activity', 'xp-store', 'pro'] },
+    { id: 'library', label: 'ספרייה',          icon: 'book',   go: 'tools',     screens: ['tools', 'marketing'] },
+    { id: 'team',    label: 'צוות ושותפים',    icon: 'share',  go: 'partners',  screens: ['partners', 'referral'] },
+  ];
+  const areaOf = s => AREAS.find(a => a.screens.includes(s)) || null;
+  const gamifyOn = () => typeof Gamify === 'undefined' || Gamify.isEnabled();
+  const tabsFor = id => {
+    switch (id) {
+      case 'today': return [
+        { s: 'dashboard', l: 'היום', i: 'today' }, { s: 'tasks', l: 'משימות', i: 'tasks', badge: 'urgent' }, { s: 'calendar', l: 'יומן', i: 'calendar' }];
+      case 'clients': return [
+        { s: 'leads', l: getLabel('allLeads'), i: 'users' },
+        ...(hasPropertiesModule() ? [{ s: 'properties', l: getLabel('properties'), i: 'home' }] : [])];
+      case 'perf': return [
+        { s: 'analytics', l: 'אנליטיקס', i: 'chart' }, { s: 'recent-activity', l: 'פעילות אחרונה', i: 'pulse' },
+        ...(gamifyOn() ? [{ s: 'xp-store', l: 'הישגים ופרסים', i: 'trophy' }] : []),
+        { s: 'pro', l: 'פיצ\'רים PRO', i: 'sparkle' }];
+      case 'library': return [
+        { s: 'tools', l: 'מרכז כלים', i: 'apps' }, { s: 'marketing', l: 'שירותי שיווק', i: 'megaphone' }];
+      case 'team': return [
+        { s: 'partners', l: 'שיתופי פעולה', i: 'share' }, { s: 'referral', l: 'הזמנת חבר', i: 'gift' }];
+      default: return [];
+    }
+  };
+  const $ = (sel, root) => (root || document).querySelector(sel);
+  const txt = id => { const e = document.getElementById(id); return e ? e.textContent.trim() : ''; };
+
+  // ── לוגו רשמי ופס עליון (A+) ───────────────────────────────────────────
+  const LOCKUP = '<span class="ux2-lockup"><img src="icons/plto-logo.webp" alt="PLTO" width="63" height="24"><span class="lk-sales">Sales</span></span>';
+  function buildTopbar() {
+    const main = document.getElementById('main-content');
+    if (!main || document.getElementById('ux2-topbar')) return;
+    const bar = document.createElement('header');
+    bar.id = 'ux2-topbar'; bar.className = 'ux2-topbar';
+    bar.innerHTML = LOCKUP + '<button type="button" class="ux2-avatar" aria-label="הגדרות"><span id="ux2-avatar-i" aria-hidden="true"></span></button>';
+    bar.querySelector('.ux2-avatar').addEventListener('click', () => App.go('settings'));
+    main.insertBefore(bar, main.firstChild);
+  }
+  function syncAvatar() {
+    const a = document.getElementById('ux2-avatar-i');
+    if (a) a.textContent = typeof calcInitials === 'function' && typeof State !== 'undefined' && State.agent ? calcInitials(State.agent.name) : '';
+  }
+
+  // ── בנייה חד-פעמית של הניווט ─────────────────────────────────────────
+  function buildSidebar() {
+    const sb = document.getElementById('sidebar');
+    if (!sb || document.getElementById('ux2-nav')) return;
+    const logo = sb.querySelector('.sidebar-logo');
+    if (logo) { logo.setAttribute('aria-label', 'PLTO Sales'); logo.innerHTML = LOCKUP; }
+    const nav = document.createElement('div');
+    nav.id = 'ux2-nav'; nav.className = 'ux2-nav';
+    nav.innerHTML =
+      `<button type="button" class="ux2-sb-add" aria-haspopup="menu" data-ux2="add">${uxi('plus')}<span>הוספה חדשה</span></button>` +
+      AREAS.map(a => `<button type="button" class="ux2-ni" data-area="${a.id}" data-go="${a.go}">${uxi(a.icon)}<span class="ux2-lbl">${a.label}</span>` +
+        (a.id === 'today' ? '<span class="ux2-badge bd-urgent" data-b="urgent" hidden></span>' : '') +
+        (a.id === 'funnel' ? '<span class="ux2-badge" data-b="pipeline" hidden></span>' : '') +
+        (a.id === 'team' ? '<span class="ux2-badge" data-b="partners" hidden></span>' : '') + '</button>').join('') +
+      '<div class="ux2-nav-sep" role="separator"></div>' +
+      `<button type="button" class="ux2-ni" data-area="more" aria-haspopup="menu" data-ux2="more">${uxi('more')}<span class="ux2-lbl">עוד</span></button>`;
+    sb.insertBefore(nav, sb.querySelector('.sidebar-footer'));
+    nav.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.ux2 === 'add') return quickAdd(b);
+      if (b.dataset.ux2 === 'more') return App.moreMenu(b);
+      if (b.dataset.go) App.go(b.dataset.go);
+    });
+    // אייקונים קבועים במקום אימוג'י בתחתית הסרגל (הכפתורים והפעולות המקוריים נשארים)
+    const swap = (sel, name) => { const e = $(sel + ' .nav-icon', sb); if (e) e.innerHTML = uxi(name); };
+    swap('.sidebar-footer [data-screen="settings"]', 'settings');
+    swap('#sidebar-lock-btn', 'lock');
+    swap('.sidebar-footer [onclick*="logout"]', 'logout');
+    swap('#sidebar-a11y-btn', 'access');
+    // תמיכה בשורה אחת עם הנגישות, בתחתית הסרגל, במקום כפתור צף. אותה פעולה (Support.open),
+    // והיא נסתרת ומוצגת בדיוק כמו הכפתור הצף המקורי (לפני התחברות הוא מוסתר)
+    const a11yBtn = $('#sidebar-a11y-btn', sb), foot = $('.sidebar-footer', sb), fabSup = document.getElementById('support-fab-btn');
+    if (a11yBtn && foot && fabSup && !$('.ux2-sb-support', sb)) {
+      const row = document.createElement('div'); row.className = 'ux2-sb-row';
+      const sup = document.createElement('button');
+      sup.type = 'button'; sup.className = 'nav-item ux2-sb-support'; sup.setAttribute('aria-label', 'פנייה לתמיכה');
+      sup.innerHTML = `<span class="nav-icon">${uxi('chat')}</span><span>תמיכה</span>`;
+      sup.addEventListener('click', () => Support.open());
+      foot.insertBefore(row, a11yBtn); row.append(a11yBtn, sup);
+      const sync = () => { sup.hidden = fabSup.classList.contains('hidden'); };
+      sync(); new MutationObserver(sync).observe(fabSup, { attributes: true, attributeFilter: ['class'] });
+    }
+  }
+
+  function buildBottomNav() {
+    const bn = document.getElementById('bottom-nav');
+    if (!bn || bn.dataset.ux2) return;
+    bn.dataset.ux2 = '1';
+    const it = (s, icon, label, extra) => `<div class="bottom-nav-item" role="button" tabindex="0" data-screen="${s}"${extra || ''}>` +
+      `<span class="bn-ic">${uxi(icon)}</span><span class="bn-lbl" data-l="${s}">${label}</span></div>`;
+    bn.innerHTML =
+      it('dashboard', 'today', 'היום') +
+      it('leads', 'users', 'לקוחות') +
+      `<div class="bottom-nav-item bn-add" role="button" tabindex="0" data-screen="add" aria-haspopup="menu" aria-label="הוספה חדשה">` +
+        `<span class="bn-plus">${uxi('plus')}</span><span class="bn-lbl">הוספה</span></div>` +
+      it('pipeline', 'funnel', 'משפך') +
+      it('more', 'more', 'עוד', ' aria-haspopup="menu"');
+    const urgent = $('.bottom-nav-item[data-screen="dashboard"]', bn);
+    urgent.insertAdjacentHTML('beforeend', '<span class="bn-badge" data-b="urgent" hidden></span>');
+    const more = $('.bottom-nav-item[data-screen="more"]', bn);
+    more.insertAdjacentHTML('beforeend', '<span class="bn-badge" data-b="partners" hidden></span>');
+    const act = el => {
+      const s = el.dataset.screen;
+      if (s === 'more') return App.moreMenu(el);
+      if (s === 'add') return quickAdd(el);
+      App.go(s);
+    };
+    bn.addEventListener('click', e => { const el = e.target.closest('.bottom-nav-item'); if (el) act(el); });
+    bn.addEventListener('keydown', e => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      const el = e.target.closest('.bottom-nav-item'); if (!el) return;
+      e.preventDefault(); act(el);
+    });
+  }
+
+  function buildFloaters() {
+    // כפתורי השירות הצפים: אייקון SVG במקום אימוג'י. הפעולות והחיווי נשארים כמות שהם
+    const fill = (id, name) => {
+      const b = document.getElementById(id); if (!b || b.querySelector('.ux-i')) return;
+      [...b.childNodes].forEach(n => { if (n.nodeType === 3 && n.textContent.trim()) n.remove(); });
+      b.insertAdjacentHTML('afterbegin', uxi(name));
+    };
+    fill('a11y-fab', 'access'); fill('support-fab-btn', 'chat');
+  }
+
+  // ── הוספה מהירה: אותן פעולות קיימות, במקום אחד ──────────────────────────
+  function quickAdd(anchor) {
+    const items = [
+      { svg: 'plus',   label: getLabel('addLead'), run: () => openModal('modal-add-lead') },
+      { svg: 'tasks',  label: 'משימה חדשה', run: () => openModal('modal-add-task') },
+      { svg: 'phone',  label: 'תיעוד שיחה או פגישה', run: () => openModal('modal-add-activity') },
+      ...(hasPropertiesModule() ? [{ svg: 'home', label: getLabel('property') + ' חדש', run: () => { PropImages.resetNew(); openModal('modal-add-property'); } }] : []),
+      { sep: true },
+      { svg: 'upload', label: 'ייבוא ' + getLabel('leads') + ' מקובץ', run: () => LeadImport.open() },
+    ];
+    ActionSheet.open('הוספה חדשה', items, anchor);
+  }
+
+  // תפריט "עוד": כל המסכים שלא בניווט הראשי, מקובצים לפי נושא
+  function moreMenu(anchor) {
+    const go = s => () => App.go(s);
+    ActionSheet.open('עוד', [
+      { header: 'עבודה יומית' },
+      { svg: 'tasks', label: 'משימות', run: go('tasks') },
+      { svg: 'calendar', label: 'לוח שנה', run: go('calendar') },
+      ...(hasPropertiesModule() ? [{ svg: 'home', label: getLabel('properties'), run: go('properties') }] : []),
+      { svg: 'pulse', label: 'פעילות אחרונה', run: go('recent-activity') },
+      { sep: true }, { header: 'ביצועים וספרייה' },
+      { svg: 'chart', label: 'אנליטיקס', run: go('analytics') },
+      ...(gamifyOn() ? [{ svg: 'trophy', label: 'הישגים ופרסים', run: go('xp-store') }] : []),
+      { svg: 'sparkle', label: 'פיצ\'רים PRO', run: go('pro') },
+      { svg: 'apps', label: 'מרכז כלים', run: go('tools') },
+      { sep: true }, { header: 'שותפים ושירותים' },
+      { svg: 'share', label: 'שיתופי פעולה', run: go('partners') },
+      { svg: 'gift', label: 'הזמנת חבר', run: go('referral') },
+      { svg: 'megaphone', label: 'שירותי שיווק', run: go('marketing') },
+      { sep: true }, { header: 'חשבון' },
+      { svg: 'settings', label: 'הגדרות', run: go('settings') },
+      { svg: 'chat', label: 'פנייה לתמיכה', run: () => Support.open() },
+    ], anchor);
+  }
+
+  // ── מצב הניווט לפי המסך הנוכחי ──────────────────────────────────────────
+  function ensureTabs() {
+    let el = document.getElementById('ux2-tabs');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'ux2-tabs'; el.className = 'ux2-tabs'; el.setAttribute('role', 'navigation'); el.setAttribute('aria-label', 'לשוניות האזור');
+      const main = document.getElementById('main-content');
+      main.insertBefore(el, document.getElementById('screen-dashboard'));
+      el.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) App.go(b.dataset.go); });
+    }
+    return el;
+  }
+  function renderTabs(screen) {
+    const el = ensureTabs();
+    const area = areaOf(screen);
+    const tabs = area && screen !== 'lead-detail' ? tabsFor(area.id) : [];
+    if (tabs.length < 2) { el.hidden = true; el.innerHTML = ''; return; }
+    el.hidden = false;
+    el.innerHTML = tabs.map(t => `<button type="button" class="ux2-tab${t.s === screen ? ' active' : ''}" data-go="${t.s}"${t.s === screen ? ' aria-current="page"' : ''}>` +
+      `${uxi(t.i)}<span>${escapeHtml(t.l)}</span>${t.badge ? `<span class="ux2-tab-n" data-b="${t.badge}" hidden></span>` : ''}</button>`).join('');
+    syncBadges();
+  }
+  function setActive(screen) {
+    const area = areaOf(screen);
+    const aid = area ? area.id : 'more';
+    document.querySelectorAll('#ux2-nav .ux2-ni').forEach(b => {
+      // הגדרות מסומנות בכפתור ההגדרות שבתחתית הסרגל, ולא גם תחת "עוד"
+      const on = b.dataset.area === aid && !(aid === 'more' && screen === 'settings');
+      b.classList.toggle('active', on);
+      if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+    });
+    // בנייד רק שלושה אזורים בניווט הראשי, והשאר תחת "עוד"
+    const bnId = ['today', 'clients', 'funnel'].includes(aid) ? aid : 'more';
+    const map = { today: 'dashboard', clients: 'leads', funnel: 'pipeline', more: 'more' };
+    document.querySelectorAll('#bottom-nav .bottom-nav-item').forEach(b => {
+      const on = b.dataset.screen === map[bnId];
+      b.classList.toggle('active', on);
+      if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+    });
+  }
+  function syncLabels() {
+    const l = $('#bottom-nav [data-l="leads"]'); if (l && typeof getLabel === 'function') l.textContent = getLabel('leads');
+  }
+  function syncBadges() {
+    const vals = { urgent: txt('nav-badge-tasks'), pipeline: txt('nav-badge-pipeline'), partners: txt('nav-badge-partners') };
+    document.querySelectorAll('[data-b]').forEach(e => {
+      const v = vals[e.dataset.b] || '';
+      e.textContent = v; e.hidden = !v || v === '0';
+    });
+  }
+  // כותרות מסך וחלון: בלי אימוג'י מקדים (הטקסט עצמו לא משתנה)
+  const EMOJI_LEAD = /^[\s\u200d\ufe0f]*(?:\p{Extended_Pictographic}[\ufe0f\u200d]*)+\s*/u;
+  // כותרות שבהן האימוג'י המקדים הוא קישוט בלבד (הטקסט עצמו לא משתנה)
+  const TITLE_SEL = '.screen-title, .modal-title, .section-title, .analytics-chart-title, .tools-header-strip h2, .marketing-header-strip h2, .chart-card-title, .dash-growth-title, .dash-growth-btn-sec, .re-shortcuts-title';
+  // תיבות אייקון שמכילות אימוג'י בודד: מוחלפות באייקון SVG תואם (אם אין תואם, האימוג'י נשאר)
+  const ICON_BOXES = '.kpi-icon, .tool-card-icon, .ra-icon, .wa-icon, .sln-icon, .dash-feat-tile-icon, .activity-icon, .task-ty, .tip-ic, .cold-ic, .re-shortcut-icon';
+  function polish(root) {
+    (root || document).querySelectorAll(ICON_BOXES).forEach(el => {
+      if (el.dataset.ux2i || el.children.length) return;
+      const svg = window.uxEmoji(el.textContent);
+      if (svg) { el.innerHTML = svg; el.dataset.ux2i = '1'; el.setAttribute('aria-hidden', 'true'); }
+    });
+    // כפתור "עוד N פעילויות" / "הסתרה": חץ אייקון במקום תו ▼ ▲ (הטקסט נשאר כמות שהוא)
+    document.querySelectorAll('.activity-toggle-btn:not([data-ux2i])').forEach(b => {
+      const m = /^\s*([▼▲])\s*(.*)$/.exec(b.textContent);
+      if (!m) return;
+      b.dataset.ux2i = '1';
+      b.innerHTML = '<span>' + escapeHtml(m[2]) + '</span>' + uxi('chevron-down', m[1] === '▲' ? 'ux-flip' : '');
+    });
+    iconizeGame();
+    // כרטיס "נתחיל לבנות": אייקונים ומספרי שלבים במקום אימוג'י (הטקסט נשאר כמות שהוא)
+    const gs = document.getElementById('dash-getting-started');
+    if (gs && !gs.dataset.ux2i) {
+      gs.dataset.ux2i = '1';
+      const hero = gs.querySelector('.gs-hero'); if (hero) { hero.innerHTML = uxi('funnel'); hero.setAttribute('aria-hidden', 'true'); }
+      gs.querySelectorAll('.gs-actions button').forEach((b, i) => {
+        b.innerHTML = uxi(i ? 'upload' : 'plus') + '<span>' + escapeHtml(b.textContent.replace(/^[^\p{L}]+/u, '').trim()) + '</span>';
+      });
+      gs.querySelectorAll('.gs-num').forEach((n, i) => { n.textContent = String(i + 1); });
+    }
+    // מצב ריק של "משימות דחופות": אייקון במקום ✅ (הטקסט נשאר כמות שהוא)
+    const empty = document.querySelector('#dash-tasks > div:only-child:not(.task-item)');
+    if (empty && !empty.dataset.ux2i && /^\s*✅/.test(empty.textContent)) {
+      empty.dataset.ux2i = '1';
+      empty.innerHTML = uxi('check') + '<span>' + escapeHtml(empty.textContent.replace(/^\s*✅\s*/, '')) + '</span>';
+    }
+  }
+  // כפתורי כרטיס ההזמנה: אימוג'י סוגר בסוף הטקסט הוא קישוט בלבד (הטקסט עצמו לא משתנה)
+  const EMOJI_TAIL = /\s*(?:\p{Extended_Pictographic}[\ufe0f\u200d]*)+\s*$/u;
+  // כרטיס ההישגים: אימוג'י (מהנתונים וממבנה הכרטיס) מוחלפים באייקוני SVG מהסט הפנימי. הטקסט עצמו לא משתנה
+  const GAME_ICON = { '🌱': 'flag', '📋': 'chart', '⭐': 'target', '🏆': 'trophy', '👑': 'sparkle', '🎯': 'target', '📊': 'chart', '🚀': 'users', '🤝': 'share', '💰': 'coins', '✅': 'check', '🔥': 'pulse', '⚡': 'bolt', '💎': 'sparkle', '🤖': 'sparkle', '💼': 'funnel', '🗺': 'funnel', '🔍': 'search', '🛡': 'lock', '🔁': 'refresh', '🙏': 'users', '📅': 'calendar', '🎁': 'gift', '🔒': 'lock' };
+  const PICTO = /\p{Extended_Pictographic}/u;
+  const PICTO_RUN = /(?:\p{Extended_Pictographic}[\ufe0f\u200d]*)+/gu;
+  function iconizeGame() {
+    const root = document.getElementById('gamify-widget');
+    if (!root || !PICTO.test(root.textContent)) return;
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), nodes = [];
+    while (w.nextNode()) nodes.push(w.currentNode);
+    nodes.forEach(n => {
+      const v = n.nodeValue;
+      if (!PICTO.test(v)) return;
+      const frag = document.createDocumentFragment();
+      let last = 0;
+      v.replace(PICTO_RUN, (m, off) => {
+        if (off > last) frag.appendChild(document.createTextNode(v.slice(last, off)));
+        const key = Array.from(m.replace(/\ufe0f/g, ''))[0];
+        const span = document.createElement('span');
+        span.className = 'ux-gi'; span.setAttribute('aria-hidden', 'true');
+        span.innerHTML = uxi(GAME_ICON[key] || 'sparkle');
+        frag.appendChild(span);
+        last = off + m.length;
+        return m;
+      });
+      if (last < v.length) frag.appendChild(document.createTextNode(v.slice(last)));
+      n.parentNode.replaceChild(frag, n);
+    });
+  }
+  function cleanTitles(root) {
+    (root || document).querySelectorAll('.dash-growth-btn-main').forEach(b => {
+      const n = b.lastChild;
+      if (n && n.nodeType === 3) { const v = n.nodeValue.replace(EMOJI_TAIL, ''); if (v !== n.nodeValue) n.nodeValue = v; }
+    });
+    (root || document).querySelectorAll(TITLE_SEL).forEach(t => {
+      const n = t.firstChild;
+      if (n && n.nodeType === 3) { const v = n.nodeValue.replace(EMOJI_LEAD, ''); if (v !== n.nodeValue) n.nodeValue = v; }
+    });
+  }
+  function afterGo() {
+    const s = (typeof State !== 'undefined' && State.screen) || 'dashboard';
+    setActive(s); renderTabs(s); syncLabels(); syncAvatar(); cleanTitles(); polish();
+    document.body.dataset.screen = s;
+  }
+
+  // ── חיבור: עוטפים רק את נקודות הכניסה, בלי לשנות את גוף הפונקציות ───────────────
+  function init() {
+    // ברכה: בעיצוב החדש בלי אימוג'י הנפנוף. את הסימון המקורי לא משנים, כדי שהעיצוב הקודם יישאר זהה
+    const gr = document.querySelector('.dashboard-greeting');
+    if (gr) gr.childNodes.forEach(n => { if (n.nodeType === 3 && n.nodeValue.indexOf('\u{1F44B}') >= 0) n.nodeValue = n.nodeValue.replace('\u{1F44B}', ''); });
+    buildTopbar(); buildSidebar(); buildBottomNav(); buildFloaters(); ensureTabs();
+    const go = App.go;
+    App.go = function () { const r = go.apply(this, arguments); try { afterGo(); } catch (e) { console.error('ux2', e); } return r; };
+    App.moreMenu = moreMenu;
+    // תגים: עוקבים אחרי הרכיבים הקיימים שמעדכנים אותם, בלי להכפיל חישוב
+    const mo = new MutationObserver(syncBadges);
+    ['nav-badge-tasks', 'nav-badge-pipeline', 'nav-badge-partners'].forEach(id => {
+      const e = document.getElementById(id);
+      if (e) mo.observe(e, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['style'] });
+    });
+    // מיקום פופאובר שנפתח מתוך סרגל הצד: לצד הסרגל ולא מעליו
+    const place = ActionSheet._place;
+    ActionSheet._place = function () {
+      const a = this._anchor, panel = this._el && this._el.querySelector('.as-panel');
+      if (a && panel && a.isConnected && a.closest('#sidebar')) {
+        const r = a.getBoundingClientRect(), w = panel.offsetWidth, h = panel.offsetHeight;
+        panel.style.left = Math.max(8, r.left - w - 10) + 'px';
+        panel.style.top = Math.max(8, Math.min(window.innerHeight - h - 8, r.bottom - h)) + 'px';
+        return;
+      }
+      return place.apply(this, arguments);
+    };
+    // חלונות: כותרת בלי אימוג'י מקדים בכל פתיחה
+    const open = window.openModal;
+    if (typeof open === 'function') {
+      window.openModal = function (id) {
+        const r = open.apply(this, arguments);
+        try { const m = document.getElementById(id); if (m) cleanTitles(m); } catch (e) { console.error('ux2', e); }
+        return r;
+      };
+    }
+    // תוכן שנבנה אחרי הניווט (KPI, כרטיסי כלים, כותרות גרפים): ליטוש חוזר, מאוחד לפריים אחד
+    let pend = false;
+    new MutationObserver(() => {
+      if (pend) return; pend = true;
+      requestAnimationFrame(() => { pend = false; try { polish(); cleanTitles(); } catch (e) { console.error('ux2', e); } });
+    }).observe(document.getElementById('main-content'), { childList: true, subtree: true });
+    syncBadges(); afterGo();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+
+  return { on: true, quickAdd, moreMenu, syncBadges, afterGo, AREAS, areaOf };
+})();
+
+/* הודעה חד פעמית שמציעה את העיצוב החדש. מוצגת רק בעיצוב הקודם, רק כשעוד לא נבחר עיצוב במכשיר הזה, ורק פעם אחת (הסימון נשמר ברגע ההצגה).
+   אם האחסון במכשיר חסום לא מציגים אותה בכלל, כדי שלא תחזור בכל כניסה. הבחירה והסגירה נשמרות ב-localStorage, ולכן הן פר מכשיר. */
+(function () {
+  if (document.documentElement.classList.contains('ux2')) return;
+  if (typeof Dashboard === 'undefined' || typeof Dashboard.render !== 'function') return;
+  const SEEN = 'plto_ui_offer';
+  const eligible = () => {
+    try {
+      if (localStorage.getItem('plto_ui') || localStorage.getItem(SEEN)) return false;
+      localStorage.setItem(SEEN, '1');
+      return localStorage.getItem(SEEN) === '1';
+    } catch (_e) { return false; }
+  };
+  const render = Dashboard.render;
+  Dashboard.render = function () {
+    const r = render.apply(this, arguments);
+    try {
+      const host = document.getElementById('screen-dashboard');
+      if (host && !host.querySelector('.ux2-offer') && eligible()) {
+        const card = document.createElement('section');
+        card.className = 'ux2-offer';
+        card.setAttribute('aria-label', 'עיצוב חדש');
+        card.innerHTML = '<div class="ux2-offer-t">יש עיצוב חדש למערכת</div>' +
+          '<p class="ux2-offer-d">אפשר לעבור בין העיצוב החדש לעיצוב הקודם בכל רגע. הנתונים והפעולות זהים בשניהם.</p>' +
+          '<div class="ux2-offer-a"><button type="button" class="ux2-offer-go">לנסות את העיצוב החדש</button><button type="button" class="ux2-offer-no">לא עכשיו</button></div>';
+        card.querySelector('.ux2-offer-no').addEventListener('click', () => card.remove());
+        card.querySelector('.ux2-offer-go').addEventListener('click', () => {
+          try { localStorage.setItem('plto_ui', 'new'); } catch (_e) { /* נשמר גם בכתובת */ }
+          const u = new URL(location.href); u.searchParams.set('ui', 'new'); location.href = u.toString();
+        });
+        host.insertBefore(card, host.firstChild);
+      }
+    } catch (e) { console.error('ux2', e); }
+    return r;
+  };
+})();
+
+/* מתג מראה: מעבר בין העיצוב החדש לעיצוב הקודם. פועל בשני המצבים כדי שתמיד אפשר לחזור. */
+(function () {
+  if (typeof Settings === 'undefined' || typeof Settings.render !== 'function') return;
+  const isNew = document.documentElement.classList.contains('ux2');
+  const render = Settings.render;
+  Settings.render = function () {
+    const r = render.apply(this, arguments);
+    try {
+      const body = document.getElementById('settings-body');
+      if (!body || body.querySelector('.ux2-look')) return r;
+      const card = document.createElement('div');
+      card.className = 'ux2-look';
+      card.innerHTML = '<div class="ux2-look-t">מראה המערכת</div>' +
+        '<p class="ux2-look-d">אפשר לעבור בין העיצוב החדש לעיצוב הקודם בכל רגע. הנתונים והפעולות זהים בשניהם.</p>' +
+        '<div class="ux2-look-seg" role="group" aria-label="מראה המערכת">' +
+        '<button type="button" data-ui="new" aria-pressed="' + isNew + '">עיצוב חדש</button>' +
+        '<button type="button" data-ui="classic" aria-pressed="' + !isNew + '">עיצוב קודם</button></div>';
+      card.addEventListener('click', e => {
+        const b = e.target.closest('button[data-ui]');
+        if (!b || (b.dataset.ui === 'new') === isNew) return;
+        try { localStorage.setItem('plto_ui', b.dataset.ui); } catch (_e) { /* נשמר גם בכתובת */ }
+        const u = new URL(location.href); u.searchParams.set('ui', b.dataset.ui); location.href = u.toString();
+      });
+      body.appendChild(card);
+    } catch (e) { console.error('ux2', e); }
+    return r;
+  };
+})();
+</script>
+<!-- UX2:JS:END -->
 </body>
 </html>

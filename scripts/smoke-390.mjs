@@ -46,9 +46,14 @@ for (const screen of SCREENS) {
       const a = rects[i], b = rects[j];
       if (a.l < b.r && b.l < a.r && a.t < b.b && b.t < a.b) overlaps.push(a.sel + ' מול ' + b.sel);
     }
-    return { fab: rects.some(r => r.sel === '#fab-btn'), overlaps };
+    // בעיצוב החדש (html.ux2) כפתור ההוספה הוא הפעולה המרכזית בניווט התחתון ולא כפתור צף
+    const ux2 = document.documentElement.classList.contains('ux2');
+    const navAdd = document.querySelector('#bottom-nav .bottom-nav-item[data-screen="add"]');
+    const navAddVisible = !!navAdd && navAdd.getClientRects().length > 0 && getComputedStyle(navAdd).visibility !== 'hidden';
+    return { ux2, fab: ux2 ? navAddVisible : rects.some(r => r.sel === '#fab-btn'), overlaps };
   });
-  const fabWrong = floats.fab !== FAB_EXPECTED.has(screen);
+  // בעיצוב החדש הפעולה זמינה בכל מסך עם ניווט תחתון, ולכן נבדק רק שהיא קיימת במסכים שבהם היה כפתור הוספה
+  const fabWrong = floats.ux2 ? (FAB_EXPECTED.has(screen) && !floats.fab) : floats.fab !== FAB_EXPECTED.has(screen);
   results.push({ screen, overflow, wide: m.wide, newErrors: errors.length - before, floatIssues: [...floats.overlaps, ...(fabWrong ? [floats.fab ? 'כפתור הוספה לא צריך להופיע' : 'כפתור הוספה חסר'] : [])] });
   if (shotsDir) await page.screenshot({ path: join(shotsDir, `${screen}.png`) });
 }

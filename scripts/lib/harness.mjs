@@ -56,7 +56,7 @@ const CHART_MOCK = `window.Chart=function(){this.destroy=function(){};this.data=
 // supabaseMock: להחלפת ה-mock (למשל לדמות חזרה מ-Google). urlPath: נתיב/fragment לטעינה.
 // demo: false משאיר את מסך הכניסה, בלי כניסה אוטומטית לדמו.
 // scale: צפיפות פיקסלים לצילומים חדים. viewport, chartJs ו-fonts: לצילומי המסך של דף הנחיתה.
-export async function startHarness({ touch = false, root = defaultRoot, scale = 1, viewport = { width: 390, height: 844 }, chartJs = null, fonts = false, supabaseMock = SUPABASE_MOCK, urlPath = '/', demo = true } = {}) {
+export async function startHarness({ touch = false, root = defaultRoot, scale = 1, viewport = { width: 390, height: 844 }, chartJs = null, fonts = false, supabaseMock = SUPABASE_MOCK, urlPath = '/', demo = true, ui = null } = {}) {
   const chromium = await loadChromium();
   const server = http.createServer((req, res) => {
     const path = decodeURIComponent(req.url.split('?')[0]);
@@ -80,6 +80,8 @@ export async function startHarness({ touch = false, root = defaultRoot, scale = 
     const body = (await res.text()).replace(/\s+integrity="[^"]*"/g, '').replace(/\s+crossorigin="[^"]*"/g, '');
     await r.fulfill({ response: res, body });
   });
+  // ui: 'new' | 'classic' קובע את בחירת העיצוב השמורה במכשיר לפני הטעינה (ברירת המחדל של המוצר היא העיצוב הקודם)
+  if (ui) await ctx.addInitScript(v => { try { localStorage.setItem('plto_ui', v); } catch (_e) {} }, ui);
   const page = await ctx.newPage();
   const errors = [];
   page.on('pageerror', e => errors.push(`pageerror: ${e.message}`));

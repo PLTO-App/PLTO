@@ -1,0 +1,9 @@
+4b639ebf72f4749fd6a355e0728826342f4db3072ca1efe068341b5adecc110b  plans/handoff-plto-sales-design-2026-12-06/backup-2026-12-06-implementation/plto-sales-implementation.patch
+c06e9829ce0068d978fffc4dedced24a491106d7d788ca69b73823275c18d8ee  icons/plto-logo.webp
+c66c3bc7dfd0be497eb1d3d8bcfde9230949e7bd820b82b7cbfa5a4af3e7275c  index.html
+c36e39305cbc28c25a71d3c78d6c7007a6cf67fb0d01e25d467a54de499feb27  plans/handoff-plto-sales-design-2026-12-06/DESIGN-DECISIONS.md
+70032e09e426fff2010bcfa9561fea240f4840e3e3d50c85efe01545b4d0e7e6  plans/handoff-plto-sales-design-2026-12-06/IMPLEMENTATION-PLAN.md
+1b003fe0918be8645a2a31a0047d2a36eec823efeda6bcc80c7cde28d0cd0ac7  plans/recovery-log-2026-10-15.md
+5ed3fa4b917d160a343b7a03fe327c63eb9b1e4ef2694552c4f6519fa2a7aa6e  scripts/lib/harness.mjs
+e0dc515c52a6de68b4f8988e77ab4368c9f211170b2c78324b88f13f6f07e57f  scripts/smoke-390.mjs
+82a4930580a81c621e6e6d72c7dab5281b4b0441601e904ea59182529309a638  scripts/test-ux2.mjs
