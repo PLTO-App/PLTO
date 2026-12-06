@@ -1,0 +1,281 @@
+{
+ "widths": [
+  {
+   "label": "תווית: דורשים טיפול",
+   "text": "דורשים טיפול",
+   "size": 12.5,
+   "w": 600,
+   "widths": {
+    "asst": 62.75025939941406,
+    "heebo": 73.33984375,
+    "rubik": 69.45028686523438
+   }
+  },
+  {
+   "label": "תגית: הצעד הבא, 1 מתוך 11",
+   "text": "הצעד הבא, 1 מתוך 11",
+   "size": 12.5,
+   "w": 700,
+   "widths": {
+    "asst": 106.96290588378906,
+    "heebo": 116.6259765625,
+    "rubik": 113.97541809082031
+   }
+  },
+  {
+   "label": "כפתור: שמרו לי מקום, צוות",
+   "text": "שמרו לי מקום, צוות",
+   "size": 15,
+   "w": 700,
+   "widths": {
+    "asst": 112.665771484375,
+    "heebo": 125.45654296875,
+    "rubik": 122.23588562011719
+   }
+  },
+  {
+   "label": "שורת סיבה: follow-up",
+   "text": "להתקשר לתמר לוי, follow-up אחרי שליחת mood board",
+   "size": 13,
+   "w": 400,
+   "widths": {
+    "asst": 275.5611877441406,
+    "heebo": 300.28857421875,
+    "rubik": 305.14923095703125
+   }
+  },
+  {
+   "label": "כותרת ראשית 28",
+   "text": "מערכת מכירות לעסקים",
+   "size": 28,
+   "w": 800,
+   "widths": {
+    "asst": 262.92108154296875,
+    "heebo": 282.173828125,
+    "rubik": 284.5091552734375
+   }
+  },
+  {
+   "label": "כותרת קופה 26",
+   "text": "הניסיון הסתיים, הנתונים שלך בטוחים",
+   "size": 26,
+   "w": 800,
+   "widths": {
+    "asst": 381.34246826171875,
+    "heebo": 420.5830078125,
+    "rubik": 413.5303955078125
+   }
+  },
+  {
+   "label": "שם ליד 15.5",
+   "text": "פרופ׳ ישי זיו ומשפחת כהן",
+   "size": 15.5,
+   "w": 700,
+   "widths": {
+    "asst": 150.39718627929688,
+    "heebo": 173.5576171875,
+    "rubik": 164.06825256347656
+   }
+  },
+  {
+   "label": "שם שלב 14.5",
+   "text": "ביקור מדידה",
+   "size": 14.5,
+   "w": 800,
+   "widths": {
+    "asst": 73.05052185058594,
+    "heebo": 78.893310546875,
+    "rubik": 78.22697448730469
+   }
+  },
+  {
+   "label": "מספר גדול: ₪3.3M",
+   "text": "₪3.3M",
+   "size": 26,
+   "w": 800,
+   "widths": {
+    "asst": 79.8720703125,
+    "heebo": 85.6552734375,
+    "rubik": 92.01406860351562
+   }
+  },
+  {
+   "label": "טלפון",
+   "text": "0501234567",
+   "size": 14.5,
+   "w": 700,
+   "widths": {
+    "asst": 75.1820068359375,
+    "heebo": 83.26171875,
+    "rubik": 91.79890441894531
+   }
+  },
+  {
+   "label": "ספרות: 11 12 95%",
+   "text": "11 12 95%",
+   "size": 26,
+   "w": 800,
+   "widths": {
+    "asst": 113.25608825683594,
+    "heebo": 122.408203125,
+    "rubik": 125.16412353515625
+   }
+  }
+ ],
+ "pages": {
+  "today:phone": {
+   "asst": {
+    "h": 1962,
+    "extraLines": 26,
+    "textEls": 85,
+    "clipped": 0
+   },
+   "heebo": {
+    "h": 1967,
+    "extraLines": 27,
+    "textEls": 85,
+    "clipped": 0
+   },
+   "rubik": {
+    "h": 1967,
+    "extraLines": 27,
+    "textEls": 85,
+    "clipped": 0
+   }
+  },
+  "today:desktop": {
+   "asst": {
+    "h": 1358,
+    "extraLines": 46,
+    "textEls": 119,
+    "clipped": 0
+   },
+   "heebo": {
+    "h": 1429,
+    "extraLines": 47,
+    "textEls": 119,
+    "clipped": 0
+   },
+   "rubik": {
+    "h": 1429,
+    "extraLines": 47,
+    "textEls": 119,
+    "clipped": 0
+   }
+  },
+  "funnel:phone": {
+   "asst": {
+    "h": 922,
+    "extraLines": 9,
+    "textEls": 44,
+    "clipped": 0
+   },
+   "heebo": {
+    "h": 952,
+    "extraLines": 9,
+    "textEls": 44,
+    "clipped": 0
+   },
+   "rubik": {
+    "h": 952,
+    "extraLines": 9,
+    "textEls": 44,
+    "clipped": 0
+   }
+  },
+  "funnel:desktop": {
+   "asst": {
+    "h": 1229,
+    "extraLines": 35,
+    "textEls": 96,
+    "clipped": 0
+   },
+   "heebo": {
+    "h": 1229,
+    "extraLines": 36,
+    "textEls": 96,
+    "clipped": 1
+   },
+   "rubik": {
+    "h": 1229,
+    "extraLines": 36,
+    "textEls": 96,
+    "clipped": 1
+   }
+  },
+  "settings:phone": {
+   "asst": {
+    "h": 2062,
+    "extraLines": 6,
+    "textEls": 60,
+    "clipped": 0
+   },
+   "heebo": {
+    "h": 2062,
+    "extraLines": 6,
+    "textEls": 60,
+    "clipped": 0
+   },
+   "rubik": {
+    "h": 2062,
+    "extraLines": 6,
+    "textEls": 60,
+    "clipped": 0
+   }
+  },
+  "paywall:phone": {
+   "asst": {
+    "h": 1791,
+    "extraLines": 13,
+    "textEls": 48,
+    "clipped": 0
+   },
+   "heebo": {
+    "h": 1790,
+    "extraLines": 13,
+    "textEls": 48,
+    "clipped": 0
+   },
+   "rubik": {
+    "h": 1791,
+    "extraLines": 13,
+    "textEls": 48,
+    "clipped": 0
+   }
+  },
+  "paywall:desktop": {
+   "asst": {
+    "h": 856,
+    "extraLines": 10,
+    "textEls": 48,
+    "clipped": 0
+   },
+   "heebo": {
+    "h": 856,
+    "extraLines": 10,
+    "textEls": 48,
+    "clipped": 0
+   },
+   "rubik": {
+    "h": 856,
+    "extraLines": 10,
+    "textEls": 48,
+    "clipped": 0
+   }
+  }
+ },
+ "files": {
+  "asst": {
+   "w3": 49112,
+   "w5": 82320
+  },
+  "heebo": {
+   "w3": 51672,
+   "w5": 86508
+  },
+  "rubik": {
+   "w3": 73292,
+   "w5": 122260
+  }
+ }
+}

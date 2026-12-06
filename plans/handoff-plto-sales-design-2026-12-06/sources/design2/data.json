@@ -1,0 +1,636 @@
+{
+ "meta": {
+  "agent": "רונית",
+  "agentFull": "רונית כהן",
+  "initials": "רכ",
+  "role": "מנהלת סטודיו",
+  "tenant": "סטודיו רונית, עיצוב פנים",
+  "plan": "pro",
+  "dateText": "יום ראשון, 6 בדצמבר 2026",
+  "iso": "2026-12-06"
+ },
+ "stages": [
+  {
+   "id": "s1",
+   "name": "ליד חדש",
+   "color": "#94A3B8",
+   "won": false,
+   "terminal": false
+  },
+  {
+   "id": "s2",
+   "name": "יצרנו קשר",
+   "color": "#3B82F6",
+   "won": false,
+   "terminal": false
+  },
+  {
+   "id": "s3",
+   "name": "ביקור מדידה",
+   "color": "#8B5CF6",
+   "won": false,
+   "terminal": false
+  },
+  {
+   "id": "s4",
+   "name": "הצעת מחיר",
+   "color": "#F59E0B",
+   "won": false,
+   "terminal": false
+  },
+  {
+   "id": "s5",
+   "name": "פרויקט פעיל ✓",
+   "color": "#10B981",
+   "won": true,
+   "terminal": true
+  }
+ ],
+ "leads": [
+  {
+   "id": "l1",
+   "name": "תמר לוי",
+   "initials": "תל",
+   "stage": "s2",
+   "score": 78,
+   "scoreClass": "score-warm",
+   "budget": "₪180K~₪250K",
+   "valueMax": 250000,
+   "value": "₪250K",
+   "area": "תל אביב, לב העיר",
+   "source": "instagram",
+   "phone": true,
+   "stale": false,
+   "contact": "קשר: אתמול",
+   "cold": false,
+   "task": {
+    "type": "call",
+    "title": "להתקשר לתמר לוי, follow-up אחרי שליחת mood board",
+    "due": "היום",
+    "d": 0,
+    "priority": "high"
+   },
+   "won": false,
+   "notes": "דירה חדשה ברחוב בן יהודה, קיבלה מפתחות לפני חודש. רוצה סגנון סקנדינבי עם גוונים חמים. שני ילדים קטנים, חשוב שיהיה פרקטי. שלחה לינק Pinterest"
+  },
+  {
+   "id": "l2",
+   "name": "אלון ויפית גרינברג",
+   "initials": "אג",
+   "stage": "s2",
+   "score": 65,
+   "scoreClass": "score-warm",
+   "budget": "₪320K~₪480K",
+   "valueMax": 480000,
+   "value": "₪480K",
+   "area": "כפר שמריהו",
+   "source": "referral",
+   "phone": true,
+   "stale": false,
+   "contact": "קשר: לפני 3 ימים",
+   "cold": false,
+   "task": null,
+   "won": false,
+   "notes": "בית פרטי חדש, עכשיו בגמר בנייה. רוצים יוקרה, שיש, ניקל מוברש, תאורה מוסתרת. יפית אחראית על ההחלטות. אלון הביע חשש מ\"יותר מדי שחור\"."
+  },
+  {
+   "id": "l3",
+   "name": "גיל שפירא",
+   "initials": "גש",
+   "stage": "s2",
+   "score": 71,
+   "scoreClass": "score-warm",
+   "budget": "₪80K~₪130K",
+   "valueMax": 130000,
+   "value": "₪130K",
+   "area": "הרצליה פיתוח",
+   "source": "referral",
+   "phone": true,
+   "stale": true,
+   "contact": "קשר: לפני 7 ימים",
+   "cold": false,
+   "task": null,
+   "won": false,
+   "notes": "משרד חדש לחברת הייטק שלו, 20 עובדים. רוצה open space עם פינות ישיבה אקוסטיות. לא מעוניין ב\"משרד קלאסי\". הפניה מלקוח ותיק."
+  },
+  {
+   "id": "l4",
+   "name": "שרה אברהם",
+   "initials": "שא",
+   "stage": "s3",
+   "score": 91,
+   "scoreClass": "score-hot",
+   "budget": "₪150K~₪220K",
+   "valueMax": 220000,
+   "value": "₪220K",
+   "area": "רמת השרון",
+   "source": "facebook",
+   "phone": true,
+   "stale": false,
+   "contact": "קשר: אתמול",
+   "cold": false,
+   "task": {
+    "type": "whatsapp",
+    "title": "לשלוח לשרה אברהם דוגמאות חומרים לפני ביקור",
+    "due": "היום",
+    "d": 0,
+    "priority": "urgent"
+   },
+   "won": false,
+   "notes": "שיפוץ מלא לדירה שקנתה לאחר גירושים. רוצה שהבית יהיה \"שלה לגמרי\", אישיותי ועוצמתי. ביקור מדידה נקבע ליום ה׳ 14:00. ביקשה שנגיע עם דוגמאות חומ"
+  },
+  {
+   "id": "l5",
+   "name": "רון פרידמן",
+   "initials": "רפ",
+   "stage": "s3",
+   "score": 83,
+   "scoreClass": "score-hot",
+   "budget": "₪500K~₪800K",
+   "valueMax": 800000,
+   "value": "₪800K",
+   "area": "נווה צדק",
+   "source": "referral",
+   "phone": true,
+   "stale": true,
+   "contact": "קשר: אתמול",
+   "cold": false,
+   "task": {
+    "type": "meeting",
+    "title": "פגישת הצגת mood board, רון פרידמן, נווה צדק",
+    "due": "בעוד 5 ימים",
+    "d": 5,
+    "priority": "medium"
+   },
+   "won": false,
+   "notes": "רכש בית ישן בנווה צדק ורוצה שיפוץ יסודי תוך שמירה על אופי המבנה. אדריכל בעצמו, מאוד מקצועי ודורש. יצר קשר כי \"הוא לא רוצה לעצב לעצמו\". ביקור"
+  },
+  {
+   "id": "l6",
+   "name": "מיה ואסף כץ",
+   "initials": "מכ",
+   "stage": "s3",
+   "score": 76,
+   "scoreClass": "score-warm",
+   "budget": "₪60K~₪90K",
+   "valueMax": 90000,
+   "value": "₪90K",
+   "area": "גבעתיים",
+   "source": "madlan",
+   "phone": true,
+   "stale": false,
+   "contact": "קשר: היום",
+   "cold": false,
+   "task": null,
+   "won": false,
+   "notes": "שיפוץ ממוקד, מטבח ישן ממש, רוצים אי מרכזי גדול ותאורה תלויה. אסף מאוד תכלסי, \"תגידי לנו כמה זה עולה\". מיה יותר חולמת. ביקרו בפרויקט דומה שהצ"
+  },
+  {
+   "id": "l7",
+   "name": "אמיר בן-דוד",
+   "initials": "אב",
+   "stage": "s4",
+   "score": 95,
+   "scoreClass": "score-hot",
+   "budget": "₪250K~₪400K",
+   "valueMax": 400000,
+   "value": "₪400K",
+   "area": "הרצליה פיתוח",
+   "source": "referral",
+   "phone": true,
+   "stale": true,
+   "contact": "קשר: היום",
+   "cold": false,
+   "task": {
+    "type": "email",
+    "title": "לשלוח לאמיר מפרט חומרים לאישור",
+    "due": "אתמול",
+    "d": -1,
+    "priority": "urgent"
+   },
+   "won": false,
+   "notes": "הפניה מקבלן מוביל. בניה חדשה, 5 חדרים + בריכה. הצעת מחיר נשלחה על ₪38,000 שכ\"ט. ממתין לאישור עם אשתו. ביקש להוסיף ספסל כניסה מותאם אישית."
+  },
+  {
+   "id": "l8",
+   "name": "נועה ושי שמש",
+   "initials": "נש",
+   "stage": "s4",
+   "score": 88,
+   "scoreClass": "score-hot",
+   "budget": "₪200K~₪300K",
+   "valueMax": 300000,
+   "value": "₪300K",
+   "area": "פלורנטין, ת\"א",
+   "source": "instagram",
+   "phone": true,
+   "stale": false,
+   "contact": "קשר: אתמול",
+   "cold": false,
+   "task": {
+    "type": "email",
+    "title": "להכין הצעת מחיר גרסה ב׳, נועה ושי",
+    "due": "בעוד 3 ימים",
+    "d": 3,
+    "priority": "medium"
+   },
+   "won": false,
+   "notes": "קנו לופט ישן, רוצים לשמור קורות בטון חשוף + להוסיף חום. נועה, ברורה מאוד, שלחה 3 תיקיות inspiration. שי ביקש \"שלא יראה כמו IKEA\". הצעה נשלחה"
+  },
+  {
+   "id": "l9",
+   "name": "מיכל רוזן",
+   "initials": "מר",
+   "stage": "s1",
+   "score": 45,
+   "scoreClass": "score-cool",
+   "budget": "₪40K~₪70K",
+   "valueMax": 70000,
+   "value": "₪70K",
+   "area": "פתח תקווה",
+   "source": "madlan",
+   "phone": true,
+   "stale": false,
+   "contact": "קשר: לפני 8 ימים",
+   "cold": false,
+   "task": {
+    "type": "call",
+    "title": "ניסיון שלישי למיכל רוזן, ערב",
+    "due": "היום",
+    "d": 0,
+    "priority": "high"
+   },
+   "won": false,
+   "notes": "יצרה קשר ונעלמה. לא ענתה לשלוש שיחות ולוואטסאפ. לנסות שוב בשעות הערב, ייתכן שעובדת משמרות."
+  },
+  {
+   "id": "l10",
+   "name": "ברוך כהן",
+   "initials": "בכ",
+   "stage": "s1",
+   "score": 52,
+   "scoreClass": "score-cool",
+   "budget": "₪120K~₪180K",
+   "valueMax": 180000,
+   "value": "₪180K",
+   "area": "ירושלים, רחביה",
+   "source": "website",
+   "phone": true,
+   "stale": false,
+   "contact": "אין קשר מתועד",
+   "cold": false,
+   "task": null,
+   "won": false,
+   "notes": "פנה דרך האתר, שיפוץ דירה שרכש בירושלים. כתב \"רוצה משהו ירושלמי אבל עכשווי\". ליד חדש, עדיין לא שוחחנו."
+  },
+  {
+   "id": "l11",
+   "name": "אלה מזרחי",
+   "initials": "אמ",
+   "stage": "s1",
+   "score": 60,
+   "scoreClass": "score-warm",
+   "budget": "₪30K~₪55K",
+   "valueMax": 55000,
+   "value": "₪55K",
+   "area": "ראשון לציון",
+   "source": "instagram",
+   "phone": true,
+   "stale": false,
+   "contact": "אין קשר מתועד",
+   "cold": false,
+   "task": null,
+   "won": false,
+   "notes": "ליד אינסטגרם מהסטורי שפרסמנו על מטבח לבן. כתבה DM, \"כמה זה יכול לעלות בערך?\" להחזיר בהקדם עם range מחיר כדי לא להפסיד."
+  },
+  {
+   "id": "l12",
+   "name": "ניר ואנה פרץ",
+   "initials": "נפ",
+   "stage": "s1",
+   "score": 69,
+   "scoreClass": "score-warm",
+   "budget": "₪200K~₪300K",
+   "valueMax": 300000,
+   "value": "₪300K",
+   "area": "תל אביב, שכונת הצפון",
+   "source": "referral",
+   "phone": true,
+   "stale": false,
+   "contact": "אין קשר מתועד",
+   "cold": false,
+   "task": {
+    "type": "call",
+    "title": "ליצור קשר ראשוני, ניר ואנה פרץ",
+    "due": "היום",
+    "d": 0,
+    "priority": "high"
+   },
+   "won": false,
+   "notes": "הפניה מלקוחה קודמת, תמר לוי. ניר עצמאי + אנה רופאה, אנשים עסוקים. מחפשים מישהו שיקח הכל עליו עם כמה שפחות מעורבות מצידם. טרם יצרנו קשר."
+  },
+  {
+   "id": "l13",
+   "name": "לילי ומשה כץ",
+   "initials": "לכ",
+   "stage": "s5",
+   "score": 100,
+   "scoreClass": "score-hot",
+   "budget": "₪160K~₪200K",
+   "valueMax": 200000,
+   "value": "₪200K",
+   "area": "תל אביב, יפו",
+   "source": "facebook",
+   "phone": true,
+   "stale": false,
+   "contact": "קשר: אתמול",
+   "cold": false,
+   "task": null,
+   "won": true,
+   "notes": "🎉 פרויקט פעיל! שכ\"ט ₪28,000 חתום. שלב א׳, תכנון ומפרט מוגש. ריהוט הוזמן דרך הספקים שלנו. לילי שלחה המלצה מדהימה בגוגל. לשמור קשר, רוצים לעצ"
+  },
+  {
+   "id": "l14",
+   "name": "פרופ׳ ישי זיו",
+   "initials": "פז",
+   "stage": "s5",
+   "score": 100,
+   "scoreClass": "score-hot",
+   "budget": "₪600K~₪900K",
+   "valueMax": 900000,
+   "value": "₪900K",
+   "area": "רמת אביב גימל",
+   "source": "referral",
+   "phone": true,
+   "stale": false,
+   "contact": "קשר: לפני 3 ימים",
+   "cold": false,
+   "task": null,
+   "won": true,
+   "notes": "🎉 הפרויקט הגדול של השנה! שכ\"ט ₪72,000 + תוספת ייצור מיוחד. פנטהאוז + גג פרטי, בשלבי ביצוע. הפרופסור ממליץ לכל חבריו, הפנה כבר 3 לקוחות חדשי"
+  }
+ ],
+ "today": {
+  "groups": [
+   {
+    "key": "overdue",
+    "title": "באיחור",
+    "rows": [
+     {
+      "leadId": "l9",
+      "why": "ניסיון שלישי למיכל רוזן, ערב: לפני 3 ימים",
+      "due": "2026-12-03"
+     },
+     {
+      "leadId": "l8",
+      "why": "להכין הצעת מחיר גרסה ב׳, נועה ושי: לפני 2 ימים",
+      "due": "2026-12-04"
+     }
+    ]
+   },
+   {
+    "key": "today",
+    "title": "להיום",
+    "rows": [
+     {
+      "leadId": "l1",
+      "why": "להתקשר לתמר לוי, follow-up אחרי שליחת mood board",
+      "due": "2026-12-06"
+     },
+     {
+      "leadId": "l6",
+      "why": "מעקב להיום",
+      "due": "2026-12-06"
+     },
+     {
+      "leadId": "l12",
+      "why": "ליצור קשר ראשוני, ניר ואנה פרץ",
+      "due": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "key": "fresh",
+    "title": "חדשים בלי מענה",
+    "rows": [
+     {
+      "leadId": "l10",
+      "why": "נכנס אתמול",
+      "due": null
+     },
+     {
+      "leadId": "l11",
+      "why": "נכנס היום",
+      "due": null
+     }
+    ]
+   },
+   {
+    "key": "attention",
+    "title": "דורשים תשומת לב",
+    "rows": [
+     {
+      "leadId": "l2",
+      "why": "בלי צעד הבא",
+      "due": null
+     },
+     {
+      "leadId": "l3",
+      "why": "בלי צעד הבא · ממתין בשלב",
+      "due": null
+     }
+    ]
+   },
+   {
+    "key": "clients",
+    "title": "שמירת קשר עם לקוחות",
+    "rows": [
+     {
+      "leadId": "l13",
+      "why": "מועד לחזור עבר לפני 2 ימים",
+      "due": null
+     },
+     {
+      "leadId": "l14",
+      "why": "מועד לחזור היום",
+      "due": null
+     }
+    ]
+   }
+  ],
+  "oldOverdue": 0,
+  "imported": 0,
+  "need": 11,
+  "open": 12,
+  "value": "₪3.3M",
+  "valueRaw": 3275000,
+  "withVal": 12
+ },
+ "tasks": [
+  {
+   "id": "t1",
+   "type": "call",
+   "title": "להתקשר לתמר לוי, follow-up אחרי שליחת mood board",
+   "leadId": "l1",
+   "due": "היום",
+   "d": 0,
+   "done": false,
+   "priority": "high"
+  },
+  {
+   "id": "t2",
+   "type": "whatsapp",
+   "title": "לשלוח לשרה אברהם דוגמאות חומרים לפני ביקור",
+   "leadId": "l4",
+   "due": "היום",
+   "d": 0,
+   "done": false,
+   "priority": "urgent"
+  },
+  {
+   "id": "t3",
+   "type": "call",
+   "title": "שיחת ועידה, אמיר + אשתו, לגבי הצעת מחיר",
+   "leadId": "l7",
+   "due": "מחר",
+   "d": 1,
+   "done": false,
+   "priority": "urgent"
+  },
+  {
+   "id": "t4",
+   "type": "call",
+   "title": "ניסיון שלישי למיכל רוזן, ערב",
+   "leadId": "l9",
+   "due": "היום",
+   "d": 0,
+   "done": false,
+   "priority": "high"
+  },
+  {
+   "id": "t5",
+   "type": "email",
+   "title": "לשלוח ללילי כץ, הצעת ריהוט גרסה ב׳",
+   "leadId": "l13",
+   "due": "היום",
+   "d": 0,
+   "done": true,
+   "priority": "high"
+  },
+  {
+   "id": "t6",
+   "type": "showing",
+   "title": "ביקור מדידה, אלון ויפית גרינברג, כפר שמריהו",
+   "leadId": "l2",
+   "due": "בעוד 2 ימים",
+   "d": 2,
+   "done": true,
+   "priority": "medium"
+  },
+  {
+   "id": "t7",
+   "type": "meeting",
+   "title": "פגישת הצגת mood board, רון פרידמן, נווה צדק",
+   "leadId": "l5",
+   "due": "בעוד 5 ימים",
+   "d": 5,
+   "done": false,
+   "priority": "medium"
+  },
+  {
+   "id": "t8",
+   "type": "call",
+   "title": "ליצור קשר ראשוני, ניר ואנה פרץ",
+   "leadId": "l12",
+   "due": "היום",
+   "d": 0,
+   "done": false,
+   "priority": "high"
+  },
+  {
+   "id": "t9",
+   "type": "email",
+   "title": "לשלוח לגיל שפירא 3 mood boards למשרד",
+   "leadId": "l3",
+   "due": "מחר",
+   "d": 1,
+   "done": true,
+   "priority": "medium"
+  },
+  {
+   "id": "t10",
+   "type": "email",
+   "title": "להכין הצעת מחיר גרסה ב׳, נועה ושי",
+   "leadId": "l8",
+   "due": "בעוד 3 ימים",
+   "d": 3,
+   "done": false,
+   "priority": "medium"
+  },
+  {
+   "id": "t11",
+   "type": "call",
+   "title": "לברר עם אלה, מה בדיוק רוצה לשנות במטבח?",
+   "leadId": "l11",
+   "due": "מחר",
+   "d": 1,
+   "done": true,
+   "priority": "low"
+  },
+  {
+   "id": "t12",
+   "type": "email",
+   "title": "לשלוח לאמיר מפרט חומרים לאישור",
+   "leadId": "l7",
+   "due": "אתמול",
+   "d": -1,
+   "done": false,
+   "priority": "urgent"
+  }
+ ],
+ "kpis": {
+  "newToday": 2,
+  "active": 12,
+  "closed": 2,
+  "pipelineVal": "₪3.3M"
+ },
+ "activities": [
+  {
+   "type": "stage_change",
+   "lead": "לילי ומשה כץ",
+   "text": "פרויקט פעיל! שכ\"ט ₪28,000 חתום. שלב א׳, תכנון ומפרט מוגש. ריהוט הוזמן.",
+   "when": "היום"
+  },
+  {
+   "type": "call",
+   "lead": "אמיר בן-דוד",
+   "text": "שיחה עם אמיר, \"אני בפנים, רק מחכה לאישור אשתי. שלחי לי גם המלצה על יועץ תאורה.\" שלחנו שם.",
+   "when": "היום"
+  },
+  {
+   "type": "showing",
+   "lead": "שרה אברהם",
+   "text": "ביקור מדידה נקבע לחמישי 14:00. שרה ביקשה להביא דוגמאות אריח ובד לכיסוי קיר.",
+   "when": "אתמול"
+  },
+  {
+   "type": "note",
+   "lead": "אלה מזרחי",
+   "text": "DM אינסטגרם: \"כמה זה יכול לעלות בערך?\", לשלוח range מחיר מהיר לשמור את העניין.",
+   "when": "היום"
+  },
+  {
+   "type": "whatsapp",
+   "lead": "תמר לוי",
+   "text": "נשלח mood board ראשוני, 3 אפשרויות סגנון. תמר ענתה \"אפשרות ב׳ הכי קרובה, אבל הרבה יותר חם\".",
+   "when": "אתמול"
+  },
+  {
+   "type": "note",
+   "lead": "רון פרידמן",
+   "text": "פגישה ראשונה בנווה צדק, רון מאוד מקצועי, מבין בחומרים. ביקש פרטי הסיפונים שבחרנו בפרויקט הקודם.",
+   "when": "לפני 2 ימים"
+  }
+ ],
+ "industry": "interior"
+}

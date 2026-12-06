@@ -1,0 +1,421 @@
+/* PLTO Studio visual language v4 (24.11.2026).
+   Dark + ivory, 3D icon tiles, gold used only as a precise accent. No glow, no decorative arrows or ornaments. */
+
+/* ---------- logo (nav + footer): the original PLTO artwork with the golden arrow, tagline as live text ---------- */
+.nav-logo{display:inline-flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;min-height:44px;}
+.nav-logo .logo-img{display:block;height:32px;width:auto;}
+.nav-logo .tagline{font-size:11px;line-height:1.2;font-weight:500;color:rgba(243,240,232,.72);white-space:nowrap;}
+.footer-logo .logo-img{display:block;height:34px;width:auto;}
+@media(max-width:640px){
+  .nav-logo .logo-img{height:28px;}
+  .nav-logo .tagline{font-size:10.5px;}
+}
+@media(max-width:359px){.nav-logo .tagline{display:none;}}
+
+/* ---------- 3D icon tiles ---------- */
+.hr-tile{display:block;width:104px;height:104px;border-radius:26px;object-fit:cover;background:#25252a;box-shadow:0 14px 26px -14px rgba(16,24,39,.6);flex:none;}
+.hr-tile--md{width:88px;height:88px;border-radius:22px;}
+@media(max-width:640px){.hr-tile{width:92px;height:92px;border-radius:23px;}.hr-tile--md{width:80px;height:80px;border-radius:20px;}}
+
+/* ---------- hero: full-bleed background; the laptop, icons and horizon sit on the left, the right stays dark for the copy ---------- */
+#page-home.home-redesign .hr-hero{
+  --hero-bg:#000d23;
+  background:
+    linear-gradient(to left,rgba(0,10,32,.55) 0%,rgba(0,10,32,.25) 40%,rgba(0,10,32,0) 62%),
+    var(--hero-bg);
+}
+/* the illustration is its own layer, so it can sit a little higher and nearer the centre without a hard edge:
+   its left and bottom edges fade into the section colour */
+#page-home.home-redesign .hr-hero::before{
+  content:'';position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:url('../images/studio/hero-bg.webp') 44px calc(100% - 44px) / 100% auto no-repeat;
+  -webkit-mask-image:linear-gradient(to right,transparent 44px,#000 124px),linear-gradient(to top,transparent 44px,#000 118px);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to right,transparent 44px,#000 124px),linear-gradient(to top,transparent 44px,#000 118px);
+  mask-composite:intersect;
+}
+#page-home.home-redesign .hr-hero-inner{max-width:1200px;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:40px;padding:66px 32px 64px;}   /* copy sits ~38px higher than before; the gallery preview now sits under the microcopy, so less room is reserved below */
+/* hero copy, three layers: the question (largest, white, two fixed lines on desktop), the offer (gold), the explanation (three quiet paragraphs) */
+#page-home.home-redesign .hr-hero h1{font-size:clamp(32px,3.7vw,52px);line-height:1.14;margin-bottom:20px;color:var(--home-white);}
+#page-home.home-redesign .hr-hero h1 span{display:block;color:inherit;}
+#page-home.home-redesign .hr-hero .hr-sub{margin:0 0 24px;font-size:clamp(22px,2.2vw,31px);font-weight:700;line-height:1.35;color:var(--home-white);text-wrap:balance;}
+#page-home.home-redesign .hr-hero .hr-sub span{display:block;}
+/* emphasis in the hero is a gold brush-stroke mark under the text, not a colour change.
+   The stroke is one hand-traced shape (tapering to a point, ending thick), stretched to the
+   emphasised text's own width; it never adds a new kind of emphasis anywhere else. */
+#page-home.home-redesign .hr-hero h1 .hr-u{font-style:normal;position:relative;display:inline-block;}
+#page-home.home-redesign .hr-hero h1 .hr-u::after{
+  content:'';position:absolute;z-index:-1;left:0;right:0;bottom:-.2em;height:.34em;
+  background:url('../images/studio/gold-stroke.svg') no-repeat center/100% 100%;
+  /* the source stroke is thick on its left, tapering to a point on its right: unmirrored, so in RTL
+     reading (right to left) it tapers in first and finishes thick at the reading end (left). */
+  pointer-events:none;
+}
+#page-home.home-redesign .hr-hero .hr-hero-copy p.hr-idea span{display:block;}
+#page-home.home-redesign .hr-hero .hr-hero-copy{max-width:none;margin:0 0 28px;font-size:17px;line-height:1.7;color:rgba(243,240,232,.84);}
+#page-home.home-redesign .hr-hero .hr-hero-copy p{margin:0;}
+#page-home.home-redesign .hr-hero .hr-hero-copy p + p{margin-top:14px;}
+@media(min-width:901px){
+  #page-home.home-redesign .hr-hero{padding-bottom:0;}   /* the gallery preview sits under the microcopy, so the hero ends right below it */
+  /* desktop: the copy column is wider so the question holds exactly two lines at full size */
+  #page-home.home-redesign .hr-hero-inner{grid-template-columns:minmax(0,1.32fr) minmax(0,.68fr);}
+  #page-home.home-redesign .hr-hero h1 span{white-space:nowrap;}
+  /* the paragraphs stay clear of the illustration (this used to be done with fixed line breaks in the copy) */
+  #page-home.home-redesign .hr-hero .hr-hero-copy{max-width:620px;}
+}
+@media(max-width:900px){
+  #page-home.home-redesign .hr-hero h1{text-wrap:balance;}
+  #page-home.home-redesign .hr-hero h1 span{display:inline;}
+  #page-home.home-redesign .hr-hero .hr-hero-copy .hr-br{display:none;}
+}
+@media(max-width:900px){
+  /* narrow screens: the copy on top, the laptop and horizon from the image sit under it */
+  #page-home.home-redesign .hr-hero::before{display:none;}
+  #page-home.home-redesign .hr-hero{
+    background:
+      url('../images/studio/hero-bg-m.webp') center bottom / min(100%,640px) auto no-repeat,
+      var(--hero-bg);
+  }
+  #page-home.home-redesign .hr-hero-inner{display:flex;flex-direction:column;gap:30px;padding:92px 24px calc(min(100vw,640px) * .78);}
+}
+@media(max-width:640px){#page-home.home-redesign .hr-hero-inner{padding:84px 20px calc(100vw * .8);}}
+@media(max-width:640px){
+  #page-home.home-redesign .hr-hero h1{font-size:clamp(29px,8.3vw,36px);margin-bottom:16px;}
+  #page-home.home-redesign .hr-hero .hr-sub{font-size:20px;margin-bottom:18px;}
+  #page-home.home-redesign .hr-hero .hr-hero-copy{font-size:16px;line-height:1.7;margin-bottom:24px;}
+  #page-home.home-redesign .hr-hero .hr-hero-copy p + p{margin-top:12px;}
+}
+
+/* ---------- inner pages: the same three-layer opening as the homepage
+   (white question, gold offer, quiet explanation), on the existing .subhero ---------- */
+.subhero--v4 h1{font-size:clamp(34px,4.4vw,58px);line-height:1.14;letter-spacing:-0.025em;max-width:880px;margin-bottom:20px;text-wrap:balance;}
+.subhero--v4 .sub-gold{margin:0 0 20px;max-width:780px;font-size:clamp(20px,2vw,27px);font-weight:700;line-height:1.4;color:var(--gold);text-wrap:balance;}
+.subhero--v4 .lead-copy{max-width:720px;margin-bottom:32px;font-size:18px;line-height:1.7;color:rgba(243,240,232,.8);}
+.subhero--v4 .lead-copy p{margin:0;}
+.subhero--v4 .lead-copy p + p{margin-top:8px;}
+#page-fleet .subhero .lead-copy p{text-wrap:balance;}   /* the longer second line would leave one word alone on its last row (2.12.2026) */
+@media(max-width:900px){
+  .subhero--v4 h1{font-size:clamp(29px,8.3vw,40px);margin-bottom:16px;}
+  .subhero--v4 .sub-gold{font-size:19px;margin-bottom:16px;}
+  .subhero--v4 .lead-copy{font-size:16px;margin-bottom:26px;}
+}
+
+/* ---------- services: 3D tile at the start of each card ---------- */
+#page-home.home-redesign .hr-service{padding:26px 24px 24px;}
+#page-home.home-redesign .hr-service .hr-tile{margin-bottom:20px;}
+#page-home.home-redesign .hr-service--wide{padding:24px 28px;}
+#page-home.home-redesign .hr-service--wide .hr-tile{margin-bottom:0;}
+@media(max-width:760px){#page-home.home-redesign .hr-service--wide .hr-tile{margin-bottom:4px;}}
+
+/* ---------- how it works: three connected steps ---------- */
+#page-home.home-redesign .hr-method-grid{gap:28px;border:0;}
+#page-home.home-redesign .hr-method-card{position:relative;background:#fff;border:1px solid rgba(24,34,53,.1);border-radius:16px;padding:26px 24px 28px;box-shadow:0 14px 40px rgba(24,34,53,.045);}
+#page-home.home-redesign .hr-method-card + .hr-method-card{border-right:1px solid rgba(24,34,53,.1);}
+#page-home.home-redesign .hr-method-card .hr-tile{margin-bottom:18px;}
+#page-home.home-redesign .hr-method-num{display:block;margin:0 0 8px;font-size:13px;font-weight:700;letter-spacing:.08em;color:#9a6b32;}
+#page-home.home-redesign .hr-method-card h3{font-size:23px;}
+#page-home.home-redesign .hr-method-card:not(:last-child)::after{content:'';position:absolute;top:70px;left:-29px;width:28px;height:1px;background:rgba(24,34,53,.3);}
+@media(max-width:900px){
+  #page-home.home-redesign .hr-method-grid{gap:16px;}
+  #page-home.home-redesign .hr-method-card{border:1px solid rgba(24,34,53,.1) !important;}
+  #page-home.home-redesign .hr-method-card:not(:last-child)::after{display:none;}
+}
+
+/* ---------- demo + budget cards ---------- */
+#page-home.home-redesign .hr-demo,#page-home.home-redesign .hr-budget-note{display:grid;grid-template-columns:88px minmax(0,1fr);column-gap:22px;align-items:start;}
+#page-home.home-redesign .hr-demo > :not(.hr-tile),#page-home.home-redesign .hr-budget-note > :not(.hr-tile){grid-column:2;}
+#page-home.home-redesign .hr-demo .hr-tile,#page-home.home-redesign .hr-budget-note .hr-tile{grid-column:1;grid-row:1 / span 6;}
+#page-home.home-redesign .hr-demo .btn-light{justify-self:start;}
+@media(max-width:640px){
+  #page-home.home-redesign .hr-demo,#page-home.home-redesign .hr-budget-note{grid-template-columns:1fr;}
+  #page-home.home-redesign .hr-demo > :not(.hr-tile),#page-home.home-redesign .hr-budget-note > :not(.hr-tile){grid-column:1;}
+  #page-home.home-redesign .hr-demo .hr-tile,#page-home.home-redesign .hr-budget-note .hr-tile{grid-column:1;grid-row:auto;margin-bottom:14px;}
+  #page-home.home-redesign .hr-demo .btn-light{justify-self:stretch;}
+}
+
+/* ---------- contact page (24.11.2026): its own opening, dark artwork on the left, light form card on the right ---------- */
+#page-contact .cx-hero{--cx-bg:#00122b;position:relative;isolation:isolate;overflow:hidden;background:var(--cx-bg);padding:104px 0 88px;}
+/* desktop artwork: its own layer sized to the picture, so the bottom edge can fade into the section colour (no stretching, no crop) */
+#page-contact .cx-hero::before{
+  content:'';position:absolute;z-index:-1;pointer-events:none;top:78px;left:0;width:min(90%,1500px);aspect-ratio:1774/887;
+  background:url('../images/studio/contact-bg.webp') center / 100% 100% no-repeat;
+  -webkit-mask-image:linear-gradient(to top,transparent 0,#000 26%),linear-gradient(to bottom,transparent 0,#000 12%),linear-gradient(to left,transparent 0,#000 14%);-webkit-mask-composite:source-in,source-in;mask-image:linear-gradient(to top,transparent 0,#000 26%),linear-gradient(to bottom,transparent 0,#000 12%),linear-gradient(to left,transparent 0,#000 14%);mask-composite:intersect,intersect;
+}
+#page-contact .cx-art{display:none;}
+#page-contact .cx-grid{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);grid-template-areas:"copy side" "form side";column-gap:56px;row-gap:26px;align-items:start;}
+#page-contact .cx-copy{grid-area:copy;}
+#page-contact .cx-form{grid-area:form;}
+#page-contact .cx-side{grid-area:side;align-self:end;display:flex;flex-direction:column;gap:30px;padding-bottom:6px;}
+#page-contact .cx-copy .breadcrumb{margin-bottom:22px;}
+#page-contact .cx-copy h1{color:var(--white);font-size:clamp(34px,4.2vw,58px);line-height:1.12;letter-spacing:-0.025em;max-width:680px;margin-bottom:18px;text-wrap:balance;}
+#page-contact .cx-copy .sub-gold{margin:0 0 16px;font-size:clamp(20px,2vw,27px);font-weight:700;line-height:1.4;color:var(--gold);text-wrap:balance;}
+#page-contact .cx-copy .lead-copy{max-width:640px;font-size:18px;line-height:1.7;color:rgba(243,240,232,.82);}
+#page-contact .cx-copy .lead-copy p{margin:0;}
+
+/* the form card: light, quiet, a little badge in front of every label */
+#page-contact .cx-form{background:#fff;border:0;border-radius:24px;padding:30px 30px 24px;box-shadow:0 36px 80px -34px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.08);}
+#page-contact .cx-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 18px;}
+#page-contact .cx-fields .cx-wide{grid-column:1 / -1;}
+#page-contact .cx-form .form-group{margin:0;}
+#page-contact .cx-form .form-group label{display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:15px;font-weight:700;color:var(--navy-deep);}
+#page-contact .cx-ico{display:inline-grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:#fff;border:1px solid rgba(24,34,53,.1);box-shadow:0 8px 16px -10px rgba(16,24,39,.45);color:var(--navy);}
+#page-contact .cx-ico svg{width:17px;height:17px;display:block;}
+#page-contact .cx-form input,#page-contact .cx-form select,#page-contact .cx-form textarea{min-height:52px;border-radius:12px;border:1px solid rgba(24,34,53,.14);background-color:#F6F3EC;color:var(--navy-deep);font-size:16px;}
+#page-contact .cx-form textarea{min-height:104px;}
+#page-contact .cx-form input::placeholder,#page-contact .cx-form textarea::placeholder{color:#5C6472;opacity:1;}
+#page-contact .cx-form select:required:invalid{color:#5C6472;}
+#page-contact .cx-form input:focus,#page-contact .cx-form select:focus,#page-contact .cx-form textarea:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(212,154,90,.4);}
+#page-contact .cx-form [aria-invalid="true"]{border-color:#B4232A;}
+#page-contact .cx-form .form-hint{margin:7px 2px 0;font-size:13px;}
+#page-contact .cx-form .form-submit.btn-primary{width:100%;min-height:56px;margin-top:22px;font-size:17px;}
+#page-contact .cx-form .form-note{margin:14px 0 0;text-align:center;}
+#page-contact .cx-form .form-status{text-align:center;margin-top:8px;}
+
+/* side column: one quiet glass card for the e-mail, then three short promises */
+#page-contact .cx-card{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:18px;color:var(--white);background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03));border:1px solid rgba(243,240,232,.16);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:border-color .2s ease,transform .2s ease;}
+#page-contact .cx-card:hover{border-color:rgba(212,154,90,.65);transform:translateY(-2px);}
+#page-contact .cx-card:focus-visible{outline:2px solid var(--gold);outline-offset:3px;}
+#page-contact .cx-card-ico{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:14px;background:#0b1830;border:1px solid rgba(212,154,90,.5);color:#E2B170;}
+#page-contact .cx-card-ico svg{width:24px;height:24px;display:block;}
+#page-contact .cx-card-txt{display:flex;flex-direction:column;gap:2px;min-width:0;}
+#page-contact .cx-card-txt b{font-size:16px;color:var(--white);}
+#page-contact .cx-card-txt span{font-size:15px;color:rgba(243,240,232,.82);}
+#page-contact .cx-perks{list-style:none;margin:0;padding:0;display:grid;gap:20px;}
+#page-contact .cx-perks li{display:flex;align-items:center;gap:16px;}
+#page-contact .cx-perk-ico{display:grid;place-items:center;flex:none;width:60px;height:60px;border-radius:16px;background:linear-gradient(160deg,#162a48,#0a1730);border:1px solid rgba(243,240,232,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.1);color:#E2B170;}
+#page-contact .cx-perk-ico svg{width:28px;height:28px;display:block;}
+#page-contact .cx-perks b{display:block;font-size:19px;line-height:1.3;color:var(--white);}
+#page-contact .cx-perks li > span:last-child > span{display:block;margin-top:2px;font-size:15px;color:rgba(243,240,232,.76);}
+
+
+@media(max-width:960px){
+  #page-contact .cx-hero{padding:92px 0 56px;}
+  #page-contact .cx-hero::before{display:none;}
+  #page-contact .cx-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "art" "form" "side";row-gap:0;}
+  #page-contact .cx-copy h1{font-size:clamp(30px,8.4vw,44px);margin-bottom:16px;}
+  #page-contact .cx-copy .sub-gold{font-size:19px;}
+  #page-contact .cx-copy .lead-copy{font-size:16px;}
+  /* mobile artwork: full width, under the text, above the form; soft top and side edges */
+  #page-contact .cx-art{--w:min(100vw,640px);--h:calc(var(--w) * 1.0942);display:block;grid-area:art;position:relative;left:50%;width:var(--w);height:calc(var(--h) * .68);margin:-14px 0 0;transform:translateX(-50%);pointer-events:none;
+    background:url('../images/studio/contact-bg-m.webp') center bottom / 100% auto no-repeat;
+    -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 28%),linear-gradient(to right,transparent 0,#000 12%,#000 88%,transparent 100%);-webkit-mask-composite:source-in;
+    mask-image:linear-gradient(to bottom,transparent 0,#000 28%),linear-gradient(to right,transparent 0,#000 12%,#000 88%,transparent 100%);mask-composite:intersect;}
+  #page-contact .cx-form{position:relative;z-index:1;margin-top:0;padding:24px 20px 20px;border-radius:22px;}
+  #page-contact .cx-side{margin-top:34px;gap:26px;align-self:stretch;}
+}
+@media(max-width:640px){
+  #page-contact .cx-fields{grid-template-columns:minmax(0,1fr);gap:16px;}
+  #page-contact .cx-perks b{font-size:18px;}
+}
+@media(prefers-reduced-motion:reduce){#page-contact .cx-card{transition:none;}#page-contact .cx-card:hover{transform:none;}}
+
+/* ---------- contact page: "what happens after the enquiry" (two cream panels, each a connected route of steps) ---------- */
+:is(#page-contact,#page-audit) .cx-after-sec{background:var(--cx-bg,#00122b);padding:8px 0 96px;}
+:is(#page-contact,#page-audit) .cx-flows{width:min(100% - 40px,1320px);margin:0 auto;}
+:is(#page-contact,#page-audit) .cx-after-title{margin:0 0 22px;text-align:center;color:var(--white);font-size:clamp(30px,3.4vw,44px);line-height:1.15;letter-spacing:-0.02em;}
+:is(#page-contact,#page-audit) .cx-jump{display:flex;justify-content:center;gap:12px;margin:0 0 34px;flex-wrap:wrap;}
+:is(#page-contact,#page-audit) .cx-jump-btn{min-height:48px;padding:0 26px;border-radius:999px;font:inherit;font-size:16px;font-weight:700;color:var(--panel);cursor:pointer;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(243,240,232,.22);transition:background .2s ease,color .2s ease,border-color .2s ease;}
+:is(#page-contact,#page-audit) .cx-jump-btn[aria-selected="true"]{background:linear-gradient(180deg,#FBF8F1,#E9E2D3);color:var(--navy-deep);border-color:#fff;box-shadow:0 10px 24px -14px rgba(0,0,0,.7);}
+@media(hover:hover){:is(#page-contact,#page-audit) .cx-jump-btn[aria-selected="false"]:hover{border-color:rgba(212,154,90,.7);}}
+:is(#page-contact,#page-audit) .cx-jump-btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px;}
+
+:is(#page-contact,#page-audit) .cx-flow{position:relative;scroll-margin-top:96px;padding:38px 36px 44px;border-radius:28px;color:var(--navy-deep);background:linear-gradient(180deg,#F8F4EA 0%,#EEE7D8 100%);border:1px solid rgba(255,255,255,.55);box-shadow:0 36px 80px -36px rgba(0,0,0,.75);transition:box-shadow .3s ease;}
+:is(#page-contact,#page-audit) .cx-flow[hidden]{display:none;}
+/* hand-over between the two routes: a short fade, nothing moves the page */
+:is(#page-contact,#page-audit) .cx-flow{transition:opacity .17s ease,transform .17s ease;}
+:is(#page-contact,#page-audit) .cx-flow.is-leaving,:is(#page-contact,#page-audit) .cx-flow.is-entering{opacity:0;transform:translateY(6px);}
+:is(#page-contact,#page-audit) .cx-flow-title{margin:0 0 30px;text-align:center;font-size:clamp(24px,2.6vw,34px);line-height:1.2;color:var(--navy-deep);}
+:is(#page-contact,#page-audit) .cx-flow-title span{color:#A5722A;}
+
+/* the route: vertical timeline by default (tablet and phone), two rows of 4 + 3 on wide screens */
+:is(#page-contact,#page-audit) .cx-steps{--iw:76px;--ih:calc(var(--iw) * .82);list-style:none;margin:0 auto;padding:0;max-width:640px;display:grid;}
+:is(#page-contact,#page-audit) .cx-steps > li{position:relative;display:grid;grid-template-columns:var(--iw) minmax(0,1fr);column-gap:18px;align-items:start;padding-bottom:34px;}
+:is(#page-contact,#page-audit) .cx-steps > li:last-child{padding-bottom:0;}
+:is(#page-contact,#page-audit) .cx-step-ico{display:block;width:var(--iw);height:var(--ih);position:relative;z-index:1;filter:drop-shadow(0 10px 12px rgba(16,24,39,.28));}
+:is(#page-contact,#page-audit) .cx-step-ico img{display:block;width:100%;height:100%;}
+:is(#page-contact,#page-audit) .cx-step-title{margin:2px 0 6px;display:flex;align-items:center;gap:10px;font-size:19px;font-weight:700;line-height:1.3;color:var(--navy-deep);}
+:is(#page-contact,#page-audit) .cx-num{display:inline-grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;background:var(--navy-deep);color:#E2B170;font-size:14px;font-weight:700;line-height:1;box-shadow:0 4px 8px -4px rgba(16,24,39,.6);}
+:is(#page-contact,#page-audit) .cx-step-desc{margin:0;font-size:15.5px;line-height:1.6;color:#3A4558;}
+/* thin gold line that joins one step to the next, with a small bead */
+:is(#page-contact,#page-audit) .cx-link{position:absolute;top:var(--ih);bottom:0;right:calc(var(--iw) / 2);width:1px;background:linear-gradient(180deg,rgba(184,134,62,.9),rgba(184,134,62,.35));}
+:is(#page-contact,#page-audit) .cx-link::after{content:'';position:absolute;right:-2px;top:0;width:5px;height:5px;border-radius:50%;background:#C8923F;animation:cx-bead-v 5.4s ease-in-out infinite;}
+@keyframes cx-bead-v{0%{transform:translateY(0);opacity:0}12%{opacity:1}70%{opacity:1}100%{transform:translateY(calc(var(--ih) * .6 + 34px));opacity:0}}
+:is(#page-contact,#page-audit) .cx-steps > li:nth-child(2) .cx-link::after{animation-delay:.7s}
+:is(#page-contact,#page-audit) .cx-steps > li:nth-child(3) .cx-link::after{animation-delay:1.4s}
+:is(#page-contact,#page-audit) .cx-steps > li:nth-child(4) .cx-link::after{animation-delay:2.1s}
+:is(#page-contact,#page-audit) .cx-steps > li:nth-child(5) .cx-link::after{animation-delay:2.8s}
+:is(#page-contact,#page-audit) .cx-steps > li:nth-child(6) .cx-link::after{animation-delay:3.5s}
+
+@media(min-width:1240px){
+  :is(#page-contact,#page-audit) .cx-flow{padding:40px 40px 48px;}
+  :is(#page-contact,#page-audit) .cx-steps{--iw:76px;--cg:30px;--rg:56px;max-width:none;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--cg);row-gap:var(--rg);}
+  :is(#page-contact,#page-audit) .cx-steps > li{padding-bottom:0;column-gap:14px;}
+  /* line to the next step: sits in the gap, level with the middle of the icon */
+  :is(#page-contact,#page-audit) .cx-link{top:calc(var(--ih) / 2);bottom:auto;right:auto;left:calc(var(--cg) * -1);width:var(--cg);height:1px;background:linear-gradient(270deg,rgba(184,134,62,.9),rgba(184,134,62,.45));}
+  :is(#page-contact,#page-audit) .cx-link::after{right:0;top:-2px;animation-name:cx-bead-h;}
+  @keyframes cx-bead-h{0%{transform:translateX(0);opacity:0}15%{opacity:1}70%{opacity:1}100%{transform:translateX(calc(var(--cg) * -1));opacity:0}}
+  /* step 4 -> step 5: the route drops under the first row and runs back to the right edge, then down to step 5 */
+  :is(#page-contact,#page-audit) .cx-steps > li:nth-child(4) .cx-link{top:var(--ih);bottom:calc(var(--rg) / -2);left:calc(100% - var(--iw) / 2);right:auto;width:calc(300% + 3 * var(--cg));height:auto;background:none;border:1px solid rgba(184,134,62,.6);border-top:0;border-radius:0 0 22px 22px;}
+  :is(#page-contact,#page-audit) .cx-steps > li:nth-child(4) .cx-link::after{display:none;}
+  :is(#page-contact,#page-audit) .cx-steps > li:nth-child(5)::before{content:'';position:absolute;top:calc(var(--rg) / -2);height:calc(var(--rg) / 2);right:calc(var(--iw) / 2);width:1px;background:rgba(184,134,62,.6);}
+}
+@media(max-width:640px){
+  :is(#page-contact,#page-audit) .cx-after-sec{padding:0 0 64px;}
+  :is(#page-contact,#page-audit) .cx-flows{width:min(100% - 24px,1320px);}
+  :is(#page-contact,#page-audit) .cx-flow{padding:28px 18px 32px;border-radius:24px;}
+  :is(#page-contact,#page-audit) .cx-steps{--iw:68px;}
+  :is(#page-contact,#page-audit) .cx-steps > li{column-gap:14px;padding-bottom:30px;}
+  :is(#page-contact,#page-audit) .cx-step-title{font-size:18px;}
+  :is(#page-contact,#page-audit) .cx-step-desc{font-size:15px;}
+  :is(#page-contact,#page-audit) .cx-jump-btn{flex:1 1 0;padding:0 12px;font-size:15px;}
+}
+@media(prefers-reduced-motion:reduce){:is(#page-contact,#page-audit) .cx-link::after{animation:none;opacity:0;}:is(#page-contact,#page-audit) .cx-jump-btn,:is(#page-contact,#page-audit) .cx-flow{transition:none;}:is(#page-contact,#page-audit) .cx-flow.is-leaving,:is(#page-contact,#page-audit) .cx-flow.is-entering{transform:none;}}
+
+/* conversational placeholders (24.11.2026) are longer than before: keep the (חובה)/(רשות) at their end visible */
+#page-contact .cx-form input::placeholder,#page-contact .cx-form textarea::placeholder,#dlg-contact input::placeholder,#dlg-contact textarea::placeholder{font-size:15px;}
+@media(min-width:961px) and (max-width:1199px){#page-contact .cx-fields{grid-template-columns:minmax(0,1fr);}}
+@media(max-width:380px){
+  #page-contact .cx-form{padding-inline:14px;}
+  #page-contact .cx-form input,#page-contact .cx-form textarea{padding-inline:12px;}
+  #page-contact .cx-form input::placeholder,#page-contact .cx-form textarea::placeholder,#dlg-contact input::placeholder,#dlg-contact textarea::placeholder{font-size:14px;}
+}
+
+/* an empty optional <select> reads like the other placeholders (grey) instead of like a chosen value; the opened list keeps normal text colour */
+#page-contact .cx-form select:has(option[value=""]:checked),#dlg-contact select:has(option[value=""]:checked){color:#5C6472;}
+#page-contact .cx-form select option,#dlg-contact select option{color:#101827;}
+
+/* ---------- PLTO Sales + audit + FLYP opening (shared): the calm dark language of the homepage and the contact page,
+   with its own artwork made only of the existing 3D tiles (system, score target, checklist, deal) ---------- */
+:is(#page-nadlan,#page-audit,#page-fleet,#page-about) .subhero--art{background:radial-gradient(ellipse 60% 70% at 18% 52%,rgba(37,70,140,.34) 0%,transparent 70%),radial-gradient(ellipse 40% 40% at 14% 78%,rgba(212,154,90,.13) 0%,transparent 70%),#00122b;padding:104px 0 88px;}
+:is(#page-nadlan,#page-audit,#page-fleet,#page-about) .subhero--art .subhero-grid{display:none;}
+:is(#page-nadlan,#page-audit,#page-fleet,#page-about) .subhero--art .subhero-inner{max-width:1200px;}
+:is(#page-nadlan,#page-audit,#page-fleet,#page-about) .subhero--art .sh-art{display:none;}
+@media(min-width:901px){
+  :is(#page-nadlan,#page-audit,#page-fleet,#page-about) .subhero--art .subhero-inner{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,.78fr);column-gap:40px;align-items:start;}
+  :is(#page-nadlan,#page-audit,#page-fleet,#page-about) .subhero--art .breadcrumb{grid-column:1 / -1;}
+  :is(#page-nadlan,#page-audit,#page-fleet,#page-about) .subhero--art h1,:is(#page-nadlan,#page-audit,#page-fleet,#page-about) .subhero--art .sub-gold,:is(#page-nadlan,#page-audit,#page-fleet,#page-about) .subhero--art .lead-copy,:is(#page-nadlan,#page-audit,#page-fleet,#page-about) .subhero--art .hero-actions{grid-column:1;}
+  :is(#page-nadlan,#page-audit,#page-fleet,#page-about) .subhero--art h1{font-size:clamp(32px,3.5vw,50px);max-width:none;}
+  :is(#page-nadlan,#page-audit,#page-fleet,#page-about) .subhero--art .sub-gold{font-size:clamp(20px,1.9vw,26px);max-width:none;}
+  :is(#page-nadlan,#page-audit,#page-fleet,#page-about) .subhero--art .lead-copy{max-width:none;text-wrap:pretty;}
+  :is(#page-nadlan,#page-audit,#page-fleet,#page-about) .subhero--art .hero-actions{align-self:start;}
+  :is(#page-nadlan,#page-audit,#page-fleet,#page-about) .subhero--art .sh-art{display:block;grid-column:2;grid-row:2 / span 4;align-self:center;}
+}
+/* artwork: a fixed 6:5 box that scales with its width, tiles positioned in percentages */
+:is(#page-nadlan,#page-audit,#page-fleet,#page-about) .sh-art{position:relative;width:100%;max-width:520px;aspect-ratio:6 / 5;margin:0 auto;pointer-events:none;}
+:is(#page-nadlan,#page-audit,#page-fleet,#page-about) .sh-orbit{position:absolute;left:50%;top:52%;border-radius:50%;border:1px solid rgba(212,154,90,.34);transform:translate(-50%,-50%) rotate(-14deg);}
+:is(#page-nadlan,#page-audit,#page-fleet,#page-about) .sh-orbit--a{width:96%;height:52%;}
+:is(#page-nadlan,#page-audit,#page-fleet,#page-about) .sh-orbit--b{width:70%;height:36%;border-color:rgba(243,240,232,.12);}
+:is(#page-nadlan,#page-audit,#page-fleet,#page-about) .sh-tile{position:absolute;display:block;height:auto;aspect-ratio:1;border-radius:22%;background:#25252a;object-fit:cover;box-shadow:0 22px 38px -18px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.05);}
+:is(#page-nadlan,#page-audit,#page-fleet,#page-about) .sh-tile--system,#page-audit .sh-tile--site{width:36%;left:32%;top:27%;z-index:3;}
+:is(#page-nadlan,#page-audit,#page-fleet,#page-about) .sh-tile--target,#page-audit .sh-tile--report{width:26%;left:63%;top:4%;transform:rotate(5deg);z-index:2;}
+:is(#page-nadlan,#page-audit,#page-fleet,#page-about) .sh-tile--list,#page-audit .sh-tile--grow{width:27%;left:5%;top:56%;transform:rotate(-5deg);z-index:2;}
+:is(#page-nadlan,#page-audit,#page-fleet,#page-about) .sh-tile--deal,#page-audit .sh-tile--idea{width:24%;left:68%;top:62%;transform:rotate(4deg);z-index:2;}
+@media(max-width:900px){
+  :is(#page-nadlan,#page-audit,#page-fleet,#page-about) .subhero--art{padding:92px 0 40px;}
+  :is(#page-nadlan,#page-audit,#page-fleet,#page-about) .subhero--art .sh-art{display:block;max-width:360px;margin:34px auto 0;}
+}
+@media(max-width:640px){:is(#page-nadlan,#page-audit,#page-fleet,#page-about) .subhero--art .sh-art{max-width:310px;margin-top:30px;}}
+
+/* ---------- FLYP: the three "what FLYP does" cards use the same 3D tile cards as the homepage services ---------- */
+#page-fleet .feat-grid{gap:28px;}
+#page-fleet .feat-card{display:flex;flex-direction:column;padding:26px 24px 28px;border:1px solid rgba(24,34,53,.1);border-radius:16px;box-shadow:0 14px 40px rgba(24,34,53,.045);}
+#page-fleet .feat-card .hr-tile{margin-bottom:20px;}
+#page-fleet .feat-card h4{margin:0 0 10px;font-size:20px;line-height:1.3;color:var(--home-navy,#101827);}
+#page-fleet .feat-card p{margin:0;font-size:15px;line-height:1.7;color:#5C6472;}
+@media(max-width:600px){#page-fleet .feat-card{padding:24px 20px 26px;}#page-fleet .feat-card .hr-tile{margin-bottom:16px;}}
+/* tablet: three cards in one row (no lonely third card), single column below 760px */
+@media(min-width:760px) and (max-width:1100px){
+  #page-fleet .feat-grid{grid-template-columns:repeat(3,1fr);gap:16px;}
+  #page-fleet .feat-card{padding:22px 18px 24px;}
+  #page-fleet .feat-card .hr-tile{width:84px;height:84px;border-radius:21px;margin-bottom:16px;}
+  #page-fleet .feat-card h4{font-size:18px;}
+  #page-fleet .feat-card p{font-size:14.5px;}
+}
+@media(max-width:759px){#page-fleet .feat-grid{grid-template-columns:1fr;}}
+
+/* ---------- audit: "what we check" and "what comes after" cards with 3D tiles ---------- */
+#page-audit .feat-grid{gap:28px;}
+#page-audit .feat-card{display:flex;flex-direction:column;padding:26px 24px 28px;border-radius:16px;}
+#page-audit .feat-card .hr-tile{margin-bottom:20px;}
+#page-audit .feat-card h4{margin:0 0 10px;font-size:20px;line-height:1.3;}
+#page-audit .feat-card p{margin:0;font-size:15px;line-height:1.7;}
+#page-audit #audit-check .feat-card,#page-audit #audit-scope .feat-card{border:1px solid rgba(24,34,53,.1);box-shadow:0 14px 40px rgba(24,34,53,.045);}
+#page-audit #audit-check .feat-card h4,#page-audit #audit-scope .feat-card h4{color:var(--home-navy,#101827);}
+#page-audit #audit-check .feat-card p,#page-audit #audit-scope .feat-card p{color:#5C6472;}
+#page-audit #audit-after .feat-card{padding:26px 24px 28px;}
+@media(max-width:600px){#page-audit .feat-card{padding:24px 20px 26px;}#page-audit .feat-card .hr-tile{margin-bottom:16px;}}
+@media(min-width:760px) and (max-width:1100px){
+  #page-audit .feat-grid{grid-template-columns:repeat(3,1fr);gap:16px;}
+  #page-audit .feat-card{padding:22px 18px 24px;}
+  #page-audit .feat-card .hr-tile{width:84px;height:84px;border-radius:21px;margin-bottom:16px;}
+  #page-audit .feat-card h4{font-size:18px;}
+  #page-audit .feat-card p{font-size:14.5px;}
+}
+@media(max-width:759px){#page-audit .feat-grid{grid-template-columns:1fr;}}
+/* "what can be diagnosed": four cards, so two by two instead of three and one left over */
+@media(min-width:760px){#page-audit #audit-scope .feat-grid,#page-audit #audit-check .feat-grid{grid-template-columns:repeat(2,1fr);}}   /* "what we check" also has four cards since 2.12.2026 */
+
+/* ---------- audit opening: dedicated artwork (magnifier, checklist, speed gauge, target, growth) as the hero background ---------- */
+#page-audit .subhero--bgart{background:#01183c;}
+#page-audit .subhero--bgart::before{content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);width:min(1100px,72vw);aspect-ratio:1672 / 941;z-index:0;pointer-events:none;background:url('../images/studio/audit-bg.webp') center / 100% 100% no-repeat;
+  -webkit-mask-image:linear-gradient(to bottom,transparent,#000 9%,#000 91%,transparent),linear-gradient(to left,transparent,#000 14%);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to bottom,transparent,#000 9%,#000 91%,transparent),linear-gradient(to left,transparent,#000 14%);mask-composite:intersect;}
+@media(max-width:900px){
+  #page-audit .subhero--bgart::before{left:0;right:0;top:auto;bottom:0;width:auto;height:calc(min(100vw,560px) * .796);aspect-ratio:auto;transform:none;-webkit-mask-image:none;mask-image:none;background:url('../images/studio/audit-bg-m.webp') center bottom / min(100%,560px) auto no-repeat;}
+  #page-audit .subhero--bgart .subhero-inner{padding-bottom:calc(min(100vw,560px) * .8);}
+}
+
+/* ---------- FLYP opening: dedicated artwork (isometric delivery route, FLYP red and green on charcoal) as the hero background.
+   The art is pre-faded (alpha) at its right, top and bottom edges, so it melts into the flat hero colour. ---------- */
+#page-fleet .subhero--bgart{background:#1a1e27;}
+#page-fleet .subhero--bgart::before{content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);width:min(660px,46vw);aspect-ratio:1100 / 941;z-index:0;pointer-events:none;background:url('../images/studio/flyp-bg.webp') center / 100% 100% no-repeat;}
+@media(max-width:900px){
+  #page-fleet .subhero--bgart::before{left:0;right:0;top:auto;bottom:0;width:auto;height:calc(min(100vw,640px) * .868);aspect-ratio:auto;transform:none;background:url('../images/studio/flyp-bg-m.webp') left bottom / min(100%,640px) auto no-repeat;}
+  #page-fleet .subhero--bgart .subhero-inner{padding-bottom:calc(min(100vw,640px) * .868);}
+}
+
+/* ---------- About opening (26.11.2026): its own artwork, the road PLTO took. Three existing 3D tiles sit on one rising gold line:
+   working with businesses (chat) → solutions and systems (gears) → today, audit and improvement (growth). Warm navy, a quiet gold glow. ---------- */
+#page-about .subhero--art{background:radial-gradient(ellipse 46% 60% at 16% 40%,rgba(212,154,90,.15) 0%,transparent 70%),radial-gradient(ellipse 60% 70% at 24% 70%,rgba(37,70,140,.26) 0%,transparent 72%),#0b1630;}
+#page-about .ab-art{position:relative;width:100%;max-width:500px;aspect-ratio:6 / 5;margin:0 auto;pointer-events:none;}
+#page-about .ab-path{position:absolute;inset:0;width:100%;height:100%;overflow:visible;}
+#page-about .ab-path path{fill:none;stroke:url(#abPathGrad);stroke-linecap:round;}
+#page-about .ab-path-line{stroke-width:2.5;}
+#page-about .ab-path-glow{stroke-width:14;opacity:.22;filter:blur(4px);}
+#page-about .ab-tile{position:absolute;display:block;height:auto;aspect-ratio:1;border-radius:22%;background:#25252a;object-fit:cover;box-shadow:0 22px 38px -18px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.06);}
+#page-about .ab-tile--start{width:21%;left:73.7%;top:71.4%;transform:rotate(-4deg);}
+#page-about .ab-tile--mid{width:25%;left:38.3%;top:35.4%;transform:rotate(3deg);}
+#page-about .ab-tile--now{width:29%;left:4.2%;top:1%;transform:rotate(-2deg);box-shadow:0 26px 44px -18px rgba(0,0,0,.8),0 0 0 1px rgba(232,192,138,.28),0 0 40px -6px rgba(212,154,90,.28);}
+
+/* About: the three principles as 3D tile cards, the same card language as FLYP and the audit page */
+#page-about .value-grid{gap:28px;}
+#page-about .value-card{display:flex;flex-direction:column;padding:26px 24px 28px;border:1px solid rgba(24,34,53,.1);border-radius:16px;background:#fff;box-shadow:0 14px 40px rgba(24,34,53,.045);}
+#page-about .value-card .hr-tile{margin-bottom:20px;}
+#page-about .value-card h4{margin:0 0 10px;font-size:20px;line-height:1.3;color:var(--home-navy,#101827);}
+#page-about .value-card p{margin:0;font-size:15px;line-height:1.7;color:#5C6472;}
+@media(max-width:600px){#page-about .value-card{padding:24px 20px 26px;}#page-about .value-card .hr-tile{margin-bottom:16px;}}
+@media(min-width:760px) and (max-width:1100px){
+  #page-about .value-grid{grid-template-columns:repeat(3,1fr);gap:16px;}
+  #page-about .value-card{padding:22px 18px 24px;}
+  #page-about .value-card .hr-tile{width:84px;height:84px;border-radius:21px;margin-bottom:16px;}
+  #page-about .value-card h4{font-size:18px;}
+}
+
+/* ---------- audit page layout (26.11.2026): balanced sections, the process as the same connected route as the contact page ---------- */
+@media(min-width:961px){
+  #page-audit .audit-get-grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);column-gap:64px;align-items:center;}
+  #page-audit .audit-get-grid > .eyebrow-free,#page-audit .audit-get-grid > .section-lead{grid-column:1;}
+  #page-audit .audit-get-grid > .audit-panel{grid-column:2;grid-row:1 / span 2;max-width:none;}
+}
+#page-audit .audit-panel{position:relative;padding:30px 30px 30px;}
+#page-audit .audit-panel-tile{margin-bottom:18px;}
+#page-audit .audit-flows{width:100%;margin:8px 0 0;}
+#page-audit .cx-flow.audit-flow{background:#fff;border:1px solid rgba(24,34,53,.1);box-shadow:0 24px 60px -34px rgba(16,24,39,.35);}
+#page-audit .terms-cards{max-width:none;}
+@media(min-width:900px){#page-audit .terms-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;}}
+#page-audit .terms-cards li{display:flex;flex-direction:column;gap:14px;padding:24px 22px;border-radius:16px;box-shadow:0 14px 40px rgba(24,34,53,.045);}
+#page-audit .term-ico{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--navy);color:var(--gold);}
+#page-audit .term-ico svg{width:20px;height:20px;}
+
+#page-audit #audit-faq .faq-list{margin-inline:auto;}
+#page-audit #audit-faq .eyebrow-free{max-width:820px;margin-inline:auto;}

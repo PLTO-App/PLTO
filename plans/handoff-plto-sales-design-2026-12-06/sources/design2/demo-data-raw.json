@@ -1,0 +1,303 @@
+{
+ "stateKeys": [
+  "screen",
+  "currentLeadId",
+  "tasksFilter",
+  "isDemo",
+  "leads",
+  "lostLeads",
+  "properties",
+  "tasks",
+  "activities",
+  "stages",
+  "agent",
+  "tenant",
+  "customLabels",
+  "_pendingRegression",
+  "newCardId",
+  "isAccessibleMode"
+ ],
+ "leadsCount": 14,
+ "leadSample": [
+  {
+   "id": "l1",
+   "name": "תמר לוי",
+   "phone": "055-9962494",
+   "phone2": "",
+   "email": "demo1@plto-demo.com",
+   "source": "instagram",
+   "stage": "s2",
+   "score": 78,
+   "budget_min": 180000,
+   "budget_max": 250000,
+   "desired_area": "תל אביב, לב העיר",
+   "rooms": "דירה מלאה 90 מ\"ר",
+   "inspiration_url": "https://www.pinterest.com",
+   "last_contact": "2026-12-05",
+   "next_followup": "2026-12-06",
+   "notes": "דירה חדשה ברחוב בן יהודה, קיבלה מפתחות לפני חודש. רוצה סגנון סקנדינבי עם גוונים חמים. שני ילדים קטנים, חשוב שיהיה פרקטי. שלחה לינק Pinterest עם 40 תמונות השראה.",
+   "created_at": "2026-12-01"
+  },
+  {
+   "id": "l2",
+   "name": "אלון ויפית גרינברג",
+   "phone": "055-9962494",
+   "phone2": "055-9962494",
+   "email": "",
+   "source": "referral",
+   "stage": "s2",
+   "score": 65,
+   "budget_min": 320000,
+   "budget_max": 480000,
+   "desired_area": "כפר שמריהו",
+   "rooms": "קוטג׳ 220 מ\"ר, כולל",
+   "last_contact": "2026-12-03",
+   "next_followup": "2026-12-07",
+   "notes": "בית פרטי חדש, עכשיו בגמר בנייה. רוצים יוקרה, שיש, ניקל מוברש, תאורה מוסתרת. יפית אחראית על ההחלטות. אלון הביע חשש מ\"יותר מדי שחור\".",
+   "created_at": "2026-11-27"
+  },
+  {
+   "id": "l3",
+   "name": "גיל שפירא",
+   "phone": "055-9962494",
+   "phone2": "",
+   "email": "demo4@plto-demo.com",
+   "source": "referral",
+   "stage": "s2",
+   "score": 71,
+   "budget_min": 80000,
+   "budget_max": 130000,
+   "desired_area": "הרצליה פיתוח",
+   "rooms": "משרד 120 מ\"ר",
+   "inspiration_url": "https://www.houzz.com",
+   "last_contact": "2026-12-04",
+   "next_followup": "2026-12-08",
+   "notes": "משרד חדש לחברת הייטק שלו, 20 עובדים. רוצה open space עם פינות ישיבה אקוסטיות. לא מעוניין ב\"משרד קלאסי\". הפניה מלקוח ותיק.",
+   "created_at": "2026-11-25"
+  }
+ ],
+ "stages": [
+  {
+   "id": "s1",
+   "name": "ליד חדש",
+   "color": "#94A3B8",
+   "order": 1
+  },
+  {
+   "id": "s2",
+   "name": "יצרנו קשר",
+   "color": "#3B82F6",
+   "order": 2
+  },
+  {
+   "id": "s3",
+   "name": "ביקור מדידה",
+   "color": "#8B5CF6",
+   "order": 3
+  },
+  {
+   "id": "s4",
+   "name": "הצעת מחיר",
+   "color": "#F59E0B",
+   "order": 4
+  },
+  {
+   "id": "s5",
+   "name": "פרויקט פעיל ✓",
+   "color": "#10B981",
+   "order": 5,
+   "is_terminal": true,
+   "is_won": true
+  }
+ ],
+ "today": {
+  "g": {
+   "overdue": [
+    {
+     "lead": {
+      "id": "l9",
+      "name": "מיכל רוזן",
+      "phone": "055-9962494",
+      "phone2": "",
+      "email": "",
+      "source": "madlan",
+      "stage": "s1",
+      "score": 45,
+      "budget_min": 40000,
+      "budget_max": 70000,
+      "desired_area": "פתח תקווה",
+      "rooms": "3 חדרים + מסדרון",
+      "last_contact": "2026-11-28",
+      "next_followup": "2026-12-03",
+      "notes": "יצרה קשר ונעלמה. לא ענתה לשלוש שיחות ולוואטסאפ. לנסות שוב בשעות הערב, ייתכן שעובדת משמרות.",
+      "created_at": "2026-11-28"
+     },
+     "due": "2026-12-03",
+     "why": "ניסיון שלישי למיכל רוזן, ערב: לפני 3 ימים"
+    }
+   ],
+   "today": [
+    {
+     "lead": {
+      "id": "l1",
+      "name": "תמר לוי",
+      "phone": "055-9962494",
+      "phone2": "",
+      "email": "demo1@plto-demo.com",
+      "source": "instagram",
+      "stage": "s2",
+      "score": 78,
+      "budget_min": 180000,
+      "budget_max": 250000,
+      "desired_area": "תל אביב, לב העיר",
+      "rooms": "דירה מלאה 90 מ\"ר",
+      "inspiration_url": "https://www.pinterest.com",
+      "last_contact": "2026-12-05",
+      "next_followup": "2026-12-06",
+      "notes": "דירה חדשה ברחוב בן יהודה, קיבלה מפתחות לפני חודש. רוצה סגנון סקנדינבי עם גוונים חמים. שני ילדים קטנים, חשוב שיהיה פרקטי. שלחה לינק Pinterest עם 40 תמונות השראה.",
+      "created_at": "2026-12-01"
+     },
+     "due": "2026-12-06",
+     "why": "להתקשר לתמר לוי, follow-up אחרי שליחת mood board"
+    },
+    {
+     "lead": {
+      "id": "l10",
+      "name": "ברוך כהן",
+      "phone": "055-9962494",
+      "phone2": "",
+      "email": "demo12@plto-demo.com",
+      "source": "website",
+      "stage": "s1",
+      "score": 52,
+      "budget_min": 120000,
+      "budget_max": 180000,
+      "desired_area": "ירושלים, רחביה",
+      "rooms": "דירה מלאה 110 מ\"ר",
+      "last_contact": null,
+      "next_followup": "2026-12-06",
+      "notes": "פנה דרך האתר, שיפוץ דירה שרכש בירושלים. כתב \"רוצה משהו ירושלמי אבל עכשווי\". ליד חדש, עדיין לא שוחחנו.",
+      "created_at": "2026-12-05"
+     },
+     "due": "2026-12-06",
+     "why": "מעקב להיום"
+    },
+    {
+     "lead": {
+      "id": "l12",
+      "name": "ניר ואנה פרץ",
+      "phone": "055-9962494",
+      "phone2": "",
+      "email": "demo14@plto-demo.com",
+      "source": "referral",
+      "stage": "s1",
+      "score": 69,
+      "budget_min": 200000,
+      "budget_max": 300000,
+      "desired_area": "תל אביב, שכונת הצפון",
+      "rooms": "דירת 5 חד׳, שיפוץ מלא",
+      "last_contact": null,
+      "next_followup": "2026-12-06",
+      "notes": "הפניה מלקוחה קודמת, תמר לוי. ניר עצמאי + אנה רופאה, אנשים עסוקים. מחפשים מישהו שיקח הכל עליו עם כמה שפחות מעורבות מצידם. טרם יצרנו קשר.",
+      "created_at": "2026-12-06"
+     },
+     "due": "2026-12-06",
+     "why": "ליצור קשר ראשוני, ניר ואנה פרץ"
+    }
+   ],
+   "fresh": [],
+   "attention": [],
+   "clients": [],
+   "oldOverdue": []
+  },
+  "imported": 0
+ },
+ "user": {
+  "agent": {
+   "id": "a1",
+   "name": "רונית כהן",
+   "initials": "רכ",
+   "email": "ronit@studio-ronit.co.il",
+   "role": "מנהלת סטודיו"
+  },
+  "tenant": {
+   "name": "סטודיו רונית, עיצוב פנים",
+   "plan": "pro"
+  }
+ },
+ "tasks": [
+  {
+   "id": "t1",
+   "title": "להתקשר לתמר לוי, follow-up אחרי שליחת mood board",
+   "type": "call",
+   "lead_id": "l1",
+   "due": "2026-12-06",
+   "done": false,
+   "priority": "high"
+  },
+  {
+   "id": "t2",
+   "title": "לשלוח לשרה אברהם דוגמאות חומרים לפני ביקור",
+   "type": "whatsapp",
+   "lead_id": "l4",
+   "due": "2026-12-06",
+   "done": false,
+   "priority": "urgent"
+  },
+  {
+   "id": "t3",
+   "title": "שיחת ועידה, אמיר + אשתו, לגבי הצעת מחיר",
+   "type": "call",
+   "lead_id": "l7",
+   "due": "2026-12-07",
+   "done": false,
+   "priority": "urgent"
+  },
+  {
+   "id": "t4",
+   "title": "ניסיון שלישי למיכל רוזן, ערב",
+   "type": "call",
+   "lead_id": "l9",
+   "due": "2026-12-06",
+   "done": false,
+   "priority": "high"
+  },
+  {
+   "id": "t5",
+   "title": "לשלוח ללילי כץ, הצעת ריהוט גרסה ב׳",
+   "type": "email",
+   "lead_id": "l13",
+   "due": "2026-12-06",
+   "done": true,
+   "priority": "high"
+  },
+  {
+   "id": "t6",
+   "title": "ביקור מדידה, אלון ויפית גרינברג, כפר שמריהו",
+   "type": "showing",
+   "lead_id": "l2",
+   "due": "2026-12-08",
+   "done": false,
+   "priority": "medium"
+  },
+  {
+   "id": "t7",
+   "title": "פגישת הצגת mood board, רון פרידמן, נווה צדק",
+   "type": "meeting",
+   "lead_id": "l5",
+   "due": "2026-12-11",
+   "done": false,
+   "priority": "medium"
+  },
+  {
+   "id": "t8",
+   "title": "ליצור קשר ראשוני, ניר ואנה פרץ",
+   "type": "call",
+   "lead_id": "l12",
+   "due": "2026-12-06",
+   "done": false,
+   "priority": "high"
+  }
+ ],
+ "tasksCount": 12
+}
