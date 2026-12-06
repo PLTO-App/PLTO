@@ -22,7 +22,8 @@ jobs:
   # בדיקות דפדפן ב-390px עם Supabase מדומה (בלי רשת חיצונית). הרצה מקומית חוזרת עברה יציב,
   # אבל ה-job הזה טרם הורץ על runner של GitHub, ולכן ההרצה הראשונה היא גם האימות שלו.
   browser:
-    runs-on: ubuntu-latest
+    # מוצמד ל-24.04: ubuntu-latest עבר ל-26.04, ו-Playwright 1.56.1 לא תומך בו (שלב Install Playwright נכשל)
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
