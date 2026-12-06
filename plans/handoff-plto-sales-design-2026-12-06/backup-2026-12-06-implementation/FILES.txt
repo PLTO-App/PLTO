@@ -1,0 +1,8 @@
+icons/plto-logo.webp
+index.html
+plans/handoff-plto-sales-design-2026-12-06/DESIGN-DECISIONS.md
+plans/handoff-plto-sales-design-2026-12-06/IMPLEMENTATION-PLAN.md
+plans/recovery-log-2026-10-15.md
+scripts/lib/harness.mjs
+scripts/smoke-390.mjs
+scripts/test-ux2.mjs

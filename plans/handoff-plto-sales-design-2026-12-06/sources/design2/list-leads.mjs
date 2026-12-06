@@ -1,0 +1,16 @@
+import { startHarness } from '/home/user/PLTO/scripts/lib/harness.mjs';
+const h = await startHarness({ touch: false, scale: 1, viewport: { width: 1280, height: 800 }, demo: false });
+const { page } = h;
+await page.waitForFunction(() => typeof App !== 'undefined' && typeof App.loginDemo === 'function', null, { timeout: 15000 });
+await page.evaluate(() => { App.loginDemo(); State.isDemo = false; });
+await page.waitForSelector('#app-shell:not(.hidden)', { timeout: 10000 });
+await page.waitForTimeout(600);
+const rows = await page.evaluate(() => State.leads.map(l => [l.id, l.name, l.stage, l.score, l.budget_min, l.budget_max, l.source, l.last_contact, l.next_followup, l.created_at, (l.tags||[]).join(','), l.desired_area].join(' | ')));
+console.log(rows.join('\n'));
+const t = await page.evaluate(() => State.tasks.map(t => [t.id, t.type, t.lead_id, t.due, t.done, t.priority, t.title].join(' | ')));
+console.log('--- tasks\n' + t.join('\n'));
+const a = await page.evaluate(() => (State.activities||[]).slice(0,10).map(x => JSON.stringify(x)));
+console.log('--- activities\n' + a.join('\n'));
+const fns = await page.evaluate(() => ({ formatMoney: formatMoney(250000), fm2: formatMoney(3300000), rel: formatRelDate('2026-12-03'), bud: formatBudgetRange(180000, 250000), cf: JSON.stringify(contactFact(State.leads[0])), stale: isLeadStale(State.leads[0]), sc: scoreClass(78), today: today() }));
+console.log(JSON.stringify(fns));
+await h.close();

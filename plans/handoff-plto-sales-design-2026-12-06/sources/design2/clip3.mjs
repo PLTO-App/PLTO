@@ -1,0 +1,13 @@
+const { chromium } = await import('/opt/node22/lib/node_modules/playwright/index.mjs');
+const b = await chromium.launch({ args: ['--no-sandbox'] });
+const p = await (await b.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
+await p.goto('file:///tmp/claude-0/s/001092284543/scratchpad/design2/viewer3.html'); await p.waitForTimeout(400);
+await p.click('nav.tabs [data-tab="pal"]'); await p.waitForTimeout(600);
+await (await p.$('[data-page="pal"] .cards.c2')).screenshot({ path: 'viewer3-shots/c-pal-cards.png' });
+await p.click('nav.tabs [data-tab="fnt"]'); await p.waitForTimeout(600);
+await (await p.$('[data-page="fnt"] h1')).screenshot({ path: 'viewer3-shots/c-fnt-h1.png' });
+const tb = await p.$$('[data-page="fnt"] table'); await tb[0].screenshot({ path: 'viewer3-shots/c-fnt-t1.png' });
+const cs = await p.$$('[data-page="fnt"] .cards.c3'); await cs[0].screenshot({ path: 'viewer3-shots/c-fnt-cards.png' });
+await p.click('nav.tabs [data-tab="patch"]'); await p.waitForTimeout(300);
+const pc = await p.$$('[data-page="patch"] .cards.c2'); await pc[0].screenshot({ path: 'viewer3-shots/c-patch-top.png' });
+await b.close();

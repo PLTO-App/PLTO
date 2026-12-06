@@ -1,0 +1,451 @@
+/* ===== PLTO buttons: one system for the whole site =====
+   Hierarchy of calls to action:
+   1. Primary  "Silver Glass"      (.btn-primary, .nav-cta, homepage .hr-action-primary):
+               brushed silver, moderate translucency, a metallic band with light reflections,
+               a soft diagonal flash and a pressed-in feel on click. Neutral shadows, no blue glow.
+   2. Closing  "Champagne Gold"    (.cta-band .btn-primary, homepage .hr-contact-link, contact .form-submit):
+               the last call to action of a page. Same metal construction, in champagne gold.
+               Gold appears only here, so it stays a rare accent.
+   3. Secondary (.btn-ghost, homepage .hr-action-secondary): dark translucent glass with a silver edge.
+   4. Tertiary (.hr-service-link, .stg-cta): clean text link, a thin line draws in on hover.
+   Every family shares ONE 2px edge (see "the edge" below): a 1px border plus a 1px inner ring, a touch lighter along the top like
+   light on glass, tinted per family through the --edge-* tokens. It is layout-neutral (the ring is an outline drawn inside).
+   No arrows, dots or other marks on any button: the text stands alone. The diagonal flash is reserved for
+   conversion buttons (silver and gold). Other controls get quieter effects: a soft light that follows the pointer
+   (glass, tabs, chips, nav button) or a line that draws in (links).
+   Text on the metal buttons is Deep Navy (#101827): at least 7:1 on the darkest band of both silver and champagne
+   (the horizon band sits right behind the text, so it is kept light enough). Readability (30.11.2026): the emboss
+   text-shadow is faint, the diagonal flash is masked so it shows mainly on the two sides and only as a trace over
+   the text, and the text is a little larger on mobile. Loaded after every other stylesheet. Motion is off for reduced motion. */
+
+:root{
+  --btn-ease:cubic-bezier(.22,.61,.36,1);
+  --btn-radius:12px;
+  --btn-ink:#101827;
+
+  /* silver: lit top, metallic horizon band in the middle, soft return light at the bottom */
+  --silver-face:
+    radial-gradient(120% 150% at 88% -10%,rgba(255,255,255,0.64) 0%,rgba(255,255,255,0) 52%),
+    linear-gradient(180deg,rgba(225,226,228,0.95) 0%,rgba(200,204,212,0.93) 42%,rgba(168,176,188,0.94) 54%,rgba(185,191,201,0.95) 100%);
+  --silver-face-hover:
+    radial-gradient(120% 150% at 88% -10%,rgba(255,255,255,0.77) 0%,rgba(255,255,255,0) 55%),
+    linear-gradient(180deg,rgba(235,235,235,0.98) 0%,rgba(212,215,222,0.95) 42%,rgba(171,178,190,0.96) 54%,rgba(199,203,213,0.97) 100%);
+  --silver-face-press:
+    linear-gradient(180deg,rgba(171,177,189,0.96) 0%,rgba(185,191,201,0.95) 50%,rgba(200,204,212,0.96) 100%);
+  --silver-edge:rgba(255,255,255,.7);
+
+  /* champagne gold: same construction */
+  --gold-face:
+    radial-gradient(120% 150% at 88% -10%,rgba(255,250,232,0.68) 0%,rgba(255,250,232,0) 52%),
+    linear-gradient(180deg,rgba(222,209,179,0.97) 0%,rgba(210,187,138,0.95) 42%,rgba(196,167,111,0.96) 54%,rgba(201,176,125,0.97) 100%);
+  --gold-face-hover:
+    radial-gradient(120% 150% at 88% -10%,rgba(255,250,232,0.78) 0%,rgba(255,250,232,0) 55%),
+    linear-gradient(180deg,rgba(232,221,196,0.98) 0%,rgba(220,199,152,0.96) 42%,rgba(204,177,123,0.97) 54%,rgba(212,188,137,0.98) 100%);
+  --gold-face-press:
+    linear-gradient(180deg,rgba(196,167,111,0.97) 0%,rgba(193,166,111,0.96) 50%,rgba(210,187,138,0.97) 100%);
+  --gold-edge:rgba(255,244,214,.75);
+}
+
+/* ---------- the edge: one 2px outline construction for every button family ----------
+   Layout never changes: the border stays 1px and the second pixel is an outline drawn inside the border box.
+   Families only set the tokens (--edge-t top, --edge-s sides, --edge-b bottom, --edge-ring inner ring); nothing else
+   in this file or elsewhere draws a button border. The top edge is the brightest, a soft reflection on glass. */
+.btn-primary,.btn-ghost,.btn-light,
+.nav-links button.nav-cta,
+#page-home.home-redesign .hr-action-primary,#page-home.home-redesign .hr-action-secondary,
+#page-home.home-redesign .hr-contact .hr-contact-link,
+.btn-ghost:hover,#page-home.home-redesign .hr-action-secondary:hover{
+  border:1px solid;
+  border-color:var(--edge-t) var(--edge-s) var(--edge-b) var(--edge-s);
+  outline:1px solid var(--edge-ring);outline-offset:-2px;
+}
+
+/* ---------- shared metal construction: 1 Primary, 2 Closing ---------- */
+.btn-primary,
+.nav-links button.nav-cta,
+#page-home.home-redesign .hr-action-primary,
+#page-home.home-redesign .hr-contact .hr-contact-link{
+  position:relative;isolation:isolate;overflow:hidden;
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  border-radius:var(--btn-radius);
+  background:var(--silver-face) !important;
+  -webkit-backdrop-filter:blur(10px) saturate(130%);backdrop-filter:blur(10px) saturate(130%);
+  color:var(--btn-ink) !important;font-weight:700;
+  --edge-t:rgba(16,24,39,.3);--edge-s:rgba(16,24,39,.44);--edge-b:rgba(16,24,39,.56);--edge-ring:rgba(16,24,39,.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.95),
+    inset 0 -1px 0 rgba(16,24,39,.28),
+    0 1px 2px rgba(16,24,39,.3),
+    0 14px 28px -14px rgba(0,0,0,.65);
+  text-shadow:0 1px 0 rgba(255,255,255,.2);
+  transition:transform .35s var(--btn-ease),box-shadow .35s var(--btn-ease),filter .35s var(--btn-ease);
+}
+.btn-primary,.btn-ghost{min-height:52px;padding:0 28px;font-size:16px;line-height:1.3;text-align:center;}
+#page-home.home-redesign .hr-action-primary,#page-home.home-redesign .hr-action-secondary{min-height:52px;padding:0 26px;font-size:15px;}
+.nav-links button.nav-cta{padding:10px 22px !important;font-size:15px;}
+
+/* closing calls to action: champagne gold */
+.cta-band .btn-primary,
+.form-submit.btn-primary,
+#page-thanks .th-primary,
+#page-home.home-redesign .hr-hero .hr-action-primary,
+#page-home.home-redesign .hr-contact .hr-contact-link{
+  background:var(--gold-face) !important;
+  --edge-t:rgba(92,64,18,.34);--edge-s:rgba(92,64,18,.5);--edge-b:rgba(66,44,10,.62);--edge-ring:rgba(92,64,18,.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255,252,238,.95),
+    inset 0 -1px 0 rgba(94,66,18,.35),
+    0 1px 2px rgba(60,40,8,.3),
+    0 14px 28px -14px rgba(96,68,20,.6);
+  text-shadow:0 1px 0 rgba(255,248,226,.22);
+}
+
+/* diagonal flash: a thin bright band that crosses the button; idle every few seconds, faster on hover */
+.btn-primary::before,
+.nav-links button.nav-cta::before,
+#page-home.home-redesign .hr-action-primary::before,
+#page-home.home-redesign .hr-contact .hr-contact-link::before{
+  content:'';position:absolute;inset:-1px;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(108deg,transparent 46%,rgba(255,255,255,.55) 49.33%,rgba(255,255,255,.9) 50%,rgba(255,255,255,.55) 50.67%,transparent 54%);
+  background-size:300% 100%;background-repeat:no-repeat;background-position:0% 0;
+  /* the band is strong at the two ends and fades to a trace over the text in the middle */
+  -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 8%,rgba(0,0,0,.12) 26%,rgba(0,0,0,.12) 74%,#000 92%,#000 100%);
+  mask-image:linear-gradient(90deg,#000 0%,#000 8%,rgba(0,0,0,.12) 26%,rgba(0,0,0,.12) 74%,#000 92%,#000 100%);
+  animation:btn-flash 7s var(--btn-ease) infinite;
+}
+.cta-band .btn-primary::before,
+.form-submit.btn-primary::before,
+#page-thanks .th-primary::before,
+#page-home.home-redesign .hr-hero .hr-action-primary::before,
+#page-home.home-redesign .hr-contact .hr-contact-link::before{
+  background-image:linear-gradient(108deg,transparent 46%,rgba(255,250,232,.55) 49.33%,rgba(255,252,240,.95) 50%,rgba(255,250,232,.55) 50.67%,transparent 54%);
+  animation-delay:1.8s;
+}
+/* RTL: the flash travels right to left, the reading direction */
+@keyframes btn-flash{
+  0%,72%{background-position:0% 0;}
+  100%{background-position:100% 0;}
+}
+@keyframes btn-flash-once{
+  0%{background-position:0% 0;}
+  100%{background-position:100% 0;}
+}
+
+@media (hover:hover){
+  .btn-primary:hover,
+  .nav-links button.nav-cta:hover,
+  #page-home.home-redesign .hr-action-primary:hover,
+  #page-home.home-redesign .hr-contact .hr-contact-link:hover{
+    transform:translateY(-2px);
+    background:var(--silver-face-hover) !important;
+    color:var(--btn-ink) !important;
+    box-shadow:
+      inset 0 1px 0 #fff,
+      inset 0 -1px 0 rgba(16,24,39,.3),
+      0 2px 4px rgba(16,24,39,.3),
+      0 20px 34px -14px rgba(0,0,0,.7);
+  }
+  .cta-band .btn-primary:hover,
+  .form-submit.btn-primary:hover,
+  #page-thanks .th-primary:hover,
+  #page-home.home-redesign .hr-hero .hr-action-primary:hover,
+  #page-home.home-redesign .hr-contact .hr-contact-link:hover{
+    background:var(--gold-face-hover) !important;
+    box-shadow:
+      inset 0 1px 0 rgba(255,253,244,1),
+      inset 0 -1px 0 rgba(94,66,18,.38),
+      0 2px 4px rgba(60,40,8,.32),
+      0 20px 34px -14px rgba(96,68,20,.65);
+  }
+  .btn-primary:hover::before,
+  .nav-links button.nav-cta:hover::before,
+  #page-home.home-redesign .hr-action-primary:hover::before,
+  #page-home.home-redesign .hr-contact .hr-contact-link:hover::before{animation:btn-flash-once .9s var(--btn-ease) 1 both;}
+}
+/* press: the metal sinks in and the light drops */
+.btn-primary:active,
+.nav-links button.nav-cta:active,
+#page-home.home-redesign .hr-action-primary:active,
+#page-home.home-redesign .hr-contact .hr-contact-link:active{
+  transform:translateY(1px) scale(.985);transition-duration:.08s;
+  background:var(--silver-face-press) !important;
+  box-shadow:inset 0 2px 5px rgba(16,24,39,.4),inset 0 -1px 0 rgba(255,255,255,.55),0 1px 1px rgba(16,24,39,.3);
+}
+.cta-band .btn-primary:active,
+.form-submit.btn-primary:active,
+#page-thanks .th-primary:active,
+#page-home.home-redesign .hr-hero .hr-action-primary:active,
+#page-home.home-redesign .hr-contact .hr-contact-link:active{
+  background:var(--gold-face-press) !important;
+  box-shadow:inset 0 2px 5px rgba(80,54,12,.45),inset 0 -1px 0 rgba(255,246,220,.55),0 1px 1px rgba(60,40,8,.3);
+}
+.btn-primary[disabled]{transform:none;filter:saturate(.5) brightness(.92);}
+.btn-primary[disabled]::before{animation:none;}
+/* a visible keyboard ring that works on dark, silver and ivory surfaces */
+.btn-primary:focus-visible,.btn-ghost:focus-visible,.nav-links button.nav-cta:focus-visible,
+#page-home.home-redesign .hr-action-primary:focus-visible,#page-home.home-redesign .hr-action-secondary:focus-visible,
+#page-home.home-redesign .hr-contact .hr-contact-link:focus-visible{
+  outline:2px solid #5B7CFA;outline-offset:3px;
+  box-shadow:0 0 0 5px rgba(16,24,39,.85);
+}
+
+/* ---------- 3. Secondary: dark glass with a silver edge ---------- */
+.btn-ghost,
+#page-home.home-redesign .hr-action-secondary{
+  position:relative;
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  border-radius:var(--btn-radius);
+  background:linear-gradient(180deg,rgba(243,240,232,.12) 0%,rgba(243,240,232,.04) 100%);
+  -webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);
+  --edge-t:rgba(236,240,247,.6);--edge-s:rgba(214,219,228,.38);--edge-b:rgba(214,219,228,.26);--edge-ring:rgba(214,219,228,.16);
+  color:#F3F0E8;font-weight:600;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 10px 26px -14px rgba(0,0,0,.55);
+  transition:transform .3s var(--btn-ease),background .3s var(--btn-ease),border-color .3s var(--btn-ease),outline-color .3s var(--btn-ease),box-shadow .3s var(--btn-ease);
+}
+@media (hover:hover){
+  .btn-ghost:hover,
+  #page-home.home-redesign .hr-action-secondary:hover{
+    transform:translateY(-2px);
+    background:linear-gradient(180deg,rgba(243,240,232,.2) 0%,rgba(243,240,232,.08) 100%);
+    --edge-t:rgba(244,247,252,.82);--edge-s:rgba(228,232,240,.62);--edge-b:rgba(228,232,240,.44);--edge-ring:rgba(228,232,240,.26);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 14px 30px -14px rgba(0,0,0,.6);
+  }
+}
+.btn-ghost:active,
+#page-home.home-redesign .hr-action-secondary:active{transform:translateY(1px) scale(.985);transition-duration:.08s;}
+
+/* ---------- 4. Tertiary: clean text link, a thin line draws in on hover ---------- */
+#page-home.home-redesign .hr-service-link,
+#page-home.home-redesign .stg-cta,.link-cta{position:relative;}
+#page-home.home-redesign .hr-service-link::after,
+#page-home.home-redesign .stg-cta::after,.link-cta::after{
+  content:'';position:absolute;inset-inline:0;top:calc(50% + 12px);height:1.5px;background:currentColor;
+  transform:scaleX(0);transform-origin:right center;
+  transition:transform .4s var(--btn-ease);
+}
+@media (hover:hover){
+  #page-home.home-redesign .hr-service-link:hover::after,
+  #page-home.home-redesign .stg-cta:hover::after,.link-cta:hover::after{transform:scaleX(1);}
+}
+#page-home.home-redesign .hr-service-link:focus-visible::after,
+#page-home.home-redesign .stg-cta:focus-visible::after,.link-cta:focus-visible::after{transform:scaleX(1);}
+/* generic tertiary (outside the homepage): text button, same quiet underline */
+.link-cta{display:inline-flex;align-items:center;min-height:44px;padding:0;font-size:15px;font-weight:700;color:var(--blue-600);cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.link-cta:focus-visible{outline:2px solid var(--blue-600);outline-offset:4px;border-radius:4px;}
+
+/* ---------- layout ---------- */
+.hero-actions,#page-home.home-redesign .hr-actions{gap:14px;}
+/* The final homepage CTA sits under its paragraph, on its own line. */
+#page-home.home-redesign .hr-contact .hr-contact-link{display:flex;width:fit-content;min-height:52px;padding:0 28px;font-size:16px;}
+@media(max-width:560px){
+  #page-home.home-redesign .hr-contact .hr-contact-link{width:100%;}
+  .subhero .hero-actions,.cta-band .hero-actions{flex-direction:column;align-items:stretch;}
+  .subhero .hero-actions > *,.cta-band .hero-actions > *{width:100%;}
+}
+
+/* ---------- mobile readability (30.11.2026): the metal buttons get slightly larger text ---------- */
+@media(max-width:560px){
+  .btn-primary,#page-home.home-redesign .hr-contact .hr-contact-link{font-size:17px;}
+  #page-home.home-redesign .hr-action-primary{font-size:16px;}
+  #page-fleet .subhero .btn-primary{font-size:16px;}   /* FLYP's own button is unchanged */
+}
+
+/* ---------- reduced motion: no flash, no lift ---------- */
+@media (prefers-reduced-motion:reduce){
+  .btn-primary::before,
+  .nav-links button.nav-cta::before,
+  #page-home.home-redesign .hr-action-primary::before,
+  #page-home.home-redesign .hr-contact .hr-contact-link::before{display:none;animation:none;}
+  .btn-primary,.btn-ghost,
+  #page-home.home-redesign .hr-action-primary,#page-home.home-redesign .hr-action-secondary,
+  #page-home.home-redesign .hr-contact .hr-contact-link,.nav-links button.nav-cta{transform:none !important;}
+  #page-home.home-redesign .hr-service-link::after,#page-home.home-redesign .stg-cta::after{transition:none;}
+}
+
+/* ---------- thank-you page: sizes only (the look comes from the families above) ---------- */
+#page-thanks .th-primary{min-height:clamp(58px,4.5vw,76px);min-width:clamp(300px,28.7vw,480px);padding:0 44px;font-size:clamp(19px,1.5vw,26px);}
+#page-thanks .th-card .btn-ghost{min-height:44px;padding:0 22px;font-size:clamp(15px,1.2vw,19px);white-space:nowrap;}
+/* works page: sizes only */
+#page-works .wk-card-cta{min-height:48px;padding:0 22px;font-size:clamp(16px,1.25vw,20px);white-space:nowrap;}
+.hrs-all{min-height:40px;padding:0 18px;font-size:14px;white-space:nowrap;}
+@media(max-width:700px){
+  #page-thanks .th-primary{width:100%;min-width:0;min-height:56px;padding:0 24px;font-size:18px;}
+  #page-thanks .th-card .btn-ghost{width:100%;min-height:48px;}
+  #page-works .wk-card-cta{width:auto;min-height:50px;}
+}
+
+/* ---------- fit: the gold closing buttons stay compact so gold remains an accent ---------- */
+.form-submit.btn-primary{width:auto;min-width:240px;}
+.cta-band .btn-primary,.form-submit.btn-primary{white-space:normal;}
+@media(max-width:560px){
+  .form-submit.btn-primary{width:100%;}
+  .cta-band{padding:48px 20px;}
+}
+
+/* ---------- the nav button is navigation, not conversion: silver, no flash ---------- */
+.nav-links button.nav-cta::before{display:none;animation:none;}
+
+/* ---------- quiet effects for everything that is not a conversion button ----------
+   A soft light follows the pointer across glass buttons, the nav button, tabs and chips (--mx / --my are set
+   by a small script in app.js; they default to the centre). Hover devices only. */
+.btn-ghost,#page-home.home-redesign .hr-action-secondary{isolation:isolate;overflow:hidden;}
+.btn-ghost::after,
+#page-home.home-redesign .hr-action-secondary::after,
+.nav-links button.nav-cta::after{
+  content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;
+  background:radial-gradient(circle 90px at var(--mx,50%) var(--my,50%),rgba(255,255,255,.3),rgba(255,255,255,0) 100%);
+  transition:opacity .35s var(--btn-ease);
+}
+.nav-links button.nav-cta::after{background:radial-gradient(circle 80px at var(--mx,50%) var(--my,50%),rgba(255,255,255,.7),rgba(255,255,255,0) 100%);}
+@media (hover:hover){
+  .btn-ghost:hover::after,
+  #page-home.home-redesign .hr-action-secondary:hover::after,
+  .nav-links button.nav-cta:hover::after{opacity:1;}
+  .vtab:hover,
+  #page-home.home-redesign .stg-variants button:hover,
+  #page-home.home-redesign .stg-toggle:hover{
+    background-image:radial-gradient(circle 70px at var(--mx,50%) var(--my,50%),rgba(255,255,255,.22),rgba(255,255,255,0) 100%);
+  }
+  .vtab{transition:background-color .25s,color .25s,border-color .25s,transform .3s var(--btn-ease),box-shadow .3s var(--btn-ease);}
+  .vtab:hover{transform:translateY(-1px);box-shadow:0 10px 22px -12px rgba(16,24,39,.5);}
+  #page-home.home-redesign .stg-variants button,#page-home.home-redesign .stg-toggle{transition:background-color .25s,border-color .25s,color .25s,transform .3s var(--btn-ease);}
+  #page-home.home-redesign .stg-variants button:hover,#page-home.home-redesign .stg-toggle:hover{transform:translateY(-1px);}
+}
+/* hero "how can we help your business?" button: on click the face turns a soft metallic gold for a moment, then the contact window opens (dialogs.js) */
+#page-home.home-redesign .hr-action-secondary{transition:transform .3s var(--btn-ease),background .3s var(--btn-ease),border-color .2s ease .06s,outline-color .2s ease .06s,box-shadow .3s var(--btn-ease),color .16s ease .08s;}
+#page-home.home-redesign .hr-action-secondary::before{
+  content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;
+  background:var(--gold-face);opacity:1;clip-path:inset(0 0 0 100%);   /* hidden: zero width at the right edge */
+  transition:clip-path .26s var(--btn-ease);
+}
+#page-home.home-redesign .hr-action-secondary.is-pressing{
+  color:var(--btn-ink);--edge-t:rgba(92,64,18,.34);--edge-s:rgba(92,64,18,.5);--edge-b:rgba(66,44,10,.62);--edge-ring:rgba(92,64,18,.16);
+  box-shadow:inset 0 1px 0 rgba(255,252,238,.9),inset 0 -1px 0 rgba(94,66,18,.3),0 14px 28px -14px rgba(96,68,20,.55);
+  text-shadow:0 1px 0 rgba(255,248,226,.55);
+}
+#page-home.home-redesign .hr-action-secondary.is-pressing::before{clip-path:inset(0);}   /* the gold wipes in from the right, the reading direction */
+#page-home.home-redesign .hr-action-secondary.is-pressing::after{opacity:0;}
+@media (prefers-reduced-motion:reduce){
+  .btn-ghost::after,#page-home.home-redesign .hr-action-secondary::after,.nav-links button.nav-cta::after{display:none;}
+  #page-home.home-redesign .hr-action-secondary,#page-home.home-redesign .hr-action-secondary::before{transition:none;}
+  .vtab:hover,#page-home.home-redesign .stg-variants button:hover,#page-home.home-redesign .stg-toggle:hover{transform:none;background-image:none;}
+}
+
+/* the line under a text link is only as wide as the text (the service card is a flex column) */
+#page-home.home-redesign .hr-service-link{align-self:flex-start;}
+
+/* ---------- light surfaces: outline button (ivory and white sections) ---------- */
+.btn-light{
+  position:relative;isolation:isolate;overflow:hidden;
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:52px;padding:0 26px;border-radius:var(--btn-radius);
+  --edge-t:rgba(24,34,53,.34);--edge-s:rgba(24,34,53,.46);--edge-b:rgba(24,34,53,.58);--edge-ring:rgba(24,34,53,.14);
+  background:rgba(24,34,53,.04);
+  color:var(--navy);font-size:15px;font-weight:600;line-height:1.3;text-align:center;
+  transition:transform .3s var(--btn-ease),background .3s var(--btn-ease),border-color .3s var(--btn-ease),outline-color .3s var(--btn-ease);
+}
+.btn-light::after{
+  content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;
+  background:radial-gradient(circle 90px at var(--mx,50%) var(--my,50%),rgba(24,34,53,.12),rgba(24,34,53,0) 100%);
+  transition:opacity .35s var(--btn-ease);
+}
+@media (hover:hover){
+  .btn-light:hover{transform:translateY(-2px);background:rgba(24,34,53,.08);--edge-t:rgba(24,34,53,.56);--edge-s:rgba(24,34,53,.7);--edge-b:rgba(24,34,53,.8);--edge-ring:rgba(24,34,53,.24);}
+  .btn-light:hover::after{opacity:1;}
+}
+.btn-light:active{transform:translateY(1px) scale(.985);transition-duration:.08s;}
+.btn-light:focus-visible{outline:2px solid #5B7CFA;outline-offset:3px;}
+@media (prefers-reduced-motion:reduce){.btn-light{transform:none !important;}.btn-light::after{display:none;}}
+
+/* ---------- FLYP opening: the primary button wears FLYP's own colours and a quiet premium finish.
+   Rest: translucent red (92%) with a soft top sheen and a soft red halo. Hover: the same glass in green, the halo follows.
+   Press: deeper green. A slow, thin diagonal light passes over it every ~10 seconds (off for reduced motion).
+   Scoped to the FLYP hero only; every other button keeps the system above. ---------- */
+#page-fleet .subhero .btn-primary{
+  --flyp-red:rgba(227,29,30,.92);--flyp-green:rgba(17,132,55,.92);--flyp-green-deep:rgba(13,107,44,.97);
+  --flyp-halo-red:rgba(227,29,30,.5);--flyp-halo-green:rgba(17,132,55,.5);
+  min-width:270px;
+  background-color:var(--flyp-red) !important;
+  background-image:linear-gradient(180deg,rgba(255,255,255,.17) 0%,rgba(255,255,255,0) 46%,rgba(0,0,0,.16) 100%) !important;
+  color:#fff !important;
+  -webkit-backdrop-filter:blur(8px) saturate(125%);backdrop-filter:blur(8px) saturate(125%);
+  /* white edge tokens for the red/green glass; kept on hover and press */
+  --edge-t:rgba(255,255,255,.72);--edge-s:rgba(255,255,255,.48);--edge-b:rgba(255,255,255,.38);--edge-ring:rgba(255,255,255,.3);
+  text-shadow:0 1px 1px rgba(0,0,0,.3);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -1px 0 rgba(0,0,0,.2),0 1px 2px rgba(0,0,0,.35),0 10px 26px -8px var(--flyp-halo-red),0 0 22px -4px rgba(227,29,30,.34);
+  transition:background-color .35s var(--btn-ease),box-shadow .35s var(--btn-ease),transform .3s var(--btn-ease);
+}
+/* the passing light: a thin soft band, slow, once per cycle (a 4 s gentle pass, about 3 s of it across the button, then a long rest) */
+#page-fleet .subhero .btn-primary::before{
+  content:'';position:absolute;inset:-1px;z-index:-1;pointer-events:none;
+  background:linear-gradient(108deg,transparent 40%,rgba(255,255,255,.04) 46.5%,rgba(255,255,255,.11) 50%,rgba(255,255,255,.04) 53.5%,transparent 60%);
+  transform:translateX(76%);
+  -webkit-mask-image:none;mask-image:none;
+  animation:flyp-shine 10s cubic-bezier(.3,.1,.7,.9) 1.5s infinite;
+}
+/* RTL: the light travels right to left, the reading direction */
+@keyframes flyp-shine{0%,60%{transform:translateX(76%);}100%{transform:translateX(-76%);}}
+@media (hover:hover){
+  #page-fleet .subhero .btn-primary:hover{
+    background-color:var(--flyp-green) !important;color:#fff !important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -1px 0 rgba(0,0,0,.2),0 2px 4px rgba(0,0,0,.35),0 14px 30px -8px var(--flyp-halo-green),0 0 24px -4px rgba(17,132,55,.38);
+  }
+  /* keep the same slow light on hover (no faster flash) */
+  #page-fleet .subhero .btn-primary:hover::before{animation:flyp-shine 10s cubic-bezier(.3,.1,.7,.9) 1.5s infinite;}
+}
+#page-fleet .subhero .btn-primary:active{
+  background-color:var(--flyp-green-deep) !important;color:#fff !important;
+  box-shadow:inset 0 2px 5px rgba(0,0,0,.4),0 1px 1px rgba(0,0,0,.3),0 0 18px -4px rgba(13,107,44,.45);
+}
+#page-fleet .subhero .btn-primary:focus-visible{outline:2px solid #fff;outline-offset:3px;box-shadow:0 0 0 5px rgba(16,24,39,.85);}
+@media(max-width:560px){#page-fleet .subhero .btn-primary{min-width:0;}}
+@media (prefers-reduced-motion:reduce){
+  #page-fleet .subhero .btn-primary::before,#page-fleet .subhero .btn-primary:hover::before{display:none;animation:none;}
+  #page-fleet .subhero .btn-primary{transition:background-color .01s,box-shadow .01s;}
+}
+
+/* ---------- text links in the brand palette (26.11.2026): the remaining blue links and accents are unified with PLTO navy and gold.
+   On light surfaces: Deep Navy text with a thin gold underline at rest; on hover the underline becomes the solid gold line that draws in.
+   Focus rings stay Soft Blue (#5B7CFA, part of the approved DNA) for visibility. ---------- */
+#page-home.home-redesign .hr-service-link,.svc-cta,.link-cta{
+  color:var(--btn-ink) !important;
+  text-decoration:underline;text-decoration-color:rgba(212,154,90,.7);text-decoration-thickness:1.5px;text-underline-offset:6px;
+  transition:text-decoration-color .25s var(--btn-ease),color .25s var(--btn-ease);
+}
+#page-home.home-redesign .hr-service-link::after,.link-cta::after{background:var(--gold,#D49A5A);}
+@media (hover:hover){
+  #page-home.home-redesign .hr-service-link:hover,.link-cta:hover{text-decoration-color:transparent;}
+  .svc-card:hover .svc-cta{text-decoration-color:var(--gold,#D49A5A);}
+  .svc-card:hover{border-color:rgba(212,154,90,.75) !important;}
+}
+#page-home.home-redesign .hr-service-link:focus-visible,.link-cta:focus-visible{text-decoration-color:transparent;}
+/* systems stage: the active view chip is gold with dark ink */
+#page-home.home-redesign .stg-variants button.is-active{color:var(--btn-ink) !important;}
+
+/* ---------- service-card links read as a question now (30.11.2026) and can wrap to two lines (4-column grid, narrow phones).
+   The drawn-in line under them assumes a single line, so here the existing gold underline turns solid on hover and focus instead.
+   Balanced wrapping avoids a lone last word. Size, colour and layout of the cards are unchanged. ---------- */
+#page-home.home-redesign .hr-service-link[data-ask]{text-wrap:balance;}
+#page-home.home-redesign .hr-service-link[data-ask]::after{display:none;}
+#page-home.home-redesign .hr-service-link[data-ask]:focus-visible{text-decoration-color:var(--gold,#D49A5A);}
+@media (hover:hover){
+  #page-home.home-redesign .hr-service-link[data-ask]:hover{text-decoration-color:var(--gold,#D49A5A);}
+}
+
+/* ---------- hero microcopy (1.12.2026): "not only websites" under the hero buttons opens the services window.
+   Small, quiet text exactly like the note it replaces: no underline and no other mark. Only the colour lifts on hover and keyboard focus. ---------- */
+#page-home.home-redesign .hr-note-link{
+  appearance:none;-webkit-appearance:none;background:none;border:0;margin:0;padding:0;font:inherit;color:inherit;text-align:start;cursor:pointer;
+  display:inline;text-decoration:none;transition:color .25s var(--btn-ease);-webkit-tap-highlight-color:transparent;
+}
+@media (hover:hover){#page-home.home-redesign .hr-note-link:hover{color:rgba(243,240,232,.96);}}
+#page-home.home-redesign .hr-note-link:focus-visible{outline:2px solid #5B7CFA;outline-offset:3px;border-radius:4px;color:rgba(243,240,232,.96);}
+
+/* ---------- hero (1.12.2026, approved hero design): the primary hero CTA is the Champagne Gold button above (dark ink, no arrow);
+   the microcopy under it is plain yellow text: no frame, no underline, no icon. It scrolls to the showcase gallery below. ---------- */
+#page-home.home-redesign .hr-showcase-link{
+  appearance:none;-webkit-appearance:none;background:none;border:0;margin:0;padding:0;font:inherit;font-weight:500;color:var(--hero-yellow,#EBB65C);text-align:start;cursor:pointer;
+  display:inline;text-decoration:none;transition:color .25s var(--btn-ease);-webkit-tap-highlight-color:transparent;
+}
+@media (hover:hover){#page-home.home-redesign .hr-showcase-link:hover{color:#F6CF8A;}}
+#page-home.home-redesign .hr-showcase-link:focus-visible{outline:2px solid #5B7CFA;outline-offset:3px;border-radius:4px;color:#F6CF8A;}
