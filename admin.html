@@ -961,6 +961,7 @@
           <option value="basic">Solo</option>
           <option value="pro">צוות</option>
           <option value="premium">סוכנות</option>
+          <option value="lifetime">Lifetime</option>
         </select>
       </div>
       <div class="modal-form-group">
@@ -1093,7 +1094,8 @@
       </div>
       <div class="modal-form-group">
         <label>הארכת ניסיון</label>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;padding-top:4px;">
+        <div id="mgmt-extend-blocked" hidden style="font-size:.82rem;color:var(--text-muted);padding-top:4px;"></div>
+        <div id="mgmt-extend-btns" style="display:flex;gap:8px;flex-wrap:wrap;padding-top:4px;">
           <button class="btn-outline btn-sm" onclick="extendTrial(_mgmtTenant?.id,7)">+ 7 ימים</button>
           <button class="btn-outline btn-sm" onclick="extendTrial(_mgmtTenant?.id,14)">+ 14 ימים</button>
           <button class="btn-outline btn-sm" onclick="extendTrial(_mgmtTenant?.id,30)">+ 30 ימים</button>
@@ -1602,7 +1604,7 @@ function renderSaasTable(tenants) {
           <div class="action-btns">
             <button class="btn-icon" title="פתיחת CRM" onclick="window.open('https://realestate.plto.app/','_blank')" style="font-size:.75rem;">⧉</button>
             <button class="btn-icon" title="ניהול לקוח" onclick="openTenantMgmt('${t.id}')" style="font-size:.75rem;color:var(--blue);">⚙</button>
-            ${t.plan !== 'premium' ? `<button class="btn-icon" title="הענקת גישה חינמית לצמיתות" onclick="grantFreePlan('${t.id}')" style="font-size:.75rem;color:var(--gold)">⭐</button>` : ''}
+            ${t.plan !== 'lifetime' ? `<button class="btn-icon" title="הענקת גישת Lifetime (חינמית, ללא הגבלת זמן)" onclick="grantFreePlan('${t.id}')" style="font-size:.75rem;color:var(--gold)">⭐</button>` : ''}
             ${t.plan === 'premium' && !['liders.crm@gmail.com','elgrablidudu@gmail.com'].includes(t.billing_email) ? `<button class="btn-icon" title="החזרה לניסיון" onclick="resetToTrial('${t.id}')" style="font-size:.75rem;color:var(--text-muted)">החזרה</button>` : ''}
           </div>
         </td>
@@ -1675,15 +1677,17 @@ async function archiveClientPage(pageId) {
   loadClientPages();
 }
 
+// גישה חינמית לצמיתות = תוכנית lifetime (לא premium): לא נספרת כמנוי בתשלום,
+// ולא מפעילה את referral_conversion_reward_trg (שמוגבל למעבר מ-trial ל-basic/pro/premium).
 async function grantFreePlan(tenantId) {
-  if (!confirm('להעניק גישה חינמית לצמיתות לטנאנט זה?')) return;
+  if (!confirm('להעניק גישת Lifetime ללא הגבלת זמן? זו גישה חינמית, היא לא נחשבת כהמרה בתשלום ולא מפעילה תגמול הפניה.')) return;
   const { error } = await sb.rpc('admin_set_plan', {
     p_tenant_id:    tenantId,
-    p_plan:         'premium',
+    p_plan:         'lifetime',
     p_trial_ends_at: null,
   });
   if (error) { alert('שגיאה: ' + error.message); return; }
-  toast('⭐ גישה חינמית לצמיתות הוענקה!', 'success');
+  toast('⭐ גישת Lifetime הוענקה', 'success');
   loadSaasTenants();
 }
 
@@ -1720,12 +1724,29 @@ async function toggleMarketing(tenantId, enabled) {
   loadSaasTenants();
 }
 
+// הארכת ניסיון מותרת רק לחשבון בתוכנית trial או cancelled (מיגרציה 136 אוכפת זאת גם במסד)
+const TRIAL_EXTENDABLE_PLANS = ['trial', 'cancelled'];
+function trialExtensionBlockReason(plan) {
+  if (TRIAL_EXTENDABLE_PLANS.includes(plan)) return '';
+  if (plan === 'lifetime') return 'לחשבון Lifetime אין תקופת ניסיון';
+  return 'הארכת ניסיון אפשרית רק לחשבון בניסיון או לחשבון שבוטל';
+}
+
 async function extendTrial(tenantId, days) {
+  const tenant = allSaasTenants.find(t => t.id === tenantId);
+  const blocked = tenant ? trialExtensionBlockReason(tenant.plan) : '';
+  if (blocked) { toast(blocked, 'error'); return; }
   const { error } = await sb.rpc('admin_extend_trial', {
     p_tenant_id: tenantId,
     p_days:      days,
   });
-  if (error) { toast('שגיאה: ' + error.message, 'error'); return; }
+  if (error) {
+    const msg = /trial_extension_not_allowed/.test(error.message || '')
+      ? 'הארכת ניסיון אפשרית רק לחשבון בניסיון או לחשבון שבוטל'
+      : 'שגיאה: ' + error.message;
+    toast(msg, 'error');
+    return;
+  }
   toast(`✅ הניסיון הוארך ב-${days} ימים`, 'success');
   loadSaasTenants();
 }
@@ -1740,6 +1761,11 @@ function openTenantMgmt(id) {
   document.getElementById('mgmt-marketing').checked = !!tenant.marketing_addon;
   document.getElementById('mgmt-notes').value = tenant.notes || '';
   document.getElementById('mgmt-billing-period').value = tenant.billing_period || '';
+  const blocked = trialExtensionBlockReason(tenant.plan);
+  document.getElementById('mgmt-extend-btns').style.display = blocked ? 'none' : 'flex';
+  const blockedEl = document.getElementById('mgmt-extend-blocked');
+  blockedEl.textContent = blocked;
+  blockedEl.hidden = !blocked;
   openModal('modal-tenant-mgmt');
 }
 

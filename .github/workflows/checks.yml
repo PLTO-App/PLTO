@@ -68,3 +68,15 @@ jobs:
         run: node scripts/test-trial-21.mjs
       - name: Paywall after trial end (stays on paywall, one owner alert)
         run: node scripts/test-paywall-expired.mjs
+      - name: Admin screen and Lifetime accounts (migration 136)
+        run: node scripts/test-admin-lifetime.mjs
+
+  # בדיקות מסד על Postgres מקומי זמני (סכמה מינימלית + הפונקציות האמיתיות מהמיגרציות), בלי מסד חי.
+  # ב-ubuntu-24.04 מותקן Postgres 16 מראש. עבר מקומית; טרם הורץ על runner של GitHub.
+  db:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lifetime guards and referral reward (migration 136)
+        run: sudo bash scripts/test-db-admin-lifetime.sh
