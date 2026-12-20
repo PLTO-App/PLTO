@@ -58,6 +58,8 @@ jobs:
         run: node scripts/test-lead-docs.mjs
       - name: Client document page (doc.html)
         run: node scripts/test-doc-page.mjs
+      - name: Client tracker page (track.html), steps, paused state, code length and noindex
+        run: node scripts/test-track-page.mjs
       - name: Launch readiness (phone validation, no false claims, no ~~ placeholders)
         run: node scripts/test-readiness.mjs
       - name: Landing page claims and layout
@@ -82,3 +84,5 @@ jobs:
         run: sudo bash scripts/test-db-admin-lifetime.sh
       - name: Lead intake (migration 137), rules, concurrency and rollback
         run: sudo bash scripts/test-db-lead-intake.sh
+      - name: Tracker hardening (migration 138), client steps, code lockout and inbound message activity
+        run: sudo bash scripts/test-db-lead-tracker.sh
