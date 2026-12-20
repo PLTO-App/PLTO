@@ -80,3 +80,5 @@ jobs:
       - uses: actions/checkout@v4
       - name: Lifetime guards and referral reward (migration 136)
         run: sudo bash scripts/test-db-admin-lifetime.sh
+      - name: Lead intake (migration 137), rules, concurrency and rollback
+        run: sudo bash scripts/test-db-lead-intake.sh
