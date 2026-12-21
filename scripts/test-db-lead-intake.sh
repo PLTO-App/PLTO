@@ -13,6 +13,11 @@ MIG="$REPO/supabase/migrations"
 WORK="$(mktemp -d)"
 RUN_AS=()
 if [ "$(id -u)" = "0" ]; then chown postgres "$WORK"; RUN_AS=(runuser -u postgres --); fi
+# כשרצים כ-root (CI) הריפו יכול להיות בתיקייה ש-postgres לא יכול לעבור בה (למשל /home/runner): עובדים על עותק קריא בתיקיית העבודה
+if [ "$(id -u)" = "0" ]; then
+  mkdir -p "$WORK/repo"; cp -r "$ROOT/supabase" "$WORK/repo/supabase"; chmod -R a+rX "$WORK/repo"
+  ROOT="$WORK/repo"; REPO="$ROOT"; TESTS="$ROOT/supabase/tests/sql"; MIG="$REPO/supabase/migrations"; cd "$ROOT"
+fi
 cleanup() { "${RUN_AS[@]}" "$PG_BIN/pg_ctl" -D "$WORK/data" -m immediate stop >/dev/null 2>&1 || true; rm -rf "$WORK"; }
 trap cleanup EXIT
 
