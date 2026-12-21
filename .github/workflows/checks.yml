@@ -86,3 +86,5 @@ jobs:
         run: sudo bash scripts/test-db-lead-intake.sh
       - name: Tracker hardening (migration 138), client steps, code lockout and inbound message activity
         run: sudo bash scripts/test-db-lead-tracker.sh
+      - name: Team permissions and follow-up fixes (migration 139), proof of the hole before and the block after
+        run: sudo bash scripts/test-db-hardening-139.sh
