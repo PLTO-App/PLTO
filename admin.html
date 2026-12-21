@@ -221,6 +221,12 @@
       border-bottom-color: var(--gold);
     }
 
+    /* בנייד טבלת ה-SaaS רחבה (11 עמודות): עמודת הפעולות (⚙ ו-⭐ Lifetime) נשארת צמודה לקצה השמאלי ולא נדחקת מחוץ למסך */
+    @media (max-width: 720px) {
+      #section-saas td:last-child, #section-saas th:last-child { position: sticky; left: 0; background: var(--surface); box-shadow: 4px 0 8px rgba(0,0,0,.35); z-index: 1; }
+      #section-saas thead th:last-child { background: var(--surface2); }
+    }
+
     /* ── MAIN CONTENT ── */
     .main {
       padding: 28px 24px;
@@ -1324,12 +1330,12 @@ function renderDashboard() {
     tbody.innerHTML = '<tr><td colspan="4"><div class="empty-state"><p>אין נתונים</p></div></td></tr>';
     return;
   }
-  const planMap = {trial:'badge-dim',basic:'badge-blue',pro:'badge-gold',premium:'badge-green'};
+  const planMap = {trial:'badge-dim',basic:'badge-blue',pro:'badge-gold',premium:'badge-green',lifetime:'badge-purple'};
   tbody.innerHTML = recent.map(a => `
     <tr>
       <td><strong>${esc(a.name||'?')}</strong></td>
       <td style="color:var(--text-muted);font-size:.82rem;">${esc(a.billing_email||'-')}</td>
-      <td><span class="badge ${planMap[a.plan]||'badge-dim'}">${esc(a.plan||'?')}</span></td>
+      <td><span class="badge ${planMap[a.plan]||'badge-dim'}">${esc(a.plan||'?')}</span>${a.plan !== 'lifetime' ? `<div><button class="btn-icon" title="הענקת גישת Lifetime (חינמית, ללא הגבלת זמן)" onclick="grantFreePlan('${esc(a.id)}')" style="font-size:.72rem;color:var(--gold);white-space:nowrap;margin-top:4px">⭐ Lifetime</button></div>` : ''}</td>
       <td style="font-size:.78rem;color:var(--text-dim);white-space:nowrap;">${a.created_at ? new Date(a.created_at).toLocaleDateString('he-IL') + '<br>' + new Date(a.created_at).toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'}) : '-'}</td>
     </tr>
   `).join('');
@@ -1356,7 +1362,7 @@ function renderAccountsTable(accounts) {
     tbody.innerHTML = '<tr><td colspan="5"><div class="empty-state"><div class="icon">🏢</div><p>אין חשבונות</p></div></td></tr>';
     return;
   }
-  const planMap = {trial:'badge-dim',basic:'badge-blue',pro:'badge-gold',premium:'badge-green'};
+  const planMap = {trial:'badge-dim',basic:'badge-blue',pro:'badge-gold',premium:'badge-green',lifetime:'badge-purple'};
   tbody.innerHTML = accounts.map(a => `
     <tr>
       <td><strong>${esc(a.name||'?')}</strong></td>
@@ -1366,6 +1372,7 @@ function renderAccountsTable(accounts) {
       <td>
         <div class="action-btns">
           <button class="btn-icon" title="עריכה" onclick="openEditAccount('${esc(a.id)}')">✏️</button>
+          ${a.plan !== 'lifetime' ? `<button class="btn-icon" title="הענקת גישת Lifetime (חינמית, ללא הגבלת זמן)" onclick="grantFreePlan('${esc(a.id)}')" style="font-size:.75rem;color:var(--gold);white-space:nowrap">⭐ Lifetime</button>` : ''}
         </div>
       </td>
     </tr>
@@ -1574,7 +1581,7 @@ function renderSaasTable(tenants) {
     const daysCell = t.plan === 'trial' && daysLeft !== null
       ? `<span style="color:${daysLeft<=3?'var(--red)':daysLeft<=7?'var(--orange)':'var(--text-muted)'};font-weight:600">${daysLeft} ימים</span>`
       : '<span style="color:var(--text-dim)">-</span>';
-    const planMap = {trial:'badge-dim',basic:'badge-blue',pro:'badge-gold',premium:'badge-green'};
+    const planMap = {trial:'badge-dim',basic:'badge-blue',pro:'badge-gold',premium:'badge-green',lifetime:'badge-purple'};
     const planBadgeHtml = `<span class="badge ${planMap[t.plan]||'badge-dim'}">${esc(t.plan||'?')}</span>`;
     const mktg = t.marketing_addon;
     const mktgCell = mktg
@@ -1604,7 +1611,7 @@ function renderSaasTable(tenants) {
           <div class="action-btns">
             <button class="btn-icon" title="פתיחת CRM" onclick="window.open('https://realestate.plto.app/','_blank')" style="font-size:.75rem;">⧉</button>
             <button class="btn-icon" title="ניהול לקוח" onclick="openTenantMgmt('${t.id}')" style="font-size:.75rem;color:var(--blue);">⚙</button>
-            ${t.plan !== 'lifetime' ? `<button class="btn-icon" title="הענקת גישת Lifetime (חינמית, ללא הגבלת זמן)" onclick="grantFreePlan('${t.id}')" style="font-size:.75rem;color:var(--gold)">⭐</button>` : ''}
+            ${t.plan !== 'lifetime' ? `<button class="btn-icon" title="הענקת גישת Lifetime (חינמית, ללא הגבלת זמן)" onclick="grantFreePlan('${t.id}')" style="font-size:.75rem;color:var(--gold);white-space:nowrap">⭐ Lifetime</button>` : ''}
             ${t.plan === 'premium' && !['liders.crm@gmail.com','elgrablidudu@gmail.com'].includes(t.billing_email) ? `<button class="btn-icon" title="החזרה לניסיון" onclick="resetToTrial('${t.id}')" style="font-size:.75rem;color:var(--text-muted)">החזרה</button>` : ''}
           </div>
         </td>
@@ -1680,7 +1687,10 @@ async function archiveClientPage(pageId) {
 // גישה חינמית לצמיתות = תוכנית lifetime (לא premium): לא נספרת כמנוי בתשלום,
 // ולא מפעילה את referral_conversion_reward_trg (שמוגבל למעבר מ-trial ל-basic/pro/premium).
 async function grantFreePlan(tenantId) {
-  if (!confirm('להעניק גישת Lifetime ללא הגבלת זמן? זו גישה חינמית, היא לא נחשבת כהמרה בתשלום ולא מפעילה תגמול הפניה.')) return;
+  // יש כמה עסקים בשם PLTO, ולכן שאלת האישור מציגה גם את המייל של העסק שנבחר
+  const t = allSaasTenants.find(x => x.id === tenantId) || allAccounts.find(x => x.id === tenantId);
+  const who = t ? (t.name || '?') + ' (' + (t.billing_email || 'ללא מייל') + ')' : '';
+  if (!confirm('להעניק גישת Lifetime ללא הגבלת זמן' + (who ? ' ל-' + who : '') + '? זו גישה חינמית, היא לא נחשבת כהמרה בתשלום ולא מפעילה תגמול הפניה.')) return;
   const { error } = await sb.rpc('admin_set_plan', {
     p_tenant_id:    tenantId,
     p_plan:         'lifetime',
@@ -1688,7 +1698,8 @@ async function grantFreePlan(tenantId) {
   });
   if (error) { alert('שגיאה: ' + error.message); return; }
   toast('⭐ גישת Lifetime הוענקה', 'success');
-  loadSaasTenants();
+  await Promise.all([loadSaasTenants(), loadAccounts()]);
+  renderDashboard();
 }
 
 async function resetToTrial(tenantId) {

@@ -70,6 +70,8 @@ jobs:
         run: node scripts/test-paywall-expired.mjs
       - name: Admin screen and Lifetime accounts (migration 136)
         run: node scripts/test-admin-lifetime.mjs
+      - name: Admin Lifetime button on mobile (dashboard, accounts, SaaS)
+        run: node scripts/test-admin-lifetime-mobile.mjs
 
   # בדיקות מסד על Postgres מקומי זמני (סכמה מינימלית + הפונקציות האמיתיות מהמיגרציות), בלי מסד חי.
   # ב-ubuntu-24.04 מותקן Postgres 16 מראש. עבר מקומית; טרם הורץ על runner של GitHub.
