@@ -46,6 +46,13 @@ jobs:
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
 
+      # lead-intake: קליטת לידים משרת לשרת (האתר plto.app), בלי JWT. המפתח pls_... בכותרת Authorization הוא האימות, והוא נבדק ב-intake_lead (מיגרציה 137).
+      # הפונקציה לא עושה דבר בלי מפתח מקור פעיל. לפני שמפעילים: מיגרציה 137 מוחלת באישור, ונוצר מפתח מקור. INTAKE_DISABLED=1 (סוד הפונקציה) חוסם הכול.
+      - name: Deploy lead-intake
+        run: supabase functions deploy lead-intake --project-ref ${{ secrets.SUPABASE_PROJECT_REF }} --no-verify-jwt --yes
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+
       # gmail-oauth-callback מושבת (מחזיר 410). נפרס כדי שהגרסה החיה תהיה הגרסה המושבתת.
       - name: Deploy gmail-oauth-callback
         run: supabase functions deploy gmail-oauth-callback --project-ref ${{ secrets.SUPABASE_PROJECT_REF }} --no-verify-jwt --yes

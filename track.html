@@ -7,6 +7,9 @@
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
   <title>מעקב חי, PLTO</title>
   <meta name="description" content="מעקב חי אחרי העסקה, התיק או הפרויקט שלך">
+  <!-- דף אישי ללקוח: לא לאינדוקס, ובלי שליחת הכתובת (שכוללת את המזהה) כ-Referer לאתרים אחרים -->
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy"
         content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://scyfywvzoogfrlalgftv.supabase.co; connect-src 'self' https://scyfywvzoogfrlalgftv.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self';">
 
@@ -217,7 +220,7 @@
 
       <div class="compose-box" id="compose-box" style="display:none;">
         <div class="compose-pin-gate" id="compose-pin-gate">
-          <input type="text" id="compose-pin-input" inputmode="numeric" maxlength="4" placeholder="קוד">
+          <input type="text" id="compose-pin-input" inputmode="numeric" maxlength="6" placeholder="קוד">
           <span>יש להזין את קוד הזיהוי שקיבלת כדי לכתוב הודעה</span>
         </div>
         <div class="compose-row">
@@ -426,7 +429,11 @@ const Tracker = {
 
     document.getElementById('hdr-name').textContent = data.lead_name || '';
     document.getElementById('hdr-sub').textContent = 'מעקב חי, ' + (data.tenant_name || 'PLTO');
-    renderWorkAnim(cfg);
+    // לפי מצב ההתקדמות שהשרת מחשב: פעיל = הנימוק של התחום, הושלם = בלי אנימציית "בטיפול", ממתין = הודעה ניטרלית
+    const progress = data.progress_state || 'active';
+    if (progress === 'paused') renderWorkAnim({ animClass: '', animIcon: '⏸️', animText: 'הפנייה ממתינה כרגע. נחזור אליך כשיהיה עדכון.', animDots: false });
+    else if (progress === 'won') document.getElementById('work-anim-slot').innerHTML = '';
+    else renderWorkAnim(cfg);
 
     const stages = Array.isArray(data.stages) ? data.stages : [];
     const currentIdx = stages.findIndex(s => s.id === data.current_stage_id);
@@ -437,13 +444,15 @@ const Tracker = {
       const banner = document.createElement('div');
       banner.className = 'won-banner';
       const labels = { realestate: '🎉 העסקה נסגרה בהצלחה', realestate_lawyer: '🎉 הטיפול בתיק הושלם', interior: '🎉 הפרויקט הושלם' };
-      banner.textContent = labels[data.industry] || '🎉 הושלם בהצלחה';
+      banner.textContent = data.won_note || labels[data.industry] || '🎉 הושלם בהצלחה';
       wonSlot.appendChild(banner);
     }
 
     document.getElementById('stage-card-title').textContent = cfg.stageNoun;
     const track = document.getElementById('stage-track');
     track.innerHTML = '';
+    // בלי צעדים להצגה (למשל ליד שלא התקדם בעסק בלי מסלול ללקוח): לא מציגים כרטיס ריק
+    track.parentElement.style.display = stages.length ? '' : 'none';
     stages.forEach((s, i) => {
       s._last = i === stages.length - 1;
       const state = i < currentIdx ? 'done' : i === currentIdx ? 'current' : 'pending';
@@ -507,8 +516,8 @@ const Tracker = {
     let pin = sessionStorage.getItem(pinKey);
     if (!pin) {
       pin = document.getElementById('compose-pin-input').value.trim();
-      if (!/^\d{4}$/.test(pin)) {
-        msgEl.textContent = 'נא להזין קוד זיהוי בן 4 ספרות';
+      if (!/^\d{4,6}$/.test(pin)) {
+        msgEl.textContent = 'נא להזין את קוד הזיהוי (ספרות בלבד)';
         msgEl.className = 'compose-msg error';
         return;
       }
